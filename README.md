@@ -435,7 +435,7 @@ are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Copyright (c) 2026 J4k3117
+Copyright (c) 2026 Jakob Folz, Robert Aufschläger
 
 Halewise is licensed under the [GNU Affero General Public License v3.0 only](LICENSE) (AGPL-3.0-only). Running a
 modified version as a network service requires offering its source code to the users of that service.
