@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Fixtures of the body tests: a runtime frozen on a random day, so photo days of different tests do not overlap."""
 
 import random

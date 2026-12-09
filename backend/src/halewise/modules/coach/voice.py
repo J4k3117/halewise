@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Voice messages: decode the recording the browser sends (an audio data URL) for the ``transcribe`` port."""
 
 import base64

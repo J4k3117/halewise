@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Built-in exercise library and its idempotent loading.
 
 The library holds about 170 common gym exercises with German and English names. Selection and muscle groups follow the

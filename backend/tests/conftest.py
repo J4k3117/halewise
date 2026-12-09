@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Shared test fixtures.
 
 Database: every test session creates its own database on the dev/test server (``HALEWISE_TEST_DATABASE_URL``,

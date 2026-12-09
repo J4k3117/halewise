@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Pure i18n building blocks: supported languages, browser language detection, resources, the i18next instance.
  */

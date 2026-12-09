@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """``POST /api/llm/endpoints/{id}/test``: a tiny request per endpoint, failures reported in the result."""
 
 import json

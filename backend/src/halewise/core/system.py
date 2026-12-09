@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """System endpoints: health, capabilities and the domain event stream for the UI."""
 
 import asyncio

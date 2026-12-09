@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 # Halewise – developer commands. Run `make help` for the list.
 #
 # Variables:

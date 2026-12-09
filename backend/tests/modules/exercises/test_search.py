@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 import pytest
 
 from halewise.modules.exercises.search import match_rank, normalize

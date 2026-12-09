@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Module spec of ``settings``."""
 
 from halewise.core.i18n import LanguageSource

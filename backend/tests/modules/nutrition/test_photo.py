@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Meal photos: estimate a dish with the (fake) language model, refine it, estimate single ingredients."""
 
 import base64

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Trend weight: time-aware exponential smoothing with outlier damping (pure functions, no I/O).
 
 Scale weight jumps by a kilogram or more from day to day (water, salt, glycogen). The trend follows the scale

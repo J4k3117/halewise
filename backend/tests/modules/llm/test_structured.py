@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Structured answers: ``LLM.complete_json`` (parse, check, one retry) and ``answer_json`` of every adapter."""
 
 import json

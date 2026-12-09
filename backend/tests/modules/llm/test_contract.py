@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Contract of the ``llm.ChatModel`` and ``llm.Transcriber`` ports, checked against every adapter (no network).
 
 Every chat adapter, asked to log "82,4 kg" with ``body_add_weight`` offered, must report the executed tool as a

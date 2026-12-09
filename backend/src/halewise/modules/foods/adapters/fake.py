@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Adapter ``foods.FoodSource`` / ``fake``: about 40 common foods with realistic values, no network.
 
 Used by the ``demo``/``cloud`` profiles and the tests; names and serving labels follow the user's language. Values

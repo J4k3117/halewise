@@ -1,0 +1,29 @@
+# Licensing metadata in the REUSE format (https://reuse.software/spec-3.3/), checkable with `reuse lint`.
+# Files that can hold a comment carry their own SPDX-License-Identifier line; the first entry adds the
+# copyright to them. The second covers files that cannot hold a comment (JSON, images, lockfiles) or must
+# stay byte-identical to their generator's output. The last matching entry wins, so it repeats the copyright.
+version = 1
+SPDX-PackageName = "Halewise"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Jakob Folz, Robert Aufschläger"
+
+[[annotations]]
+path = [
+  "contracts/**",
+  "frontend/src/lib/api/gen/**",
+  "docs/architecture/generated/**",
+  "**/*.json",
+  "**/*.png",
+  "**/*.svg",
+  "**/*.lock",
+  "**/*.webmanifest",
+  "**/.gitkeep",
+  "**/.python-version",
+  ".github/pull_request_template.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Jakob Folz, Robert Aufschläger"
+SPDX-License-Identifier = "AGPL-3.0-only"

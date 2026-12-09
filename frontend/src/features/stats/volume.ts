@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import type { HeatRow, HeatStatus } from "../../lib/ui";
 import type { MuscleGroup, VolumeAnalysis, WeekStats } from "./api";
 

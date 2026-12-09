@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """One chat turn: store the user's message, let the model answer with tools, stream the UI message parts.
 
 The turn outlives the HTTP request's unit of work, so it opens its own scopes: one to prepare (store the user

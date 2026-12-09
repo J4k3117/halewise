@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Name matching for exercise search: case-, umlaut- and word-order-insensitive (pure functions)."""
 
 import re

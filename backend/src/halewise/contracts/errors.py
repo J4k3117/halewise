@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Error responses: RFC 9457 problem details (``application/problem+json``)."""
 
 from enum import StrEnum

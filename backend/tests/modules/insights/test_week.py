@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Week review: one week Monday to Sunday (a frozen clock in 2013 keeps it apart from other tests' data)."""
 
 import base64

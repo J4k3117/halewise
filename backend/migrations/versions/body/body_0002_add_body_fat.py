@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """add body fat to body weights
 
 Revision ID: body_0002

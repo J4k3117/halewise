@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
 # Run Halewise locally exactly like on the server: the production image (deploy/Dockerfile) plus Postgres via
 # deploy/docker-compose.yml, profile "prod" (Alembic migrations, frontend served by the app).
 #

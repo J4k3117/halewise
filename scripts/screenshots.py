@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 r"""Capture the README screenshots and render the overview diagrams to ``docs/images/``.
 
 Run it through ``make screenshots`` (``scripts/screenshots.sh`` seeds a throw-away demo database, starts the

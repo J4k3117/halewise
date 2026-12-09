@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Several weights at once (connected scales): duplicates are skipped like in the CSV import."""
 
 import random

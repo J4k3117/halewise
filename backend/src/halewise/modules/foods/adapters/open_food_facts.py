@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Adapter ``foods.FoodSource`` / ``open_food_facts``: packaged products by barcode and name (world.openfoodfacts.org).
 
 Open Food Facts stores nutrients per 100 g in grams (``<key>_100g``) except energy (``energy-kcal_100g``; ``energy_100g``

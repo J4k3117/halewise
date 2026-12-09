@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Training statistics from logged sets: per-exercise history, personal records, weekly totals (pure functions)."""
 
 from collections.abc import Sequence

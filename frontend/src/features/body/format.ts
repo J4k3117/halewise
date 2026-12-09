@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Parses a weight typed by the user ("82,4" or "82.4").
  *

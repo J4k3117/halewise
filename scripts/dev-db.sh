@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
 # Halewise dev/test database: PostgreSQL 18 on 127.0.0.1:55433.
 #
 # Usage: scripts/dev-db.sh <command> [options]

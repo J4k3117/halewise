@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Backend texts in the user's language: helpers, the scope's language and localized problem details."""
 
 from collections.abc import AsyncIterator

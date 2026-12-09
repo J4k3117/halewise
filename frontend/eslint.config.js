@@ -1,4 +1,5 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
 /**
  * ESLint flat config of the Halewise frontend.
  *

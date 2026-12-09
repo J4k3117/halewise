@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 

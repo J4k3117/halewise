@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Errors and their RFC 9457 problem+json responses.
 
 Raise a :class:`HalewiseError` subclass from services; the handlers installed by

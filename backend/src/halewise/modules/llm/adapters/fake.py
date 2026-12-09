@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """``llm.ChatModel`` and ``llm.Transcriber`` adapters ``fake``: deterministic rules for the demo profile and tests (no model, no network).
 
 Rules (on the last user message):

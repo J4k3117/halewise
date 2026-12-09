@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """JSON answers of a model: find the JSON in the answer text and check it against a JSON schema.
 
 Internal to the ``llm`` module (other modules use :meth:`halewise.modules.llm.ports.LLM.complete_json`).

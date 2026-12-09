@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # Operations
 
 Halewise runs with **Docker Compose**: one container for the app (backend and built frontend), one for

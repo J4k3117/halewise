@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Rules and scripting of the fake chat model."""
 
 import pytest

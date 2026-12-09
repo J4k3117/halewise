@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """drop endpoints of removed kinds
 
 Revision ID: llm_0002

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Legend entry text in a text colour (recharts would paint it in the series colour).
  *

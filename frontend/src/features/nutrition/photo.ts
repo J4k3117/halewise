@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /** Longest side of a photo for the coach, in pixels. */
 export const PHOTO_MAX_SIDE = 1280;
 /** JPEG quality of a photo for the coach. */

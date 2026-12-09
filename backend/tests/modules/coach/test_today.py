@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """One chat per day: today's session in the user's time zone (Europe/Berlin in the demo profile)."""
 
 import random

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Progress photos: stored in the media store, one per pose and day, "due" after seven days."""
 
 import base64

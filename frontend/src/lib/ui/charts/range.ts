@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /** Time range of a statistics view: 4 weeks, 12 weeks, 6 months, 1 year, everything. */
 export type ChartRange = "4w" | "12w" | "6m" | "1y" | "all";
 

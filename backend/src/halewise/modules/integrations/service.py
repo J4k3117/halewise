@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Withings connection: OAuth login, encrypted tokens and the import of scale weights into ``body``."""
 
 import secrets

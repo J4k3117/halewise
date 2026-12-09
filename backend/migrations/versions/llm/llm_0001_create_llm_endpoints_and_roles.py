@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """create llm endpoints and roles
 
 Revision ID: llm_0001

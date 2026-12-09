@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Planned training volume per muscle group and its traffic-light rating (pure functions)."""
 
 from collections.abc import Iterable, Sequence

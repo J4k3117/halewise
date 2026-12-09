@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Halewise - self-hosted training, nutrition and body weight tracker with an AI personal trainer."""
 
 from importlib.metadata import PackageNotFoundError, version

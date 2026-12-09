@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Database access: async engine, sessions, declarative base and ``create_all``.
 
 Every module owns its tables (prefixed with the module name) and declares them on :class:`Base`. Foreign

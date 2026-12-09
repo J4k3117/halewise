@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 from httpx import AsyncClient
 
 from halewise.core.config import ALL_MODULES

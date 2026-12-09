@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # Contributing
 
 Contributions are welcome: bug reports, ideas, documentation, translations and code. For anything larger than a

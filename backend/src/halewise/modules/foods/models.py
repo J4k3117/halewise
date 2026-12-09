@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Tables of the ``foods`` module (prefixed ``foods_``; no foreign keys to other modules)."""
 
 from typing import Any

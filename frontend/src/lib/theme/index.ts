@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Theme presets (Halewise-Bronze, Nachtblau, Hell) as CSS custom properties.
  *

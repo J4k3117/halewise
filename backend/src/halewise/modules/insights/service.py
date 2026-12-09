@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Implementation of :class:`halewise.modules.insights.ports.InsightService`.
 
 Every source is optional: a disabled module (``scope.has_service``) simply leaves its part empty. Weeks always run

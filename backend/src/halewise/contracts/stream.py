@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Coach chat stream protocol.
 
 The coach streams its answer as Server-Sent Events following the **AI SDK UI message stream** (protocol ``v1``), so

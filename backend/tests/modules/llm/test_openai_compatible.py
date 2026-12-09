@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """The OpenAI-compatible adapter (Ollama, vLLM) with a mocked HTTP server (respx)."""
 
 import json

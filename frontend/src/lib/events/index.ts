@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * App events from `GET /api/system/events` (Server-Sent Events): one shared `EventSource` for the whole app.
  *

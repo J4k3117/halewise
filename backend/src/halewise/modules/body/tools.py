@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Assistant tools of the ``body`` module (names ``body_<verb>``, see ``halewise.core.tools``)."""
 
 from datetime import date

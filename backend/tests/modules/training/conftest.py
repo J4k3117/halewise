@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Fixtures of the training tests: a runtime with the exercise library loaded."""
 
 from collections.abc import Awaitable, Callable

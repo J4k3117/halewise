@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Architecture rules (docs/architecture/index.md), checked on the source AST.
 
 * A module imports only ``halewise.contracts``, ``halewise.core``, its own sub-modules and the ``ports`` of modules

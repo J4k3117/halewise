@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Time source. Domain code gets the time from an injected :class:`Clock`, never from ``datetime.now()``."""
 
 from datetime import UTC, date, datetime, time, timedelta, tzinfo

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Module spec of ``body``."""
 
 from halewise.core.registry import ModuleSpec

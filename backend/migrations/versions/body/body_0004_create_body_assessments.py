@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """create body assessments
 
 Revision ID: body_0004

@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # Halewise
 
 **A self-hosted health companion on the way to a personal health twin.**

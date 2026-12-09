@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { clsx } from "clsx";
 
 import { Icon, type IconName } from "../../lib/ui";

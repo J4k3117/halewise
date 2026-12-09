@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * i18n setup (i18next + react-i18next). English and German are complete; the user picks one in the settings
  * (stored server-side, see {@link useLanguageSync}); the first start follows the browser language, else English.

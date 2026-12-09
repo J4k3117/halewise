@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Weekly review: schedule (fixed clock), catch-up after a restart, message layout, API and settings."""
 
 import asyncio

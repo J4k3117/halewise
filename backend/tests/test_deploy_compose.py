@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Static checks of ``deploy/docker-compose.yml``: optional services stay optional and internal."""
 
 from pathlib import Path

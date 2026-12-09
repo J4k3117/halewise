@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { buildResources, createI18n, initialLanguage, type TranslationFile } from "../lib/i18n";
 
 type TranslationModules = Record<string, TranslationFile["data"]>;

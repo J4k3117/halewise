@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Assistant tools of the ``nutrition`` module (names ``nutrition_<verb>``, see ``halewise.core.tools``)."""
 
 from datetime import date

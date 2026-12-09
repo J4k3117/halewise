@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """saved meals and meal entries
 
 Revision ID: nutrition_0002

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Ports of the ``training`` module: the only file other modules may import.
 
 Ports change additively only (update the fake and the contract tests in the same commit).

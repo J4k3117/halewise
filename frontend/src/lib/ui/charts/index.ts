@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Shared charts (recharts) in the Halewise style: line, bars, sparkline, status heatmap and the range switch.
  *

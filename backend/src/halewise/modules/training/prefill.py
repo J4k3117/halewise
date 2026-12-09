@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Prefilling a new workout from the last time and summarizing sets (pure functions)."""
 
 from collections.abc import Sequence

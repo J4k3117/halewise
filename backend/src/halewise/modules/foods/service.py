@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Implementation of :class:`halewise.modules.foods.ports.FoodService`.
 
 Search asks the local cache (``foods_foods``) first and then every configured :class:`FoodSource` in parallel; an

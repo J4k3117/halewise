@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /** Most weeks the training statistics endpoint returns (`/api/training/stats/weekly?weeks=`). */
 export const MAX_TRAINING_WEEKS = 104;
 

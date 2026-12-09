@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Generate the contract artifacts in ``contracts/`` (``make contracts`` / ``halewise contracts``).
 
 Outputs (byte-stable; stale files in these directories are removed):

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { useTranslation } from "react-i18next";
 
 import { Icon, Sparkline, type IconName } from "../../lib/ui";

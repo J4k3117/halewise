@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Pure calculations of the statistics endpoints (no I/O, easy to test).
 
 Weeks run Monday to Sunday; a week at the edge of a range only counts its days inside the range.

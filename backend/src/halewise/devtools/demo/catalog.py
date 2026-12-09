@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Fictitious catalog of the demo: foods, meal templates, exercises and the training plan (English and German).
 
 Nutrient values are rounded, plausible values per 100 g of common foods; they are not taken from any product.

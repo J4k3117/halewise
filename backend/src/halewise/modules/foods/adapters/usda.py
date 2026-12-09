@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Adapter ``foods.FoodSource`` / ``usda``: generic foods with full micronutrients (USDA FoodData Central).
 
 The API key comes from ``[modules.foods] usda_api_key`` in ``halewise.toml``; without one the rate-limited

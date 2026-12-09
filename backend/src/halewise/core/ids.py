@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Identifiers: UUIDv7 as strings (time-ordered, index friendly)."""
 
 import uuid

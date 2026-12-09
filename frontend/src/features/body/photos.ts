@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import type { PhotoPose, ProgressPhoto } from "./api";
 
 /** All poses in display order. */

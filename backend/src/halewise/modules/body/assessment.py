@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Rough AI assessment of the progress photos: choice of the photos, prompt and the model's answer.
 
 The model gets the photos of one day, per pose a reference photo (about four weeks older, else the first one), the

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-only
 """Smoke test of a running Halewise installation (standard library only).
 
 Checks health (optionally the expected commit), the module list, the frontend and one write path: record a body

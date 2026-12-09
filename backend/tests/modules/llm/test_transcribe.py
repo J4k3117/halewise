@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Speech recognition: role ``transcribe``, Whisper endpoints and :meth:`LLM.transcribe` (no network)."""
 
 from collections.abc import AsyncIterator

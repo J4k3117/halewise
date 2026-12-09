@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Insights aggregate training, nutrition and weight (the test database is shared: compare before/after)."""
 
 from datetime import date, timedelta

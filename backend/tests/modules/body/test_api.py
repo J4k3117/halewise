@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 from httpx import AsyncClient
 
 CSRF = {"X-Halewise": "1"}

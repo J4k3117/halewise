@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { Navigate } from "react-router";
 
 /** Where the training statistics live now: the training tab of the Statistiken page. */

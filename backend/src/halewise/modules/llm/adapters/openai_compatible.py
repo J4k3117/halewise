@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """``llm.ChatModel`` adapter ``openai_compatible``: Ollama, vLLM and other ``/v1/chat/completions`` servers.
 
 The tools are sent as JSON-schema functions. When the model answers with ``tool_calls`` the adapter runs them through

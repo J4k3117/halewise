@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Shared HTTP client of the food sources (one per process, closed with the runtime)."""
 
 import math

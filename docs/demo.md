@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # Demo instance
 
 A demo instance shows Halewise with six months of believable but **entirely made-up** data, for screenshots and

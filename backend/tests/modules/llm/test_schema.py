@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Finding JSON in model answers and checking it against a JSON schema (``halewise.modules.llm.schema``)."""
 
 from typing import Any, Literal

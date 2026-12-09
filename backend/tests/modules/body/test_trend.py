@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 from datetime import date, timedelta
 
 from hypothesis import given

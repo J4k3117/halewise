@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /** Props of {@link Logo}. */
 export interface LogoProps {
   readonly className?: string;

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Tables of the ``exercises`` module (prefixed ``exercises_``; no foreign keys to other modules)."""
 
 from sqlalchemy import Boolean, String

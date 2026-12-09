@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 import uuid
 from collections.abc import AsyncIterator, Callable
 from typing import Any

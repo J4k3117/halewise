@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Implementation of :class:`halewise.modules.nutrition.ports.MealPhotoService`: estimate a dish from a photo.
 
 The language model (role ``coach``, it must understand images) answers with one JSON object per call

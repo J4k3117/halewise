@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Withings: login with state, encrypted tokens, import of weights without duplicates (HTTP mocked with respx)."""
 
 import random

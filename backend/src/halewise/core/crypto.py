@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Encryption of stored secrets (Fernet with ``HALEWISE_SECRET_KEY``): LLM API keys, OAuth tokens of integrations.
 
 Every module encrypts with the same key from the core settings, so tokens stay interchangeable.

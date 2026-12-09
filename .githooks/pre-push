@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
 # Halewise pre-push hook: run the fast checks before anything leaves this machine.
 #
 # Activate once per clone/worktree:   git config core.hooksPath .githooks

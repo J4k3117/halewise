@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Helpers shared by the llm adapters: options from ``halewise.toml`` and media types.
 
 Options live in ``[modules.llm]``::

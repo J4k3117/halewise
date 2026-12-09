@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /** Longest side of a progress photo, in pixels (enough to compare, small enough for the server). */
 export const PHOTO_MAX_SIDE = 1600;
 /** JPEG quality of a progress photo. */

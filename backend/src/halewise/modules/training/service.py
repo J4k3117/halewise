@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Implementation of :class:`halewise.modules.training.ports.TrainingService`."""
 
 from collections.abc import Callable, Iterable, Sequence

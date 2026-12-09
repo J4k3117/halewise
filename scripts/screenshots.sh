@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
 # Reproducible README images (docs/images/): screenshots of a fresh English demo instance plus the overview
 # diagrams (docs/diagrams/*.html) and the progress-photo silhouettes, all rendered with Playwright.
 #

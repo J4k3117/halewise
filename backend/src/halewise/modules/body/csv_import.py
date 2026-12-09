@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Reading scale weights from CSV exports (pure functions, no I/O).
 
 Supported formats (detected by their header):

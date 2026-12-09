@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Base model for all contract DTOs."""
 
 from pydantic import BaseModel, ConfigDict

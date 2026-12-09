@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Recorded-style answers of Open Food Facts and USDA FoodData Central (trimmed to the fields we read)."""
 
 from typing import Any

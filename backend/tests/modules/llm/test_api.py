@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Endpoint storage, role bindings and model resolution of the llm module."""
 
 from collections.abc import AsyncIterator

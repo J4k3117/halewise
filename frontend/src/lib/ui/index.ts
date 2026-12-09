@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Shared UI building blocks (design tokens applied): icons, logo, buttons, page frames, charts.
  *

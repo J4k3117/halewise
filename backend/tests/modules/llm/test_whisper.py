@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """The Whisper adapter (OpenAI-compatible ``/audio/transcriptions``) with a mocked HTTP server (respx)."""
 
 from collections.abc import Iterator

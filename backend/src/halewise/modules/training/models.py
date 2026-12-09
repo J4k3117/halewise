@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Tables of the ``training`` module (prefixed ``training_``; no foreign keys to other modules).
 
 Exercises are referenced by their plain ID (``exercises`` module). Workouts keep their sets when a routine, a plan or

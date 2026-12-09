@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 from halewise.modules.exercises.ports import (
     BODY_REGION_LABELS,
     BODY_REGION_LABELS_EN,

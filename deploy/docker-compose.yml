@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 # Halewise with Docker Compose (CPU only). Several installations on one host: one HALEWISE_INSTANCE each.
 #
 #   cp .env.example .env    # POSTGRES_PASSWORD, HALEWISE_SECRET_KEY, HALEWISE_ALLOWED_HOSTS

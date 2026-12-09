@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Range queries (``get_range``) and the budget history (``valid_from``)."""
 
 from datetime import date, timedelta

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Alembic environment of Halewise (``halewise migrate``; see ``halewise.core.migrations``).
 
 All tables of all modules are on ``Base.metadata`` once the module specs are loaded, so autogenerate sees the

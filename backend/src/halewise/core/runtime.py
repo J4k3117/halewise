@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Runtime wiring: the process-wide :class:`Runtime` and the per-request/per-job :class:`Scope`.
 
 ``app.py`` builds one :class:`Runtime` from the settings and the enabled module specs. Each request or job gets a

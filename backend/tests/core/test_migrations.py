@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """The Alembic branches of all modules produce exactly the schema of the models (no forgotten migration)."""
 
 import os

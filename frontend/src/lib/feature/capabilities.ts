@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * What this installation can do: enabled modules and the coach's tools, read once from
  * `GET /api/system/capabilities`. Pages that need a disabled module are hidden.

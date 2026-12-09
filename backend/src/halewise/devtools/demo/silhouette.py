@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Neutral drawn silhouettes for the demo's progress photos (no real people, no new dependencies).
 
 A figure is a handful of smooth polygons built from a parametric body outline: ``fat`` (1 = start of the cut,

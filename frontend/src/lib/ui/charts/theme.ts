@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Shared chart style: every colour comes from the theme variables (`--halewise-*`), so charts follow the active
  * preset (dark, light, previews) without extra code.

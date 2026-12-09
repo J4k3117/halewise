@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Tool registry: the assistant tools of all enabled modules.
 
 A module lists its tools in ``ModuleSpec.tools`` (defined in the module's ``tools.py``). The coach hands them

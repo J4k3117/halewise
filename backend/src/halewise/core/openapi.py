@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """OpenAPI generation shared by the app (``/api/openapi.json``) and ``make contracts``.
 
 FastAPI only puts models into ``components.schemas`` that routes use as request or response models. Some

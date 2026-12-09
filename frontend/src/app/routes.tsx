@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { lazy, type ComponentType } from "react";
 import type { RouteObject } from "react-router";
 

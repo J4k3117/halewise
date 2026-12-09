@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Minimal client for the coach's chat stream (AI SDK UI message stream `v1` over SSE), without the AI SDK:
  * an incremental SSE parser, a pure reducer that applies stream parts to messages, and the {@link useChat} hook.

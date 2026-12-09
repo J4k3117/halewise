@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """create settings values
 
 Revision ID: settings_0001

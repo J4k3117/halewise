@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Theme presets. The colour values live in `themes.css` (selected via `data-theme`);
  * this module only knows ids, labels and the colour scheme.

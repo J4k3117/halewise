@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 # --- Python / uv (backend/uv.lock is committed) ---
 __pycache__/
 *.py[cod]

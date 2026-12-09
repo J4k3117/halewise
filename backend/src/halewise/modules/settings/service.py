@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Implementation of :class:`halewise.modules.settings.ports.SettingsService`."""
 
 from typing import Any, Final

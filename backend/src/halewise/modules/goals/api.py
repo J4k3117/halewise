@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """HTTP endpoints of the ``goals`` module (mounted at ``/api``)."""
 
 from fastapi import APIRouter

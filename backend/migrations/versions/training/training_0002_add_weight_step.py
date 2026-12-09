@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """add weight step to routine exercises
 
 Revision ID: training_0002

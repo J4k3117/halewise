@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """budget history: one row per budget period (valid_from) instead of a single row
 
 Revision ID: nutrition_0003

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 # Halewise – infrastructure settings. Copy to halewise.toml (or set HALEWISE_CONFIG).
 # Every key also works as an environment variable: HALEWISE_<KEY>, nested with "__"
 # (e.g. HALEWISE_MODULES__ENABLED='["body","training"]').

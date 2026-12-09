@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Assistant tools of the ``foods`` module (names ``foods_<verb>``, see ``halewise.core.tools``)."""
 
 from typing import Any

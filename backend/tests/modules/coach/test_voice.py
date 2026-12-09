@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Voice messages: availability and ``POST /api/coach/transcribe`` with the fake speech recognition."""
 
 import base64

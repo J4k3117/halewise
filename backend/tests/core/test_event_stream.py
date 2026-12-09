@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager

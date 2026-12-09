@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """create coach sessions and messages
 
 Revision ID: coach_0001

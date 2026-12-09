@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 import pytest
 
 from halewise.modules.training.prefill import SetPlan, format_kg, prefill_sets, summarize_sets

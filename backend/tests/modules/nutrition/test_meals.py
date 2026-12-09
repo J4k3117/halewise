@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Saved meals: save, log in portions, explode, save from a day's meal."""
 
 import uuid

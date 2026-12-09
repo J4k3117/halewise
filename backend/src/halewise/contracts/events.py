@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Domain events exchanged between modules.
 
 Events are the only way for a lower layer to inform a higher one ("upward communication = events"). They are

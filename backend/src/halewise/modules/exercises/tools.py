@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Assistant tools of the ``exercises`` module (names ``exercises_<verb>``, see ``halewise.core.tools``)."""
 
 from pydantic import BaseModel, Field

@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # Local models
 
 Halewise talks to language models through any **OpenAI-compatible** server (`/v1/chat/completions`): Ollama,

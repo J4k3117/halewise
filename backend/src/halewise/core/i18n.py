@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Texts the backend writes in the user's language (English or German).
 
 Everything the backend produces for the user - tool summaries, prompts, error details, fixed texts - exists in

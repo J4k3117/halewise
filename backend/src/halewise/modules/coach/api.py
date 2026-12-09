@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """HTTP endpoints of the ``coach`` module (mounted at ``/api``): sessions, messages, turns (SSE), undo, reviews, voice."""
 
 from typing import Annotated

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /** Weight and reps of a set (logged or planned). */
 export interface SetLike {
   readonly weightKg: number;

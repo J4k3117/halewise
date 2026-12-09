@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Which build is running: branch, commit and build time of the image, read from `GET /api/system/health`.
  *

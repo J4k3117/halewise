@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Streaming and forgiving tool calls of the OpenAI-compatible adapter (mocked HTTP with respx)."""
 
 import json

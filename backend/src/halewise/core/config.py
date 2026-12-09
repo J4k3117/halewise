@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Application settings from ``halewise.toml`` and ``HALEWISE_*`` environment variables.
 
 Precedence (highest first): explicit keyword arguments, environment variables, the TOML file, defaults.

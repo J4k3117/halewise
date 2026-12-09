@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Event bus: modules publish domain events, subscribers react after the transaction committed.
 
 Delivery is in-process: :meth:`EventBus.publish` collects events in the scope; after a successful commit every

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { useCallback, useState, type ReactNode } from "react";
 
 import { ConfirmDialog, type ConfirmRequest } from "./ConfirmDialog";

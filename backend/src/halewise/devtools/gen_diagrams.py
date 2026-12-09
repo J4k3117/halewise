@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Generate the architecture pages in ``docs/architecture/generated/`` from the code (``make diagrams``).
 
 * ``modules.md``: layers and the actual imports between modules (Mermaid flowchart), plus the events

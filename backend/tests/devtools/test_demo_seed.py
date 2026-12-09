@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """The demo seed: deterministic plan, drawn silhouettes and a short seed into a fresh database."""
 
 import os

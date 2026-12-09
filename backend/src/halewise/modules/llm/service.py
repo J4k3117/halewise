@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Implementation of :class:`halewise.modules.llm.ports.LLM`: endpoint storage and model resolution.
 
 Which model answers a role:

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """HTTP security for a single-user app without login.
 
 * **CSRF guard**: mutating requests (POST/PUT/PATCH/DELETE) must send ``Content-Type: application/json`` or

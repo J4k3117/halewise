@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 from hypothesis import given, settings
 from hypothesis import strategies as st
 

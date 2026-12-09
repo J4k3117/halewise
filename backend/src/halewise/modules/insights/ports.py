@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Ports of the ``insights`` module: the only file other modules may import.
 
 Insights only *reads* (through the ports of lower modules) and aggregates for the start page, the dashboard and the

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Contract of the port ``foods.FoodSource``: every adapter behaves the same (network mocked with respx)."""
 
 from collections.abc import AsyncIterator, Callable

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { http, HttpResponse } from "msw";
 
 import type { components as BodySchemas } from "../lib/api/gen/body";

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Estimated ingredients and composite entries (e.g. a meal estimated from a photo)."""
 
 import uuid

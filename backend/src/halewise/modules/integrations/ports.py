@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Ports of the ``integrations`` module: the only file other modules may import.
 
 Ports change additively only (update the tests in the same commit).

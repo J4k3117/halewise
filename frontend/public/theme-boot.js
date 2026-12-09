@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // Applies the stored theme preset before the first paint (no flash of the default theme).
 // Plain script on purpose: it must run synchronously in <head>, before the app bundle loads.
 // Keep the storage key in sync with THEME_STORAGE_KEY in src/lib/theme/presets.ts.

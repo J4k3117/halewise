@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Media store: images of the modules as files under ``<data_dir>/media/<module>/<id>.<ext>``.
 
 Modules reach their own namespace through the scope and never see the files of another module::

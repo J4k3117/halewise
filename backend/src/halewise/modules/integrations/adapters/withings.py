@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Client of the Withings Public API (OAuth2 and measurements), see developer.withings.com.
 
 * Login: the browser goes to :data:`AUTHORIZE_URL` (``scope=user.metrics``) and comes back to the redirect URL

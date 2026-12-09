@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * Wire types of the coach's chat stream (AI SDK UI message stream, protocol `v1`), as defined by
  * `backend/src/halewise/contracts/stream.py`. Kept here with a required `type` so parts narrow cleanly.

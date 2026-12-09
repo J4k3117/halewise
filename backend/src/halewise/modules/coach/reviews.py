@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """The weekly review: the coach writes it by itself into a new chat session (default: Sunday 19:00 local time).
 
 The model gets the week's numbers from ``insights`` (:meth:`InsightService.week_review`) and answers once with a JSON

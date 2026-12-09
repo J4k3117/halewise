@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Progression of an exercise between workouts: trend arrow and double progression (pure functions)."""
 
 from collections.abc import Sequence

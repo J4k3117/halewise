@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """HTTP endpoints of the ``llm`` module (mounted at ``/api``): endpoints, role bindings, status."""
 
 from typing import Annotated

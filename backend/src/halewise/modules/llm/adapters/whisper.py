@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """``llm.Transcriber`` adapter ``whisper``: speech recognition over ``POST <base_url>/audio/transcriptions``.
 
 Speaks the OpenAI transcription API, as served by self-hosted Whisper servers (speaches, faster-whisper-server)

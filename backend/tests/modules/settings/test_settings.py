@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """User settings: the UI language is stored server-side and readable for other modules."""
 
 from httpx import AsyncClient

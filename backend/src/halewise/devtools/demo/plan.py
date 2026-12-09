@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """The demo's timeline, planned without a database: every weigh-in, meal, workout and photo round.
 
 Everything is derived from a fixed random seed and the day count, relative to "today": the same seed, ``days`` and

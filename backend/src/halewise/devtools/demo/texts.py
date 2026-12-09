@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Texts of the demo's photo assessments and weekly reviews in English and German (built from the real numbers).
 
 The seed's scripted model answers with these drafts; the coach and the body module then render them like any

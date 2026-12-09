@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """estimated entries: flag for entries whose amount and nutrients are (partly) estimated
 
 Ingredients without a food (``food_id`` null, ``estimated`` true) live in the existing JSON column ``ingredients``

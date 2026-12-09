@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 # CI for Halewise. Runs on pushes to main and on pull requests (opened or new commits).
 #
 # Actions bills every job rounded up to whole minutes, so backend and frontend share one job. They run one after

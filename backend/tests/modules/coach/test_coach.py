@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Coach: sessions, a turn with the fake model (tools, action cards, notices) and undo."""
 
 from collections.abc import AsyncIterator, Sequence

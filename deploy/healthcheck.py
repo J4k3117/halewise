@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Container health check: ``GET /api/system/health`` of the local app (exit 0 = healthy).
 
 Sends ``Host: localhost`` (always allowed by the compose file), so the check works whatever host names

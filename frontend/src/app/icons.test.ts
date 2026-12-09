@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { describe, expect, it } from "vitest";
 
 /** The favicon and the source of the app icons as text (Vite's `?raw` import). */

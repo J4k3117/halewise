@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Data migrations of the ``nutrition`` branch."""
 
 import os

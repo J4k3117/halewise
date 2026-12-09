@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Tables of the ``llm`` module (prefixed ``llm_``; no foreign keys to other modules)."""
 
 from sqlalchemy import ForeignKey, String, Text, Uuid

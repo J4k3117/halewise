@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # Architecture
 
 Halewise is a **modular monolith**: one backend process (Python/FastAPI) and one frontend (React), strictly cut

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Assistant tools: what the coach (LLM) may do in the app.
 
 Every module offers tools in its ``tools.py`` (see :class:`halewise.core.tools.ToolSpec`). A tool returns a

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 from sqlalchemy import func, select
 
 from halewise.core.runtime import Runtime

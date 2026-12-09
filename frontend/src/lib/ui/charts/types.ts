@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /** One row of chart data: the x value (e.g. a day) and one number per series; `null` = no value that day. */
 export type ChartDatum = Readonly<Record<string, string | number | null | undefined>>;
 

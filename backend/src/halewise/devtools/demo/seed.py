@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Write the planned demo (:mod:`halewise.devtools.demo.plan`) through the modules' service ports.
 
 The seed runs on its own runtime: a :class:`~halewise.core.clock.FrozenClock` that is moved to the time of every

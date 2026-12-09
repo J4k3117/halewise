@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { useEffect, useRef, type RefObject } from "react";
 
 /** Elements that can take the keyboard focus. */

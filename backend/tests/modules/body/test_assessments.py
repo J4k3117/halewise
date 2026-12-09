@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Rough AI assessment of the progress photos: reference photos, prompt, stored result, tool and API."""
 
 import base64

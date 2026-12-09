@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """HTTP helpers for module routers: dependencies, SSE responses and OpenAPI fragments.
 
 Typical module router::

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * The chosen UI language: stored server-side (`/api/settings`, survives a device change) and cached in
  * `localStorage` so the first paint already uses it.

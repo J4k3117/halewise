@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Mapping details of the real adapters: units, servings, request parameters."""
 
 from typing import Any

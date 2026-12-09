@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 r"""Database migrations with Alembic: one migration branch per module.
 
 Every module keeps its revisions in ``backend/migrations/versions/<module>/`` with ``branch_labels = ("<module>",)``

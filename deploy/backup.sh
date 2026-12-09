@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
 # Halewise backup and restore for the Docker Compose installation in this directory.
 #
 #   ./backup.sh                       back up database (pg_dump) and /data into $HALEWISE_BACKUP_DIR

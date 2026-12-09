@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """System prompt of the coach (English or German, the user's language) and the context it gets about the user."""
 
 from collections.abc import Mapping

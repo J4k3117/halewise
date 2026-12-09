@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Which routine comes next in a plan (pure function)."""
 
 from collections.abc import Sequence

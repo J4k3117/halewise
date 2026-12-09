@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import createClient, { type Client, type ClientOptions } from "openapi-fetch";
 
 import type { components } from "./gen/core";

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Structured logging with structlog (console for development, JSON lines for production).
 
 Secrets stay out of the logs: tracebacks never show local variables (they may hold decrypted API keys,

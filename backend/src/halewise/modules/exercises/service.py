@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Implementation of :class:`halewise.modules.exercises.ports.ExerciseService`.
 
 The library is small (about 170 built-in plus a few custom exercises), so searching loads the candidate rows and

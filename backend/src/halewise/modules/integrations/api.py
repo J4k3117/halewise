@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """HTTP endpoints of the ``integrations`` module (mounted at ``/api``)."""
 
 import html

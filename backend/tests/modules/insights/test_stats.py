@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Statistics endpoints (a frozen clock in 2011 keeps the data apart from other tests in the shared database)."""
 
 import base64

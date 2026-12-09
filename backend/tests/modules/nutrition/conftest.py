@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Nutrition fixtures: a runtime with a frozen clock on a random far-away day (isolated from other tests' days)."""
 
 import random

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import { NAV_SECTIONS, type FeatureManifest } from "../lib/feature";
 
 type ManifestModules = Record<string, { default: FeatureManifest }>;

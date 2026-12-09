@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """ASGI application factory.
 
 The app is assembled only from the ``ModuleSpec``s of enabled modules (``[modules].enabled``); adding a

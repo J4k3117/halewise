@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+
 """Module spec of ``training``."""
 
 from halewise.contracts.events import ExerciseDeleted
