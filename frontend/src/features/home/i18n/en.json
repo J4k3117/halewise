@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "label": "Home"
+  },
+  "title": "Home",
+  "greeting": "What's next?",
+  "today": {
+    "title": "Up today",
+    "nextRoutine": "Next workout",
+    "running": "In progress",
+    "start": "Start",
+    "continue": "Continue",
+    "startFailed": "Could not start the workout.",
+    "noPlan": "No training plan active.",
+    "toTraining": "Go to training",
+    "left": {
+      "kcal": "kcal left",
+      "protein": "Protein left"
+    },
+    "over": "{{value}} {{unit}} over",
+    "food": {
+      "label": "Quick food entry",
+      "placeholder": "e.g. 200 g skyr",
+      "send": "Send to the coach",
+      "message": "Eaten: {{food}}",
+      "scan": "Scan barcode",
+      "diary": "Log food"
+    }
+  },
+  "weight": {
+    "title": "Weight trend",
+    "more": "Go to weight",
+    "empty": "No measurement yet.",
+    "perWeek": "{{value}} kg/week",
+    "direction": {
+      "up": "rising",
+      "down": "falling",
+      "stable": "stable"
+    },
+    "sparkline": "Trend weight of the last 30 days",
+    "notWeighedToday": "Not weighed today yet"
+  },
+  "week": {
+    "title": "Consistency this week",
+    "ofTotal": "{{value}}/{{total}}",
+    "workouts": "Workouts",
+    "logged": "Food logged",
+    "protein": "Protein goal",
+    "low": "Below target",
+    "high": "Above target",
+    "allOnTarget": "All muscle groups on target."
+  },
+  "coach": {
+    "title": "Coach summary",
+    "review": "Summary week {{week}}",
+    "new": "New",
+    "noReview": "No weekly review from the coach yet.",
+    "openReview": "Read the review",
+    "openCoach": "Discuss with the coach",
+    "assessment": "Photo assessment of {{day}}",
+    "bodyFat": "approx. {{from}}–{{to}} % body fat",
+    "direction": {
+      "better": "better than before",
+      "same": "hardly changed",
+      "worse": "worse than before"
+    },
+    "recommendation": {
+      "continue_cut": "Continue the diet",
+      "maintain": "Maintain your weight",
+      "bulk": "Switch to a lean bulk",
+      "recomp": "Recomp: lose fat, build muscle"
+    },
+    "photo": {
+      "first": "Take your first progress photo – later it shows you what changes.",
+      "start": "Take the first photo",
+      "due_one": "Progress photo due – the last one is {{count}} day old.",
+      "due_other": "Progress photo due – the last one is {{count}} days old.",
+      "take": "Take a photo",
+      "next_one": "Next progress photo in {{count}} day.",
+      "next_other": "Next progress photo in {{count}} days."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "insights_get_overview",
+    "description": "Get the user's current week (Monday to today): working sets per muscle group with body region and traffic light (limits per group, mostly 10-20 per week), finished workouts, kcal and macros per day, budget and the weight trend of the last 30 days. Use it to give advice.",
+    "mutates": false,
+    "inputSchema": {
+      "description": "Arguments of ``insights_get_overview`` (none).",
+      "properties": {},
+      "title": "OverviewArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "insights_get_week",
+    "description": "Get all important numbers of one week (Monday to Sunday, default the current one) for a weekly review: workouts done vs. planned, working sets per muscle group against their limits, new personal records, exercises with progress or stagnation, days with food logged, average kcal and macros vs. budget, days the protein goal was reached, and the trend weight change (kg/week) compared with the previous week.",
+    "mutates": false,
+    "inputSchema": {
+      "description": "Arguments of ``insights_get_week``.",
+      "properties": {
+        "week_start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Any day of the wanted week (ISO date); default: the current week. Weeks run Monday to Sunday.",
+          "title": "Week Start"
+        }
+      },
+      "title": "WeekArgs",
+      "type": "object"
+    }
+  }
+]

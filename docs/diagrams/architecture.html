@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halewise architecture</title>
+<style>
+  /* Fonts of the app when the frontend dependencies are installed; system fonts otherwise. */
+  @font-face { font-family: "Fira Code"; font-weight: 300 700;
+    src: local("Fira Code"), url("../../frontend/node_modules/@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 100 900;
+    src: local("Inter"), url("../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); }
+  /* Light diagram style: blue-grey page, white cards, navy text, blue accent, mono labels, dashed group frames. */
+  :root {
+    --bg: #f3f4f9; --bg-glow: #e8eff7; --card: #ffffff; --border: #dfe5ee; --line: #cfd6e0;
+    --accent: #1d6fd1; --accent-soft: #f2f7fd; --text: #17293a; --muted: #66707e; --faint: #9aa3ae;
+    --shadow: 0 1px 2px rgba(23, 41, 58, 0.05), 0 2px 8px rgba(23, 41, 58, 0.04);
+    --mono: "Fira Code", ui-monospace, "DejaVu Sans Mono", monospace; --sans: "Inter", system-ui, "DejaVu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .frame { width: 1400px; padding: 48px 56px 44px;
+    background: radial-gradient(ellipse 75% 65% at 0% 0%, var(--bg-glow), var(--bg)); }
+  h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.015em; }
+  h1 span { color: var(--accent); }
+  .lead { margin: 10px 0 0; color: var(--muted); font-size: 17px; line-height: 1.5; max-width: 980px; }
+  .lead em { color: var(--text); }
+  .mono { font-family: var(--mono); }
+
+  .layout { display: grid; grid-template-columns: 1fr 330px; gap: 28px; margin-top: 34px; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  /* Each layer is a dashed group frame with a small uppercase label. */
+  .layer { display: grid; grid-template-columns: 136px 1fr; align-items: stretch; gap: 10px; padding: 7px;
+    border: 1px dashed var(--line); border-radius: 8px; }
+  .tag { display: flex; flex-direction: column; justify-content: center; padding: 4px 8px; }
+  .tag b { font-family: var(--mono); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; }
+  .tag small { color: var(--muted); font-size: 12.5px; margin-top: 4px; line-height: 1.3; }
+  .mods { display: flex; gap: 8px; }
+  .mod { flex: 1; padding: 11px 14px; border-radius: 6px; background: var(--card); border: 1px solid var(--border);
+    box-shadow: var(--shadow); min-width: 0; }
+  .mod h3 { margin: 0; font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--text); }
+  .mod p { margin: 5px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .mod.hl { border-color: var(--accent); background: var(--accent-soft); }
+  .mod.hl h3 { color: var(--accent); }
+  .mod.planned { border: 1px dashed var(--line); box-shadow: none; }
+  .mod.planned h3, .mod.planned p { color: var(--faint); }
+  .mod.planned h3 small { font-size: 12px; font-weight: 400; color: var(--faint); }
+  .base { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; padding: 7px;
+    border: 1px dashed var(--line); border-radius: 8px; }
+
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .card { padding: 16px 18px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    box-shadow: var(--shadow); }
+  .card h2 { margin: 0 0 8px; font-size: 16px; font-weight: 650; color: var(--accent); }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .card li + li { margin-top: 4px; }
+  .card li b { color: var(--text); }
+  .card code { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+  .arrow-up { display: flex; align-items: center; gap: 10px; color: var(--faint); font-size: 13px; margin: 2px 0 0 164px; }
+  .arrow-up i { font-style: normal; color: var(--accent); font-size: 18px; }
+  .runtime { display: flex; gap: 10px; margin-top: 22px; }
+  .runtime div { flex: 1; text-align: center; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card); box-shadow: var(--shadow); font-size: 14px; color: var(--muted); }
+  .runtime b { display: block; color: var(--accent); font-family: var(--mono); font-size: 14px; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <h1>Halewise <span>architecture</span></h1>
+  <p class="lead">A modular monolith: one FastAPI backend, one React frontend, one PostgreSQL database. Every module
+    owns its tables and registers itself. Modules sit in six layers and only look <em>down</em>.</p>
+
+  <div class="layout">
+    <div>
+      <div class="stack">
+        <div class="layer">
+          <div class="tag"><b>Layer 6</b><small>assistant</small></div>
+          <div class="mods">
+            <div class="mod hl"><h3>coach</h3><p>AI personal trainer: chat, weekly reviews, photo assessment. Uses the tools of every module.</p></div>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="tag"><b>Layer 5</b><small>read-only views</small></div>
+          <div class="mods">
+            <div class="mod"><h3>insights</h3><p>Dashboard and statistics across modules; context for the coach.</p></div>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="tag"><b>Layer 4</b><small>planning &amp; outside data</small></div>
+          <div class="mods">
+            <div class="mod planned"><h3>goals <small>(planned)</small></h3><p>Targets and adaptive suggestions, e.g. a calorie budget from the trend.</p></div>
+            <div class="mod"><h3>integrations</h3><p>Withings scale (OAuth2) today; more devices later.</p></div>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="tag"><b>Layer 3</b><small>tracking</small></div>
+          <div class="mods">
+            <div class="mod"><h3>training</h3><p>Plans, routines, workouts, progression, volume.</p></div>
+            <div class="mod"><h3>nutrition</h3><p>Food diary, budgets, meal photos.</p></div>
+            <div class="mod"><h3>body</h3><p>Weight, trend, body fat, progress photos.</p></div>
+            <div class="mod planned"><h3>activities <small>(planned)</small></h3><p>Running, cycling, swimming.</p></div>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="tag"><b>Layer 2</b><small>catalogues</small></div>
+          <div class="mods">
+            <div class="mod"><h3>exercises</h3><p>Exercise library with muscle groups.</p></div>
+            <div class="mod"><h3>foods</h3><p>Open Food Facts, USDA and custom foods.</p></div>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="tag"><b>Layer 1</b><small>infrastructure</small></div>
+          <div class="mods">
+            <div class="mod"><h3>settings</h3><p>Per-module settings as JSON.</p></div>
+            <div class="mod"><h3>llm</h3><p>Chat and speech models behind one port.</p></div>
+            <div class="mod"><h3>jobs</h3><p>Background work that survives restarts.</p></div>
+          </div>
+        </div>
+        <div class="base">
+          <div class="mod"><h3>halewise.core</h3><p>Database, clock, events, registry, i18n, tool runtime.</p></div>
+          <div class="mod"><h3>halewise.contracts</h3><p>Shared kernel: event and tool types, no dependencies.</p></div>
+        </div>
+      </div>
+      <div class="runtime">
+        <div><b>React + Vite</b>one feature folder per section</div>
+        <div><b>FastAPI</b>one router per module</div>
+        <div><b>PostgreSQL</b>tables prefixed per module</div>
+        <div><b>Docker Compose</b>self-hosted, single user</div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h2>How modules talk</h2>
+        <ul>
+          <li><b>Down:</b> a module imports only <code>contracts</code>, <code>core</code> and the <code>ports</code> of lower layers.</li>
+          <li><b>Up:</b> through events, e.g. <code>exercises</code> publishes <code>ExerciseDeleted</code> and <code>training</code> drops it from routines.</li>
+          <li><b>To the UI:</b> the same events stream to the browser (SSE), so open views refresh.</li>
+          <li><b>Sideways:</b> never. Modules in the same layer are independent.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>What a module owns</h2>
+        <ul>
+          <li><code>ports.py</code>: its public interface</li>
+          <li><code>service.py</code>, <code>models.py</code>: logic and tables</li>
+          <li><code>api.py</code>: HTTP routes</li>
+          <li><code>tools.py</code>: assistant tools for the coach</li>
+          <li>its own migration branch, no foreign keys to other modules</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Checked automatically</h2>
+        <ul>
+          <li>import-linter checks the layers</li>
+          <li>architecture tests check ports-only imports</li>
+          <li>generated contracts (OpenAPI, tool schemas) are checked in CI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/*
+ * Halewise theme presets.
+ *
+ * All colours are CSS custom properties (`--halewise-*`). A preset is selected with the
+ * `data-theme` attribute on <html> (see ThemeProvider and public/theme-boot.js). The same
+ * attribute on any element re-themes its subtree, which the settings page uses for previews.
+ *
+ * Base tokens per preset: bg (main area), panel (sidebar, panels, composer), text, border,
+ * accent, on-accent (text on a solid accent background), success, warning, danger, plus the share of
+ * the text colour in the muted/subtle/faint text tokens. Every text token reaches WCAG AA (4.5:1) on bg
+ * and panel - checked by src/lib/theme/contrast.test.ts.
+ */
+
+:root,
+[data-theme="halewise-bronze"] {
+  color-scheme: dark;
+  --halewise-bg: #26282d;
+  --halewise-panel: #111111;
+  --halewise-text: #e8d9bf;
+  --halewise-border: #5b4c3a;
+  --halewise-accent: oklch(0.74 0.13 62);
+  --halewise-on-accent: #111111;
+  --halewise-success: #6cc070;
+  --halewise-warning: #e5c07b;
+  --halewise-danger: #e57c84;
+  --halewise-mix-muted: 74%;
+  --halewise-mix-subtle: 64%;
+  --halewise-mix-faint: 62%;
+}
+
+[data-theme="nachtblau"] {
+  color-scheme: dark;
+  --halewise-bg: #282c34;
+  --halewise-panel: #111111;
+  --halewise-text: #9cdef2;
+  --halewise-border: #355a66;
+  --halewise-accent: oklch(0.671 0.145 258);
+  --halewise-on-accent: #111111;
+  --halewise-success: #4caf50;
+  --halewise-warning: #e5c07b;
+  --halewise-danger: #e57c84;
+  --halewise-mix-muted: 74%;
+  --halewise-mix-subtle: 64%;
+  --halewise-mix-faint: 62%;
+}
+
+[data-theme="hell"] {
+  color-scheme: light;
+  --halewise-bg: #f6f8fa;
+  --halewise-panel: #e8edf1;
+  --halewise-text: #0e4a5c;
+  --halewise-border: #a7c1ca;
+  --halewise-accent: oklch(0.52 0.16 258);
+  --halewise-on-accent: #ffffff;
+  --halewise-success: #276c2b;
+  --halewise-warning: #8a5a00;
+  --halewise-danger: #b3261e;
+  --halewise-mix-muted: 90%;
+  --halewise-mix-subtle: 82%;
+  --halewise-mix-faint: 80%;
+}
+
+/* Derived tokens: declared wherever a theme applies, so previews derive from their own preset. */
+:root,
+[data-theme] {
+  --halewise-text-muted: color-mix(in oklab, var(--halewise-text) var(--halewise-mix-muted, 74%), transparent);
+  --halewise-text-subtle: color-mix(in oklab, var(--halewise-text) var(--halewise-mix-subtle, 64%), transparent);
+  --halewise-text-faint: color-mix(in oklab, var(--halewise-text) var(--halewise-mix-faint, 62%), transparent);
+  --halewise-accent-hover: color-mix(in oklab, var(--halewise-accent) 8%, transparent);
+  --halewise-accent-active: color-mix(in oklab, var(--halewise-accent) 10%, transparent);
+  --halewise-surface: color-mix(in oklab, var(--halewise-text) 6%, var(--halewise-panel));
+  --halewise-protein: #7cb7f0;
+  --halewise-carbs: #e5c07b;
+  --halewise-fat: #e08aa8;
+}

@@ -1,0 +1,723 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – foods",
+    "description": "Food database: Foods with macro- and micronutrients from Open Food Facts (barcode), USDA FoodData Central and custom foods; cached locally.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/foods/nutrients": {
+      "get": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "List Nutrients",
+        "description": "The nutrient vocabulary: codes, names in the user's language, units and DGE reference values.",
+        "operationId": "foods_list_nutrients",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NutrientInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Foods List Nutrients"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/foods/search": {
+      "get": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Search Foods",
+        "description": "Search foods: cached and custom foods first, then Open Food Facts and USDA.",
+        "operationId": "foods_search_foods",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Search text",
+              "title": "Q"
+            },
+            "description": "Search text"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "online",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also ask the external food databases",
+              "default": true,
+              "title": "Online"
+            },
+            "description": "Also ask the external food databases"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Food"
+                  },
+                  "title": "Response Foods Search Foods"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/foods/barcode/{barcode}": {
+      "get": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Food By Barcode",
+        "description": "Look up a food by its barcode.",
+        "operationId": "foods_food_by_barcode",
+        "parameters": [
+          {
+            "name": "barcode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8,14}$",
+              "description": "EAN/UPC",
+              "title": "Barcode"
+            },
+            "description": "EAN/UPC"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Food"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/foods": {
+      "post": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Create Food",
+        "description": "Create a custom food.",
+        "operationId": "foods_create_food",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FoodIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Food"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/foods/{food_id}": {
+      "get": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Get Food",
+        "description": "Return a stored food.",
+        "operationId": "foods_get_food",
+        "parameters": [
+          {
+            "name": "food_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Food Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Food"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Update Food",
+        "description": "Replace a custom food.",
+        "operationId": "foods_update_food",
+        "parameters": [
+          {
+            "name": "food_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Food Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FoodIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Food"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "foods"
+        ],
+        "summary": "Delete Food",
+        "description": "Delete a custom food (diary entries keep their values).",
+        "operationId": "foods_delete_food",
+        "parameters": [
+          {
+            "name": "food_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Food Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Food": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/FoodOrigin"
+          },
+          "sourceId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Sourceid",
+            "description": "ID in the source (EAN for Open Food Facts, FDC ID for USDA)."
+          },
+          "barcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barcode"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "nutrients": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Per 100 g."
+          },
+          "servings": {
+            "items": {
+              "$ref": "#/components/schemas/Serving"
+            },
+            "type": "array",
+            "title": "Servings"
+          },
+          "imageUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imageurl"
+          },
+          "sourceUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceurl",
+            "description": "Web page the values were taken from (custom foods looked up online)."
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "sourceId",
+          "name",
+          "id"
+        ],
+        "title": "Food",
+        "description": "A stored food (cached from a source or created by the user)."
+      },
+      "FoodIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "barcode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{8,14}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barcode"
+          },
+          "nutrients": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Per 100 g; at least ``kcal`` is required."
+          },
+          "servings": {
+            "items": {
+              "$ref": "#/components/schemas/Serving"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Servings"
+          },
+          "sourceUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "pattern": "^https?://\\S+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceurl",
+            "description": "Web page the values were taken from (e.g. the manufacturer's product page)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "FoodIn",
+        "description": "A custom food created or edited by the user."
+      },
+      "FoodOrigin": {
+        "type": "string",
+        "enum": [
+          "open_food_facts",
+          "usda",
+          "custom",
+          "fake"
+        ]
+      },
+      "NutrientGroup": {
+        "type": "string",
+        "enum": [
+          "energy",
+          "macro",
+          "vitamin",
+          "mineral",
+          "other"
+        ]
+      },
+      "NutrientInfo": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Stable key, e.g. ``protein`` or ``vitamin_c``."
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Name in the user's language, e.g. ``Vitamin C`` (:data:`NUTRIENTS` holds the German names, see\n:func:`nutrient_label` and :func:`nutrient_infos`)."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "kcal",
+              "g",
+              "mg",
+              "µg"
+            ],
+            "title": "Unit"
+          },
+          "group": {
+            "$ref": "#/components/schemas/NutrientGroup"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference",
+            "description": "DGE reference value per day for adults (men 25-51 years), ``None`` if there is none."
+          },
+          "upperLimit": {
+            "type": "boolean",
+            "title": "Upperlimit",
+            "description": "Whether :attr:`reference` is a maximum (salt, sugar) instead of a target.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "label",
+          "unit",
+          "group"
+        ],
+        "title": "NutrientInfo",
+        "description": "One nutrient of the shared vocabulary."
+      },
+      "NutrientValues": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "type": "object"
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "URI identifying the problem type.",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Short, human-readable summary of the problem type."
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "description": "HTTP status code."
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "Explanation specific to this occurrence."
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance",
+            "description": "URI of the request that caused the problem."
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Stable machine-readable code, see :class:`ErrorCode`."
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProblemFieldError"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors",
+            "description": "Validation errors (status 422)."
+          },
+          "retryAfterS": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retryafters",
+            "description": "Seconds after which a retry may succeed (status 429/503)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "title": "Problem",
+        "description": "RFC 9457 problem details, extended by ``code`` (and ``errors``/``retryAfterS`` where they apply)."
+      },
+      "ProblemFieldError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc",
+            "description": "Path to the invalid value, e.g. ``[\"body\", \"title\"]``."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ProblemFieldError",
+        "description": "One input validation error."
+      },
+      "Serving": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "grams": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Grams"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "grams"
+        ],
+        "title": "Serving",
+        "description": "A named portion of a food, e.g. ``1 Becher`` = 150 g."
+      }
+    }
+  }
+}

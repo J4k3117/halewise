@@ -1,0 +1,170 @@
+# Halewise with Docker Compose (CPU only). Several installations on one host: one HALEWISE_INSTANCE each.
+#
+#   cp .env.example .env    # POSTGRES_PASSWORD, HALEWISE_SECRET_KEY, HALEWISE_ALLOWED_HOSTS
+#   docker compose up -d                       # db + app
+#   docker compose --profile ollama up -d      # plus a local Ollama (open models for the coach)
+#
+# Language model for the coach (any OpenAI-compatible server; with the bundled Ollama), in .env:
+#   COMPOSE_PROFILES=ollama
+#   HALEWISE_MODULES__LLM__OPENAI_BASE_URL=http://ollama:11434/v1
+#   HALEWISE_MODULES__LLM__OPENAI_MODEL=qwen3:14b
+# then fetch the model once:  docker compose exec ollama ollama pull qwen3:14b
+# Ollama on another machine: skip the profile and point the base URL there, e.g. http://192.168.1.20:11434/v1.
+# Ollama outside Docker on this machine or an SSH tunnel to another one: http://host.docker.internal:11434/v1.
+# Endpoints and roles can also be set in the app: Settings -> AI models (overrides these defaults).
+#
+# Optional speech recognition for voice messages to the coach (Whisper on the CPU), both lines in .env:
+#   COMPOSE_PROFILES=whisper
+#   HALEWISE_MODULES__LLM__WHISPER_BASE_URL=http://whisper:8000/v1
+#
+# Guide: docs/operations.md
+
+name: ${HALEWISE_INSTANCE:-halewise}
+
+services:
+  db:
+    image: postgres:18-trixie
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: halewise
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: halewise
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      # PostgreSQL 18 images keep their data below /var/lib/postgresql (version subdirectory).
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U halewise -d halewise"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    shm_size: 256mb
+
+  app:
+    image: ${HALEWISE_IMAGE:-halewise:latest}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        HALEWISE_GIT_SHA: ${HALEWISE_GIT_SHA:-}
+        HALEWISE_GIT_BRANCH: ${HALEWISE_GIT_BRANCH:-}
+        HALEWISE_BUILT_AT: ${HALEWISE_BUILT_AT:-}
+    restart: unless-stopped
+    env_file:
+      # deploy/.env; scripts/local-container.sh points this at deploy/.env.local
+      - path: ${HALEWISE_ENV_FILE:-.env}
+        required: false
+    environment:
+      HALEWISE_PROFILE: ${HALEWISE_PROFILE:-prod}
+      HALEWISE_DATABASE_URL: postgresql+asyncpg://halewise:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/halewise
+      HALEWISE_DATA_DIR: /data
+      # localhost stays allowed for the container health check; add your host names in .env.
+      HALEWISE_ALLOWED_HOSTS: localhost,127.0.0.1,${HALEWISE_ALLOWED_HOSTS:-}
+      TZ: ${TZ:-Europe/Berlin}
+      HALEWISE_TIMEZONE: ${HALEWISE_TIMEZONE:-${TZ:-Europe/Berlin}}
+    volumes:
+      - data:/data
+    extra_hosts:
+      # http://host.docker.internal:<port> reaches the Docker host: an Ollama or an SSH tunnel running there
+      # (Docker Desktop has this name already). Guide: docs/local-models.md
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${HALEWISE_BIND:-127.0.0.1}:${HALEWISE_HTTP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+
+  # Local open models (OpenAI-compatible API at http://ollama:11434/v1), only on the project network: no published
+  # port, so only the app reaches it. Models live in the "ollama" volume and survive updates. Guide:
+  # docs/local-models.md (which models, hardware, GPU).
+  ollama:
+    image: ollama/ollama:0.40.6
+    profiles: ["ollama"]
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: ${HALEWISE_OLLAMA_KEEP_ALIVE:-30m}
+      # Context window in tokens; the coach's system prompt and tools need more than Ollama's small default.
+      OLLAMA_CONTEXT_LENGTH: ${HALEWISE_OLLAMA_CONTEXT_LENGTH:-16384}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    # NVIDIA GPU (needs the NVIDIA Container Toolkit on the host): uncomment.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # Speech recognition: speaches (OpenAI-compatible POST /v1/audio/transcriptions), only on the project network
+  # (no published port). The app finds it through [modules.llm] whisper_base_url (see above); without that line it
+  # ignores the service, and with the line but no running service a voice message reports "not reachable".
+  whisper:
+    image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+    profiles: ["whisper"]
+    restart: unless-stopped
+    environment:
+      ENABLE_UI: "false"
+      LOG_LEVEL: info
+      WHISPER__INFERENCE_DEVICE: cpu
+      WHISPER__COMPUTE_TYPE: int8
+      WHISPER__CPU_THREADS: ${HALEWISE_WHISPER_THREADS:-2}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      # Model cache (Hugging Face hub); survives updates, small model ~0.5 GB
+      - whisper:/home/ubuntu/.cache/huggingface/hub
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  # One-shot: speaches does not download models on demand. Fetches the model into the cache once the server is up
+  # (first start: a few minutes; afterwards it answers "already exists" at once). Exits when done.
+  whisper-model:
+    image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+    profiles: ["whisper"]
+    restart: "no"
+    command:
+      - curl
+      - -fsS
+      - --retry
+      - "5"
+      - --retry-all-errors
+      - --retry-delay
+      - "15"
+      - -X
+      - POST
+      - http://whisper:8000/v1/models/${HALEWISE_MODULES__LLM__WHISPER_MODEL:-Systran/faster-whisper-small}
+    depends_on:
+      whisper:
+        condition: service_healthy
+
+volumes:
+  data:
+  db:
+  ollama:
+  whisper:

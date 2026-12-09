@@ -1,0 +1,49 @@
+# --- Python / uv (backend/uv.lock is committed) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.import_linter_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+/backend/build/
+/backend/dist/
+
+# --- Node (frontend/package-lock.json is committed) ---
+node_modules/
+/frontend/dist/
+/frontend/.vite/
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+
+# --- Local configuration and secrets ---
+.env
+.env.*
+!.env.example
+/halewise.toml
+/backend/halewise.toml
+
+# --- Local data (blobs, media, databases) ---
+/data/
+/backend/data/
+*.sqlite3
+
+# --- Editors / OS ---
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Note: contracts/ (generated OpenAPI and tools per module) IS committed - run `make contracts`.
+
+# Local AI assistant state (never published)
+.claude/

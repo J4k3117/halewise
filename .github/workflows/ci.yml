@@ -1,0 +1,83 @@
+# CI for Halewise. Runs on pushes to main and on pull requests (opened or new commits).
+#
+# Actions bills every job rounded up to whole minutes, so backend and frontend share one job. They run one after
+# the other: in parallel they were slower on the 4 vCPUs of the runner (vitest and pytest use all of them).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_COLOR: "1"
+
+jobs:
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: gitleaks - git history and working tree
+        run: make secrets
+
+  check:
+    name: Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18-trixie
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 55433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # Tests create their own databases on this server; "make test" then skips scripts/dev-db.sh.
+      HALEWISE_TEST_DATABASE_URL: postgresql+asyncpg://postgres@127.0.0.1:55433/postgres
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.3.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: |
+          cd backend && uv sync --frozen --group dev
+          cd ../frontend && npm ci
+      - name: Backend - lint, types, import rules, tests
+        run: make check-backend
+      - name: Generated contracts and diagrams are up to date
+        run: |
+          cd backend && uv run --frozen halewise contracts && cd ..
+          git diff --exit-code -- contracts || { echo "::error::run 'make contracts' and commit"; exit 1; }
+          make diagrams-check
+      - name: Frontend - API types, types, lint (incl. boundaries), format, tests
+        working-directory: frontend
+        run: npm run check
+      - name: Frontend - build
+        working-directory: frontend
+        run: npm run build

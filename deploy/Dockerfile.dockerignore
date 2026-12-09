@@ -1,0 +1,26 @@
+# Build context of deploy/Dockerfile is the repository root; send only what the image needs.
+**/.git
+**/.venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.DS_Store
+.github
+.githooks
+docs
+scripts
+backups
+deploy/.env
+deploy/backups
+backend/data
+backend/tests
+frontend/dist
+frontend/coverage
+frontend/e2e
+frontend/playwright-report
+frontend/test-results
+data
+*.log

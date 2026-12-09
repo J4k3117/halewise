@@ -1,0 +1,162 @@
+[project]
+name = "halewise"
+version = "0.1.0"
+description = "Halewise - self-hosted training, nutrition and body weight tracker with an AI personal trainer."
+requires-python = ">=3.13,<3.14"
+license = "AGPL-3.0-only"
+authors = [{ name = "J4k3117" }]
+classifiers = [
+  "Private :: Do Not Upload",
+  "Programming Language :: Python :: 3.13",
+  "Framework :: FastAPI",
+]
+# Declare foreseeable runtime dependencies here so module work rarely needs to touch this file.
+dependencies = [
+  # Web / API
+  "fastapi>=0.143",
+  "uvicorn[standard]>=0.54",
+  "python-multipart>=0.0.32",
+  "httpx>=0.28.1",
+  # Models, configuration, logging
+  "pydantic>=2.14",
+  "pydantic-settings>=2.16",
+  "structlog>=26.1",
+  "uuid-utils>=1.0",
+  "cryptography>=50",
+  # Database
+  "sqlalchemy[asyncio]>=2.1.5,<2.2",
+  "asyncpg>=0.32",
+  "alembic>=1.20",
+]
+
+[project.scripts]
+halewise = "halewise.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.1",
+  "pytest-asyncio>=1.4",
+  "hypothesis>=6.170",
+  "respx>=0.23",
+  "ruff>=0.17",
+  "pyright>=1.1.414",
+  "import-linter>=2.15",
+  "asgi-lifespan>=2.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv]
+required-version = ">=0.13"
+environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
+
+# --------------------------------------------------------------------------------------------------
+# Ruff
+# --------------------------------------------------------------------------------------------------
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "N",
+  "D",        # pydocstyle (Google convention)
+  "UP", "B", "ASYNC", "C4",
+  "DTZ",      # timezone-aware datetimes only (time comes from the Clock)
+  "FAST", "PIE", "PT", "PTH", "RET", "SIM", "BLE", "LOG", "PERF", "RUF",
+]
+ignore = [
+  "D105", "D107",
+  "E501",     # line length is handled by the formatter
+  "RUF001", "RUF002", "RUF003",  # German UI strings contain typographic characters
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path", "fastapi.Body", "fastapi.File"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["halewise"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"migrations/**" = ["D"]
+"src/halewise/cli.py" = ["T20"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+# --------------------------------------------------------------------------------------------------
+# Pyright
+# --------------------------------------------------------------------------------------------------
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+reportUnnecessaryTypeIgnoreComment = "warning"
+
+# --------------------------------------------------------------------------------------------------
+# Pytest
+# --------------------------------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+markers = [
+  "e2e: end-to-end API flow in the demo profile (make e2e-api)",
+  "db: needs the Postgres test server (auto-applied to tests using DB fixtures)",
+]
+filterwarnings = ["error::DeprecationWarning:halewise.*"]
+
+# --------------------------------------------------------------------------------------------------
+# Import rules (docs/architecture/index.md). A module may import only halewise.contracts, halewise.core and
+# the ports of lower layers; tests/architecture/test_imports.py adds the "ports only" rule on top.
+# --------------------------------------------------------------------------------------------------
+[tool.importlinter]
+root_package = "halewise"
+
+[[tool.importlinter.contracts]]
+name = "Module layers 1-6 (same-layer modules are independent)"
+type = "layers"
+containers = ["halewise.modules"]
+layers = [
+  "coach",
+  "insights",
+  "goals | integrations",
+  "training | nutrition | body | activities",
+  "exercises | foods",
+  "settings | llm | jobs",
+]
+
+[[tool.importlinter.contracts]]
+name = "Package layers: entry points > modules > core > contracts"
+type = "layers"
+layers = [
+  "halewise.cli",
+  "halewise.app | halewise.devtools",
+  "halewise.modules",
+  "halewise.core",
+  "halewise.contracts",
+]
+
+[[tool.importlinter.contracts]]
+name = "core never imports modules or entry points"
+type = "forbidden"
+source_modules = ["halewise.core"]
+forbidden_modules = ["halewise.modules", "halewise.app", "halewise.cli", "halewise.devtools"]
+
+[[tool.importlinter.contracts]]
+name = "contracts are a dependency-free shared kernel"
+type = "forbidden"
+source_modules = ["halewise.contracts"]
+forbidden_modules = ["halewise.core", "halewise.modules", "halewise.app", "halewise.cli", "halewise.devtools"]

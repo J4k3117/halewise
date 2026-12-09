@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the AI coach works</title>
+<style>
+  /* Fonts of the app when the frontend dependencies are installed; system fonts otherwise. */
+  @font-face { font-family: "Fira Code"; font-weight: 300 700;
+    src: local("Fira Code"), url("../../frontend/node_modules/@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 100 900;
+    src: local("Inter"), url("../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); }
+  /* Light diagram style: blue-grey page, white cards, navy text, blue accent, mono labels, dark code chips. */
+  :root {
+    --bg: #f3f4f9; --bg-glow: #e8eff7; --card: #ffffff; --border: #dfe5ee; --line: #cfd6e0;
+    --accent: #1d6fd1; --accent-soft: #f2f7fd; --text: #17293a; --muted: #66707e; --faint: #9aa3ae;
+    --success: #10966a; --success-soft: #e6f5ee; --ink: #0f2a3d;
+    --shadow: 0 1px 2px rgba(23, 41, 58, 0.05), 0 2px 8px rgba(23, 41, 58, 0.04);
+    --mono: "Fira Code", ui-monospace, "DejaVu Sans Mono", monospace; --sans: "Inter", system-ui, "DejaVu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .frame { width: 1400px; padding: 48px 56px 44px;
+    background: radial-gradient(ellipse 75% 65% at 0% 0%, var(--bg-glow), var(--bg)); }
+  h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.015em; }
+  h1 span { color: var(--accent); }
+  .lead { margin: 10px 0 0; color: var(--muted); font-size: 17px; line-height: 1.5; max-width: 1040px; }
+  code, .mono { font-family: var(--mono); }
+  .box p code { font-size: 12.5px; color: var(--text); }
+
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 36px; align-items: stretch; }
+  .step { position: relative; padding: 0 14px; }
+  /* Connector between two steps: a short line with an arrow head. */
+  .step:not(:last-child)::before { content: ""; position: absolute; top: 62px; right: -10px; width: 20px; height: 2px;
+    background: var(--line); }
+  .step:not(:last-child)::after { content: ""; position: absolute; top: 57px; right: -9px; width: 8px; height: 8px;
+    border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
+  .box { height: 100%; padding: 18px 18px 16px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    box-shadow: var(--shadow); }
+  .box.hl { border-color: var(--accent); background: var(--accent-soft); }
+  .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #ffffff; font-family: var(--mono); font-weight: 700; font-size: 14px; }
+  .box h2 { margin: 12px 0 6px; font-size: 18px; font-weight: 650; color: var(--text); }
+  .box p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); font-size: 12px;
+    color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+  .chip.a { border-color: var(--accent); color: var(--accent); }
+  /* Tool names (step 4) as small dark info chips. */
+  .step:nth-child(4) .chip { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+
+  .bottom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; margin-top: 34px; }
+  .panel { padding: 20px 22px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    box-shadow: var(--shadow); }
+  .panel h3 { margin: 0 0 14px; font-size: 16px; color: var(--accent); font-weight: 650; }
+  .chat { display: flex; flex-direction: column; gap: 12px; font-family: var(--mono); font-size: 14px; }
+  .me { align-self: flex-end; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: #ffffff; }
+  .card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid color-mix(in oklab, var(--success) 30%, var(--border)); background: var(--success-soft); }
+  .card .ok { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--success); position: relative; flex: none; }
+  .card .ok::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px;
+    border: solid var(--success); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .card .t { flex: 1; color: var(--text); }
+  .btn { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); font-size: 12px;
+    color: var(--text); }
+  .btn.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+  .reply { color: var(--text); }
+  .call { margin-top: 2px; padding: 10px 12px; border-radius: 8px; background: var(--ink); color: rgba(255, 255, 255, 0.82);
+    font-size: 12.5px; line-height: 1.6; white-space: pre; }
+  .call b { color: #ffffff; font-weight: 600; }
+  ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  li + li { margin-top: 6px; }
+  li b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <h1>How the <span>AI coach</span> works</h1>
+  <p class="lead">The user writes (or says) what happened. A language model of the user's choice, running at home or
+    hosted, decides which tools to call. The modules do the actual work, and every change comes back as a card. New and
+    changed entries can be undone there.</p>
+
+  <div class="flow">
+    <div class="step"><div class="box">
+      <span class="num">1</span><h2>User</h2>
+      <p>Chat or voice message from any page, through the coach button. Meal and progress photos come from the Nutrition and Weight pages.</p>
+      <div class="chips"><span class="chip">"I weigh 84.2 kg"</span><span class="chip">"ate 200 g skyr"</span><span class="chip">voice</span><span class="chip">photo</span></div>
+    </div></div>
+    <div class="step"><div class="box">
+      <span class="num">2</span><h2>Coach module</h2>
+      <p>Builds the prompt: the daily budget, the next routine and the trend (from <code>insights</code>), the chat history and the list of tools.</p>
+      <div class="chips"><span class="chip">context</span><span class="chip">history</span><span class="chip">tool list</span></div>
+    </div></div>
+    <div class="step"><div class="box hl">
+      <span class="num">3</span><h2>Language model</h2>
+      <p>Any OpenAI-compatible server behind the <code>llm</code> port. Voice goes through Whisper first.</p>
+      <div class="chips"><span class="chip a">Ollama</span><span class="chip">vLLM</span><span class="chip">LM Studio</span><span class="chip">hosted API</span><span class="chip">demo fake</span></div>
+    </div></div>
+    <div class="step"><div class="box">
+      <span class="num">4</span><h2>Tools</h2>
+      <p>The model answers with tool calls. Each module offers its own, named <code>&lt;module&gt;_&lt;verb&gt;</code>, validated by a JSON schema.</p>
+      <div class="chips"><span class="chip">body_add_weight</span><span class="chip">nutrition_add_entry</span><span class="chip">training_log_set</span><span class="chip">foods_search</span></div>
+    </div></div>
+    <div class="step"><div class="box">
+      <span class="num">5</span><h2>Modules</h2>
+      <p>The module's service checks the input and writes to its own tables. It is the same code the app's pages use.</p>
+      <div class="chips"><span class="chip">body</span><span class="chip">nutrition</span><span class="chip">training</span><span class="chip">exercises</span><span class="chip">foods</span></div>
+    </div></div>
+  </div>
+
+  <div class="bottom">
+    <div class="panel">
+      <h3>6 · The answer: an action card with undo</h3>
+      <div class="chat">
+        <div class="me">I weigh 84.2 kg today</div>
+        <div class="call"><b>tool call</b>  body_add_weight {"weight_kg": 84.2}
+<b>result</b>     "Weight 84.2 kg logged"
+<b>undo</b>       body_delete_weight {"measurement_id": "…"}</div>
+        <div class="card"><span class="ok"></span><span class="t">Weight 84.2 kg logged</span><span class="btn">↶ Undo</span><span class="btn ghost">↗ Open</span></div>
+        <div class="reply">Done: Weight 84.2 kg logged. Keep it up!</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Why it is built this way</h3>
+      <ul>
+        <li><b>Tools are the only way in.</b> The coach cannot touch the database directly; it uses the same checked services as the UI.</li>
+        <li><b>New and changed entries are reversible.</b> Such a tool returns its own undo call, and the card's button runs it. Deletions cannot be undone.</li>
+        <li><b>Any model, any server.</b> Halewise talks to Ollama on local hardware or to any hosted OpenAI-compatible API with a key.</li>
+        <li><b>Live everywhere.</b> Modules publish events; open pages refresh as soon as the coach logs something.</li>
+        <li><b>Testable.</b> The demo and the tests use a rule-based fake model without network access or costs.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

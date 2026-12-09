@@ -1,0 +1,274 @@
+[
+  {
+    "name": "foods_create",
+    "description": "Create a custom food with its nutrients per 100 g and an optional serving size.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``foods_create``.",
+      "properties": {
+        "name": {
+          "description": "Name of the food, e.g. 'Omas Linsensuppe'.",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "brand": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Brand or manufacturer.",
+          "title": "Brand"
+        },
+        "kcal": {
+          "description": "Energy in kcal per 100 g.",
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Kcal",
+          "type": "number"
+        },
+        "protein": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Protein in g per 100 g.",
+          "title": "Protein"
+        },
+        "fat": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fat in g per 100 g.",
+          "title": "Fat"
+        },
+        "saturated_fat": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Saturated fat in g per 100 g.",
+          "title": "Saturated Fat"
+        },
+        "carbs": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Carbohydrates in g per 100 g.",
+          "title": "Carbs"
+        },
+        "sugar": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Sugar in g per 100 g.",
+          "title": "Sugar"
+        },
+        "fiber": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fibre in g per 100 g.",
+          "title": "Fiber"
+        },
+        "salt": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Salt in g per 100 g.",
+          "title": "Salt"
+        },
+        "serving_label": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Serving name in the user's language, e.g. '1 plate'.",
+          "title": "Serving Label"
+        },
+        "serving_grams": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 5000,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Grams of one serving.",
+          "title": "Serving Grams"
+        },
+        "micros": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Further nutrients per 100 g by code (see /api/foods/nutrients), e.g. {'vitamin_c': 12, 'iron': 2.1, 'calcium': 120} - vitamins and minerals in mg or µg as listed there.",
+          "title": "Micros"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Web page the values come from (manufacturer page or nutrition table); give it after a web lookup.",
+          "title": "Source Url"
+        },
+        "barcode": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{8,14}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "EAN/UPC of the product (8-14 digits); give it when the user scanned one, so the next scan finds it.",
+          "title": "Barcode"
+        }
+      },
+      "required": [
+        "name",
+        "kcal"
+      ],
+      "title": "CreateArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "foods_delete",
+    "description": "Delete a custom food by its ID.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``foods_delete``.",
+      "properties": {
+        "food_id": {
+          "description": "ID of a custom food (returned by foods_create).",
+          "title": "Food Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "food_id"
+      ],
+      "title": "DeleteArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "foods_search",
+    "description": "Search the food database (custom and cached foods, Open Food Facts, USDA). Returns IDs, kcal and macros per 100 g and serving sizes.",
+    "mutates": false,
+    "inputSchema": {
+      "description": "Arguments of ``foods_search``.",
+      "properties": {
+        "query": {
+          "description": "Food name, e.g. 'Skyr' or 'Haferflocken'.",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 5,
+          "description": "Maximum number of results.",
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "SearchArgs",
+      "type": "object"
+    }
+  }
+]

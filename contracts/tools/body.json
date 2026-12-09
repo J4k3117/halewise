@@ -1,0 +1,112 @@
+[
+  {
+    "name": "body_add_weight",
+    "description": "Record the user's current body (scale) weight in kg.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``body_add_weight``.",
+      "properties": {
+        "weight_kg": {
+          "description": "Scale weight in kilograms.",
+          "exclusiveMaximum": 400,
+          "exclusiveMinimum": 20,
+          "title": "Weight Kg",
+          "type": "number"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional note, e.g. 'after training'.",
+          "title": "Note"
+        },
+        "body_fat_pct": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 75,
+              "exclusiveMinimum": 2,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Body fat in percent shown by the scale, only if the user names it.",
+          "title": "Body Fat Pct"
+        }
+      },
+      "required": [
+        "weight_kg"
+      ],
+      "title": "AddWeightArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "body_delete_weight",
+    "description": "Delete a body weight measurement by its ID.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``body_delete_weight``.",
+      "properties": {
+        "measurement_id": {
+          "description": "ID returned by body_add_weight.",
+          "title": "Measurement Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "measurement_id"
+      ],
+      "title": "DeleteWeightArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "body_get_progress",
+    "description": "Get the latest rough AI assessments of the user's progress photos (newest first: photo day, reference day, body fat range kfaVon-kfaBis in percent, richtung besser/gleich/schlechter, empfehlung diaet_weiter/halten/aufbau/recomp, short reason in the user's language) and whether new photos are due. The assessments are rough estimates from photos; use them for the decision cut vs. bulk, not as exact values.",
+    "mutates": false,
+    "inputSchema": {
+      "description": "Arguments of ``body_get_progress``.",
+      "properties": {
+        "count": {
+          "default": 3,
+          "description": "How many of the latest photo assessments to report.",
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "title": "ProgressArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "body_get_trend",
+    "description": "Get daily scale weight and smoothed trend weight for the last N days. Where the scale estimated body fat, a point also has bodyFatPct and its smoothed bodyFatTrendPct; this bioimpedance estimate is unreliable day to day, only the trend over weeks is meaningful.",
+    "mutates": false,
+    "inputSchema": {
+      "description": "Arguments of ``body_get_trend``.",
+      "properties": {
+        "days": {
+          "default": 30,
+          "description": "How many days back to report.",
+          "maximum": 730,
+          "minimum": 1,
+          "title": "Days",
+          "type": "integer"
+        }
+      },
+      "title": "TrendArgs",
+      "type": "object"
+    }
+  }
+]

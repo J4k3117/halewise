@@ -1,0 +1,711 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – exercises",
+    "description": "Exercise library: Muscle groups and exercises (built-in library plus custom exercises), each with a primary and secondary muscle groups.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/exercises/muscle-groups": {
+      "get": {
+        "tags": [
+          "exercises"
+        ],
+        "summary": "List Muscle Groups",
+        "description": "List the muscle groups in display order with their body region (labels in the user's language).",
+        "operationId": "exercises_list_muscle_groups",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MuscleGroupInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Exercises List Muscle Groups"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercises": {
+      "get": {
+        "tags": [
+          "exercises"
+        ],
+        "summary": "List Exercises",
+        "description": "List exercises: all, by muscle group, by search words or by IDs.",
+        "operationId": "exercises_list_exercises",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search words (any order).",
+              "title": "Q"
+            },
+            "description": "Search words (any order)."
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MuscleGroup"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Primary muscle group.",
+              "title": "Group"
+            },
+            "description": "Primary muscle group."
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only these exercises (in this order).",
+              "title": "Ids"
+            },
+            "description": "Only these exercises (in this order)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 500,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Exercise"
+                  },
+                  "title": "Response Exercises List Exercises"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "exercises"
+        ],
+        "summary": "Create Exercise",
+        "description": "Create a custom exercise.",
+        "operationId": "exercises_create_exercise",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExerciseIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercises/{exercise_id}": {
+      "get": {
+        "tags": [
+          "exercises"
+        ],
+        "summary": "Get Exercise",
+        "description": "Get one exercise.",
+        "operationId": "exercises_get_exercise",
+        "parameters": [
+          {
+            "name": "exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Exercise Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "exercises"
+        ],
+        "summary": "Update Exercise",
+        "description": "Rename or re-categorize a custom exercise.",
+        "operationId": "exercises_update_exercise",
+        "parameters": [
+          {
+            "name": "exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Exercise Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExerciseUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "exercises"
+        ],
+        "summary": "Delete Exercise",
+        "description": "Delete a custom exercise (it disappears from routines; logged workouts keep their sets).",
+        "operationId": "exercises_delete_exercise",
+        "parameters": [
+          {
+            "name": "exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Exercise Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BodyRegion": {
+        "type": "string",
+        "enum": [
+          "chest",
+          "back",
+          "shoulders",
+          "arms",
+          "legs",
+          "core"
+        ]
+      },
+      "Equipment": {
+        "type": "string",
+        "enum": [
+          "barbell",
+          "dumbbell",
+          "ez_bar",
+          "machine",
+          "smith_machine",
+          "cable",
+          "bodyweight",
+          "kettlebell",
+          "band",
+          "other"
+        ]
+      },
+      "Exercise": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug",
+            "description": "Stable key of a built-in exercise (``None`` for custom exercises)."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Name in the user's language for built-in exercises (``\"Lat Pulldown\"`` / ``\"Latziehen\"``); custom\nexercises keep the name the user gave them."
+          },
+          "primaryGroup": {
+            "$ref": "#/components/schemas/MuscleGroup"
+          },
+          "secondaryGroups": {
+            "items": {
+              "$ref": "#/components/schemas/MuscleGroup"
+            },
+            "type": "array",
+            "title": "Secondarygroups",
+            "description": "Muscle groups that also work; they count half (:data:`SECONDARY_GROUP_WEIGHT`) in volume analyses."
+          },
+          "equipment": {
+            "$ref": "#/components/schemas/Equipment"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ExerciseKind"
+          },
+          "custom": {
+            "type": "boolean",
+            "title": "Custom",
+            "description": "Created by the user (only custom exercises can be renamed or deleted)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "primaryGroup",
+          "equipment",
+          "kind",
+          "custom"
+        ],
+        "title": "Exercise",
+        "description": "An exercise of the library (built-in) or created by the user (custom)."
+      },
+      "ExerciseIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "primaryGroup": {
+            "$ref": "#/components/schemas/MuscleGroup"
+          },
+          "secondaryGroups": {
+            "items": {
+              "$ref": "#/components/schemas/MuscleGroup"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Secondarygroups"
+          },
+          "equipment": {
+            "$ref": "#/components/schemas/Equipment",
+            "default": "other"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ExerciseKind",
+            "default": "weight_reps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "primaryGroup"
+        ],
+        "title": "ExerciseIn",
+        "description": "A new custom exercise."
+      },
+      "ExerciseKind": {
+        "type": "string",
+        "enum": [
+          "weight_reps",
+          "reps",
+          "time",
+          "distance"
+        ]
+      },
+      "ExerciseUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "primaryGroup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MuscleGroup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secondaryGroups": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/MuscleGroup"
+                },
+                "type": "array",
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secondarygroups"
+          },
+          "equipment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Equipment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExerciseKind"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ExerciseUpdate",
+        "description": "Changes to a custom exercise (omitted fields stay as they are)."
+      },
+      "MuscleGroup": {
+        "type": "string",
+        "enum": [
+          "chest",
+          "back",
+          "upper_back",
+          "lower_back",
+          "shoulders",
+          "side_delts",
+          "rear_delts",
+          "biceps",
+          "triceps",
+          "forearms",
+          "quads",
+          "hamstrings",
+          "glutes",
+          "adductors",
+          "calves",
+          "abs"
+        ]
+      },
+      "MuscleGroupInfo": {
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/MuscleGroup"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BodyRegion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "regionLabel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regionlabel"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "MuscleGroupInfo",
+        "description": "A muscle group with its label (in the user's language) and body region."
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "URI identifying the problem type.",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Short, human-readable summary of the problem type."
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "description": "HTTP status code."
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "Explanation specific to this occurrence."
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance",
+            "description": "URI of the request that caused the problem."
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Stable machine-readable code, see :class:`ErrorCode`."
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProblemFieldError"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors",
+            "description": "Validation errors (status 422)."
+          },
+          "retryAfterS": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retryafters",
+            "description": "Seconds after which a retry may succeed (status 429/503)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "title": "Problem",
+        "description": "RFC 9457 problem details, extended by ``code`` (and ``errors``/``retryAfterS`` where they apply)."
+      },
+      "ProblemFieldError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc",
+            "description": "Path to the invalid value, e.g. ``[\"body\", \"title\"]``."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ProblemFieldError",
+        "description": "One input validation error."
+      }
+    }
+  }
+}

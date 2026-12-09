@@ -1,0 +1,193 @@
+{
+  "nav": {
+    "label": "Training"
+  },
+  "title": "Training",
+  "empty": {
+    "title": "Noch kein Trainingsplan",
+    "text": "Leg einen Plan an, z. B. „4er-Split“, und füge Routinen wie „Oberkörper A“ hinzu."
+  },
+  "plan": {
+    "label": "Aktiver Plan",
+    "none": "Kein Plan aktiv. Tippe hier, um einen zu wählen.",
+    "nameLabel": "Name des Plans",
+    "namePlaceholder": "z. B. 4er-Split",
+    "create": "Plan anlegen",
+    "rename": "Plan umbenennen",
+    "switch": "Plan wechseln",
+    "plans": "Deine Pläne",
+    "active": "aktiv",
+    "activate": "{{name}} aktivieren",
+    "new": "Neuer Plan",
+    "delete": "{{name}} löschen",
+    "deleteConfirm": "Plan „{{name}}“ mit allen Routinen löschen? Deine Workouts bleiben erhalten."
+  },
+  "routine": {
+    "title": "Routinen",
+    "none": "Noch keine Routinen. Tippe oben auf +, um eine anzulegen.",
+    "nameLabel": "Name der Routine",
+    "namePlaceholder": "z. B. Oberkörper A",
+    "add": "Routine hinzufügen",
+    "next": "Als Nächstes",
+    "running": "Läuft",
+    "exercises_one": "{{count}} Übung",
+    "exercises_other": "{{count}} Übungen",
+    "edit": "{{name}} bearbeiten",
+    "moveUp": "{{name}} nach oben",
+    "moveDown": "{{name}} nach unten",
+    "delete": "{{name}} löschen",
+    "deleteConfirm": "Routine „{{name}}“ löschen? Deine Workouts bleiben erhalten.",
+    "rename": "Routine umbenennen",
+    "notFound": "Diese Routine gibt es nicht (mehr)."
+  },
+  "editor": {
+    "empty": "Noch keine Übungen. Füge die erste hinzu.",
+    "addExercise": "Übung hinzufügen",
+    "sets": "Sätze",
+    "repMin": "Wdh. min",
+    "repMax": "Wdh. max",
+    "moveUp": "{{name}} nach oben",
+    "moveDown": "{{name}} nach unten",
+    "remove": "{{name}} entfernen",
+    "list": "Übungen der Routine",
+    "step": "Gewichtsschritt",
+    "stepUnit": "kg Schritt"
+  },
+  "picker": {
+    "title": "Übung auswählen",
+    "search": "Übung suchen",
+    "searchPlaceholder": "Suchen, z. B. Latziehen",
+    "recent": "Zuletzt benutzt",
+    "groups": "Muskelgruppen",
+    "back": "Alle Muskelgruppen",
+    "results": "Übungen",
+    "noResults": "Keine Übung gefunden.",
+    "pick": "{{name}} hinzufügen",
+    "custom": {
+      "open": "Eigene Übung anlegen",
+      "title": "Eigene Übung",
+      "name": "Name der Übung",
+      "group": "Muskelgruppe",
+      "create": "Anlegen und hinzufügen"
+    }
+  },
+  "groups": {
+    "chest": "Brust",
+    "back": "Lat",
+    "upper_back": "Oberer Rücken",
+    "lower_back": "Unterer Rücken",
+    "shoulders": "Vordere Schulter",
+    "side_delts": "Seitliche Schulter",
+    "rear_delts": "Hintere Schulter",
+    "biceps": "Bizeps",
+    "triceps": "Trizeps",
+    "forearms": "Unterarme",
+    "quads": "Quadrizeps",
+    "hamstrings": "Beinbizeps",
+    "glutes": "Gesäß",
+    "adductors": "Adduktoren",
+    "calves": "Waden",
+    "abs": "Bauch"
+  },
+  "regions": {
+    "chest": "Brust",
+    "back": "Rücken",
+    "shoulders": "Schultern",
+    "arms": "Arme",
+    "legs": "Beine",
+    "core": "Bauch"
+  },
+  "start": {
+    "next": "Training starten: {{name}}",
+    "continue": "Training fortsetzen: {{name}}"
+  },
+  "running": {
+    "title": "{{name}} läuft noch",
+    "text": "Du hast heute schon ein Training angefangen.",
+    "continue": "Fortsetzen",
+    "switch": "Beenden und {{name}} starten"
+  },
+  "history": {
+    "title": "Letzte Workouts",
+    "sets_one": "{{count}} Satz",
+    "sets_other": "{{count}} Sätze",
+    "running": "läuft",
+    "open": "{{name}} vom {{day}} öffnen",
+    "all": "Alle anzeigen",
+    "pageTitle": "Trainingshistorie",
+    "empty": "Noch keine Workouts.",
+    "more": "Mehr laden",
+    "delete": "{{name}} vom {{day}} löschen",
+    "deleteConfirm": "Workout „{{name}}“ vom {{day}} löschen? Das lässt sich nicht rückgängig machen."
+  },
+  "workout": {
+    "finished": "Beendet",
+    "empty": "Noch keine Übungen. Füge unten eine hinzu.",
+    "notFound": "Dieses Workout gibt es nicht (mehr).",
+    "target": "Ziel: {{sets}} × {{reps}}",
+    "last": "Letztes Mal: {{summary}}",
+    "lastNone": "Zum ersten Mal – viel Erfolg!",
+    "exercises": "Übungen",
+    "setCount_one": "{{count}} Satz",
+    "setCount_other": "{{count}} Sätze",
+    "sets": "Sätze",
+    "set": "Satz {{n}}",
+    "warmup": "Aufwärmsatz",
+    "warmupToggle": "Aufwärmen",
+    "weight": "Gewicht",
+    "reps": "Wdh.",
+    "repsUnit": "Wdh.",
+    "removeSet": "{{set}} entfernen",
+    "addSet": "Satz hinzufügen",
+    "addExercise": "Übung hinzufügen",
+    "finish": "Training beenden",
+    "done": "Fertig",
+    "delete": "Workout löschen",
+    "deleteConfirm": "Dieses Workout löschen? Das lässt sich nicht rückgängig machen.",
+    "cancel": "Abbrechen",
+    "cancelAction": "Training abbrechen",
+    "cancelConfirm": "Training abbrechen? Alle Einträge dieses Trainings werden verworfen."
+  },
+  "progression": {
+    "up": "Stärker als beim Mal davor",
+    "flat": "Wie beim Mal davor",
+    "down": "Schwächer als beim Mal davor",
+    "suggest": "Vorschlag: {{weight}} kg",
+    "apply": "Vorschlag übernehmen: {{weight}} kg"
+  },
+  "volume": {
+    "title": {
+      "week": "Wochenplan – Sätze pro Muskelgruppe",
+      "session": "Volumen pro Einheit"
+    },
+    "empty": "Noch keine Übungen geplant.",
+    "limitWeek": "Ziel pro Muskelgruppe und Woche: meist {{min}}–{{max}} Arbeitssätze, kleinere Gruppen eigene Ziele (z. B. Adduktoren 4–12). „Optimal“ erst ab dem Minimum. Regionen zeigen nur die Summe – die Ziele gelten pro Muskel. Jede Routine einmal pro Woche; Nebenmuskeln zählen halb.",
+    "limitSession": "Ziel: höchstens {{max}} Arbeitssätze pro Muskelgruppe und Einheit (Nebenmuskeln zählen halb).",
+    "doneOfPlanned": "Links: diese Woche gemacht, rechts: geplant. Beide Zahlen sind nach den Grenzwerten des Muskels gefärbt – gemacht wird grün, sobald die Untergrenze erreicht ist."
+  },
+  "stats": {
+    "link": "Statistik"
+  },
+  "edit": {
+    "title": "Übung bearbeiten",
+    "open": "{{name}} bearbeiten",
+    "name": "Name",
+    "primary": "Hauptmuskelgruppe",
+    "secondary": "Nebenmuskeln (zählen halb)",
+    "equipment": "Ausrüstung",
+    "delete": "Übung löschen",
+    "deleteConfirm": "Übung „{{name}}“ löschen? Sie verschwindet aus deinen Routinen, trainierte Sätze bleiben im Verlauf."
+  },
+  "equipment": {
+    "barbell": "Langhantel",
+    "dumbbell": "Kurzhantel",
+    "ez_bar": "SZ-Stange",
+    "machine": "Maschine",
+    "smith_machine": "Multipresse",
+    "cable": "Kabelzug",
+    "bodyweight": "Körpergewicht",
+    "kettlebell": "Kettlebell",
+    "band": "Band",
+    "other": "Sonstiges"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "nav": {
+    "label": "Training"
+  },
+  "title": "Training",
+  "empty": {
+    "title": "No training plan yet",
+    "text": "Create a plan, e.g. “4-day split”, and add routines such as “Upper body A”."
+  },
+  "plan": {
+    "label": "Active plan",
+    "none": "No active plan. Tap here to choose one.",
+    "nameLabel": "Plan name",
+    "namePlaceholder": "e.g. 4-day split",
+    "create": "Create plan",
+    "rename": "Rename plan",
+    "switch": "Switch plan",
+    "plans": "Your plans",
+    "active": "active",
+    "activate": "Activate {{name}}",
+    "new": "New plan",
+    "delete": "Delete {{name}}",
+    "deleteConfirm": "Delete plan “{{name}}” with all its routines? Your workouts are kept."
+  },
+  "routine": {
+    "title": "Routines",
+    "none": "No routines yet. Tap + above to add one.",
+    "nameLabel": "Routine name",
+    "namePlaceholder": "e.g. Upper body A",
+    "add": "Add routine",
+    "next": "Up next",
+    "running": "Running",
+    "exercises_one": "{{count}} exercise",
+    "exercises_other": "{{count}} exercises",
+    "edit": "Edit {{name}}",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "delete": "Delete {{name}}",
+    "deleteConfirm": "Delete routine “{{name}}”? Your workouts are kept.",
+    "rename": "Rename routine",
+    "notFound": "This routine does not exist (any more)."
+  },
+  "editor": {
+    "empty": "No exercises yet. Add the first one.",
+    "addExercise": "Add exercise",
+    "sets": "Sets",
+    "repMin": "Reps min",
+    "repMax": "Reps max",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "remove": "Remove {{name}}",
+    "list": "Exercises of the routine",
+    "step": "Weight step",
+    "stepUnit": "kg step"
+  },
+  "picker": {
+    "title": "Choose exercise",
+    "search": "Search exercise",
+    "searchPlaceholder": "Search, e.g. lat pulldown",
+    "recent": "Recently used",
+    "groups": "Muscle groups",
+    "back": "All muscle groups",
+    "results": "Exercises",
+    "noResults": "No exercise found.",
+    "pick": "Add {{name}}",
+    "custom": {
+      "open": "Create custom exercise",
+      "title": "Custom exercise",
+      "name": "Exercise name",
+      "group": "Muscle group",
+      "create": "Create and add"
+    }
+  },
+  "groups": {
+    "chest": "Chest",
+    "back": "Lats",
+    "upper_back": "Upper back",
+    "lower_back": "Lower back",
+    "shoulders": "Front delts",
+    "side_delts": "Side delts",
+    "rear_delts": "Rear delts",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "forearms": "Forearms",
+    "quads": "Quads",
+    "hamstrings": "Hamstrings",
+    "glutes": "Glutes",
+    "adductors": "Adductors",
+    "calves": "Calves",
+    "abs": "Abs"
+  },
+  "regions": {
+    "chest": "Chest",
+    "back": "Back",
+    "shoulders": "Shoulders",
+    "arms": "Arms",
+    "legs": "Legs",
+    "core": "Core"
+  },
+  "start": {
+    "next": "Start workout: {{name}}",
+    "continue": "Continue workout: {{name}}"
+  },
+  "running": {
+    "title": "{{name}} is still running",
+    "text": "You already started a workout today.",
+    "continue": "Continue",
+    "switch": "Finish and start {{name}}"
+  },
+  "history": {
+    "title": "Recent workouts",
+    "sets_one": "{{count}} set",
+    "sets_other": "{{count}} sets",
+    "running": "in progress",
+    "open": "Open {{name}} of {{day}}",
+    "all": "Show all",
+    "pageTitle": "Workout history",
+    "empty": "No workouts yet.",
+    "more": "Load more",
+    "delete": "Delete {{name}} from {{day}}",
+    "deleteConfirm": "Delete the workout “{{name}}” from {{day}}? This cannot be undone."
+  },
+  "workout": {
+    "finished": "Finished",
+    "empty": "No exercises yet. Add one below.",
+    "notFound": "This workout does not exist (any more).",
+    "target": "Target: {{sets}} × {{reps}}",
+    "last": "Last time: {{summary}}",
+    "lastNone": "First time – good luck!",
+    "exercises": "Exercises",
+    "setCount_one": "{{count}} set",
+    "setCount_other": "{{count}} sets",
+    "sets": "Sets",
+    "set": "Set {{n}}",
+    "warmup": "Warm-up set",
+    "warmupToggle": "Warm-up",
+    "weight": "Weight",
+    "reps": "Reps",
+    "repsUnit": "reps",
+    "removeSet": "Remove {{set}}",
+    "addSet": "Add set",
+    "addExercise": "Add exercise",
+    "finish": "Finish workout",
+    "done": "Done",
+    "delete": "Delete workout",
+    "deleteConfirm": "Delete this workout? This cannot be undone.",
+    "cancel": "Cancel",
+    "cancelAction": "Cancel workout",
+    "cancelConfirm": "Cancel the workout? All entries of this workout are discarded."
+  },
+  "progression": {
+    "up": "Stronger than the time before",
+    "flat": "Same as the time before",
+    "down": "Weaker than the time before",
+    "suggest": "Suggestion: {{weight}} kg",
+    "apply": "Use suggestion: {{weight}} kg"
+  },
+  "volume": {
+    "title": {
+      "week": "Weekly plan – sets per muscle group",
+      "session": "Volume per session"
+    },
+    "empty": "No exercises planned yet.",
+    "limitWeek": "Target per muscle group and week: mostly {{min}}–{{max}} working sets, smaller groups have their own targets (e.g. adductors 4–12). \"Optimal\" only from the minimum. Regions only show the sum – targets apply per muscle. Each routine once a week; secondary muscles count half.",
+    "limitSession": "Target: at most {{max}} working sets per muscle group and session (secondary muscles count half).",
+    "doneOfPlanned": "Left: done this week, right: planned. Both numbers are coloured against the muscle's limits – done turns green once the lower limit is reached."
+  },
+  "stats": {
+    "link": "Statistics"
+  },
+  "edit": {
+    "title": "Edit exercise",
+    "open": "Edit {{name}}",
+    "name": "Name",
+    "primary": "Main muscle group",
+    "secondary": "Secondary muscles (count half)",
+    "equipment": "Equipment",
+    "delete": "Delete exercise",
+    "deleteConfirm": "Delete the exercise “{{name}}”? It disappears from your routines; logged sets stay in your history."
+  },
+  "equipment": {
+    "barbell": "Barbell",
+    "dumbbell": "Dumbbell",
+    "ez_bar": "EZ bar",
+    "machine": "Machine",
+    "smith_machine": "Smith machine",
+    "cable": "Cable",
+    "bodyweight": "Bodyweight",
+    "kettlebell": "Kettlebell",
+    "band": "Band",
+    "other": "Other"
+  }
+}

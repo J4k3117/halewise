@@ -1,0 +1,78 @@
+{
+  "title": "Coach",
+  "empty": {
+    "title": "Your AI coach",
+    "description": "Just write what you ate, trained or weighed – the coach logs it for you. For example:",
+    "examples": {
+      "weight": "82.4 kg",
+      "food": "Ate 200 g skyr",
+      "trend": "How is my weight developing?"
+    }
+  },
+  "composer": {
+    "label": "Message to your coach",
+    "placeholder": "Write to your coach …",
+    "send": "Send"
+  },
+  "status": {
+    "thinking": "Thinking …"
+  },
+  "notice": {
+    "paused": "The coach is paused until {{time}} – the usage limit is reached."
+  },
+  "action": {
+    "undo": "Undo",
+    "undone": "Undone",
+    "open": "Open"
+  },
+  "sessions": {
+    "toggle": "History",
+    "title": "Earlier chats",
+    "empty": "No chats yet.",
+    "untitled": "Untitled",
+    "today": "Today",
+    "delete": "Delete chat of {{date}}",
+    "deleteConfirm": "Delete the chat of {{date}} with all messages?"
+  },
+  "overlay": {
+    "open": "Open coach",
+    "title": "Coach",
+    "from": "Coach · {{date}}",
+    "openReview": "Open coach – new weekly review"
+  },
+  "photo": "Photo",
+  "review": {
+    "title": "Weekly review",
+    "sessionTitle": "Weekly review week {{week}}",
+    "enabled": "Automatic",
+    "weekday": "Weekday",
+    "time": "Time",
+    "weekdays": {
+      "0": "Monday",
+      "1": "Tuesday",
+      "2": "Wednesday",
+      "3": "Thursday",
+      "4": "Friday",
+      "5": "Saturday",
+      "6": "Sunday"
+    },
+    "hint": "The coach then writes you a review of training, nutrition and weight – with 3 points for next week.",
+    "create": "Write review now",
+    "creating": "Coach is writing …",
+    "unread": "Unread"
+  },
+  "voice": {
+    "start": "Record a voice message",
+    "stop": "Stop recording",
+    "recording": "Recording: {{time}} of {{max}}",
+    "transcribing": "Turning speech into text …",
+    "errors": {
+      "denied": "No access to the microphone. Allow it in the browser settings and try again.",
+      "unsupported": "Your browser cannot record here. Recording only works over HTTPS (or localhost).",
+      "noMicrophone": "No microphone found.",
+      "empty": "Nothing understood – please try again.",
+      "failed": "The recording did not work.",
+      "unavailable": "Speech recognition is not reachable right now. Try again later or type."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "appName": "Halewise",
+  "claim": "Training, Ernährung, Gewicht.",
+  "loading": "Lädt …",
+  "close": "Schließen",
+  "back": "Zurück",
+  "dismiss": "Ausblenden",
+  "retry": "Erneut versuchen",
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "delete": "Löschen",
+  "add": "Hinzufügen",
+  "today": "Heute",
+  "kg": "kg",
+  "kcal": "kcal",
+  "placeholder": {
+    "comingSoon": "Kommt bald · siehe Issue {{issue}}"
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen.",
+    "network": "Der Server ist gerade nicht erreichbar.",
+    "notFound": "Nicht gefunden – vielleicht wurde es gelöscht.",
+    "unavailable": "Ein benötigter Dienst ist gerade nicht erreichbar. Versuch es gleich noch einmal.",
+    "rateLimited": "Das Modell ist gerade ausgelastet. Versuch es gleich noch einmal.",
+    "unauthorized": "Zugang verweigert – öffne Halewise einmal mit deinem Zugangstoken."
+  },
+  "theme": {
+    "halewiseBronze": {
+      "label": "Halewise-Bronze",
+      "description": "Dunkel mit Bronze-Akzent – der Standard."
+    },
+    "nachtblau": {
+      "label": "Nachtblau",
+      "description": "Dunkel mit blauem Akzent."
+    },
+    "hell": {
+      "label": "Hell",
+      "description": "Helle Flächen, dunkle Schrift."
+    }
+  },
+  "confirm": {
+    "title": "Bist du sicher?",
+    "confirm": "Ja",
+    "cancel": "Abbrechen"
+  },
+  "ok": "OK",
+  "build": {
+    "version": "Version",
+    "local": "lokal",
+    "commit": "Commit {{commit}}",
+    "builtAt": "gebaut {{date}}"
+  },
+  "volume": {
+    "sets_one": "{{sets}} Satz",
+    "sets_other": "{{sets}} Sätze",
+    "rating": {
+      "low": "zu wenig",
+      "optimal": "optimal",
+      "high": "zu viel"
+    }
+  },
+  "charts": {
+    "empty": "Noch keine Daten.",
+    "noValue": "keine Daten",
+    "target": "Ziel",
+    "legend": "Legende",
+    "status": {
+      "low": "zu wenig",
+      "ok": "im Ziel",
+      "high": "zu viel"
+    },
+    "range": {
+      "label": "Zeitraum",
+      "4w": "4W",
+      "12w": "12W",
+      "6m": "6M",
+      "1y": "1J",
+      "all": "Alles"
+    }
+  }
+}

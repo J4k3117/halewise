@@ -1,0 +1,138 @@
+{
+  "nav": {
+    "label": "Gewicht"
+  },
+  "title": "Gewicht",
+  "trend": "Trendgewicht",
+  "change": "{{change}} kg in {{days}} Tagen",
+  "rate": "{{rate}} kg pro Woche (Trend, letzte {{days}} Tage)",
+  "empty": "Noch keine Messungen im Zeitraum. Trag oben dein heutiges Gewicht ein.",
+  "form": {
+    "label": "Gewicht in kg",
+    "placeholder": "z. B. 82,4",
+    "submit": "Eintragen"
+  },
+  "range": {
+    "label": "Zeitraum",
+    "days_one": "{{count}} Tag",
+    "days_other": "{{count}} Tage"
+  },
+  "chart": {
+    "label": "Waagengewicht und Trend",
+    "scale": "Waage",
+    "trend": "Trend"
+  },
+  "list": {
+    "title": "Messungen",
+    "delete": "Messung vom {{day}} löschen",
+    "outlier": "Ausreißer",
+    "outlierHint": "Dieser Tag weicht stark vom Trend ab und zählt im Trend nur zu einem Viertel (z. B. Wasser, Salz).",
+    "bodyFat": "{{value}} % Fett"
+  },
+  "bodyFat": {
+    "title": "Körperfett (Waage)",
+    "trend": "Trend {{value}} %",
+    "change": "{{change}} % in {{days}} Tagen",
+    "chart": "Verlauf des Körperfett-Trends",
+    "hint": "Waagen-Schätzung, schwankt stark – nur der Trend zählt"
+  },
+  "source": {
+    "manual": "manuell",
+    "chat": "Trainer",
+    "health_connect": "Samsung Health",
+    "import": "Import",
+    "withings": "Withings"
+  },
+  "import": {
+    "button": "CSV importieren",
+    "file": "CSV-Datei mit Gewichten",
+    "error": "Die Datei konnte nicht gelesen werden – es braucht Spalten für Datum und Gewicht.",
+    "result": "{{format}}: {{imported}} importiert, {{duplicates}} schon vorhanden, {{invalid}} unlesbar.",
+    "format": {
+      "samsung_health": "Samsung Health",
+      "openscale": "openScale",
+      "table": "Tabelle"
+    }
+  },
+  "photos": {
+    "title": "Fortschritt",
+    "private": "Die Fotos bleiben auf deinem eigenen Server – nur für die KI-Einschätzung gehen sie an das Modell.",
+    "status": {
+      "none": "Noch keine Fotos – mach heute die ersten (vorne, seitlich, hinten).",
+      "due_one": "Neue Fotos fällig – die letzten sind {{count}} Tag alt.",
+      "due_other": "Neue Fotos fällig – die letzten sind {{count}} Tage alt.",
+      "next_one": "Nächste Fotos in {{count}} Tag.",
+      "next_other": "Nächste Fotos in {{count}} Tagen."
+    },
+    "pose": {
+      "front": "Vorne",
+      "side": "Seitlich",
+      "back": "Hinten"
+    },
+    "capture": "Foto {{pose}} aufnehmen",
+    "captureTitle": "Foto: {{pose}}",
+    "preview": "Neues Foto",
+    "firstHint": "Erstes Foto dieser Pose. Stell dich mittig ins Bild, der ganze Körper ist zu sehen.",
+    "ghostHint": "Das halbdurchsichtige Bild ist dein letztes Foto vom {{day}}. Stell dich so, dass du dich damit deckst.",
+    "ghostOpacity": "Hilfsbild",
+    "liveCamera": "Kamera starten",
+    "choose": "Foto wählen",
+    "file": "Foto aufnehmen oder wählen",
+    "retake": "Neu aufnehmen",
+    "shoot": "Auslösen",
+    "timer": "{{seconds}} s",
+    "timerStop": "Stopp",
+    "switchCamera": "Kamera wechseln",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "cameraFailed": "Die Kamera ließ sich nicht öffnen. Nimm das Foto mit „Foto wählen“ auf.",
+    "readFailed": "Das Bild konnte nicht gelesen werden.",
+    "saveFailed": "Das Foto konnte nicht gespeichert werden.",
+    "tips": {
+      "title": "Tipps für vergleichbare Fotos",
+      "light": "Gleiches Licht und gleicher Ort, am besten Tageslicht von vorne.",
+      "morning": "Morgens, nüchtern und nach dem Toilettengang.",
+      "distance": "Gleicher Abstand und gleiche Höhe der Kamera (Selbstauslöser, Handy abstellen).",
+      "clothes": "Gleiche Kleidung und entspannte Haltung."
+    },
+    "timeline": "Zeitleiste",
+    "week": "KW {{week}} · ab {{day}}",
+    "alt": "{{pose}} vom {{day}}",
+    "delete": "Löschen",
+    "deleteLabel": "Foto {{pose}} vom {{day}} löschen",
+    "deleteQuestion": "Foto {{pose}} vom {{day}} löschen?",
+    "compare": {
+      "title": "Vorher – nachher",
+      "pose": "Pose",
+      "before": "Vorher",
+      "after": "Nachher",
+      "beforeAlt": "Vorher ({{day}})",
+      "afterAlt": "Nachher ({{day}})",
+      "slider": "Vergleich verschieben"
+    }
+  },
+  "assessment": {
+    "title": "KI-Einschätzung",
+    "rough": "grobe Schätzung",
+    "none": "Noch keine Einschätzung. Die KI vergleicht deine neuesten Fotos mit denen von vor etwa vier Wochen.",
+    "bodyFat": "Körperfett etwa {{from}}–{{to}} %",
+    "direction": {
+      "besser": "besser als vorher",
+      "gleich": "etwa gleich",
+      "schlechter": "schlechter als vorher"
+    },
+    "recommendation": {
+      "diaet_weiter": "Diät weiterführen",
+      "halten": "Gewicht halten",
+      "aufbau": "Auf Aufbau umschalten",
+      "recomp": "Recomp: Erhaltungskalorien, Fett ab und Muskeln auf"
+    },
+    "first": "Fotos vom {{day}} · noch kein Vergleich",
+    "compared": "Fotos vom {{day}} im Vergleich zum {{reference}}",
+    "start": "Fotos einschätzen lassen",
+    "again": "Neu einschätzen",
+    "running": "Schätze ein …",
+    "noModel": "Kein KI-Modell erreichbar. Richte eins in den Einstellungen ein.",
+    "privacy": "Für die Einschätzung gehen die Fotos an das eingestellte KI-Modell (bei einem fremden Anbieter also an dessen Server)."
+  }
+}

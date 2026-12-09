@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap to a health twin</title>
+<style>
+  /* Fonts of the app when the frontend dependencies are installed; system fonts otherwise. */
+  @font-face { font-family: "Fira Code"; font-weight: 300 700;
+    src: local("Fira Code"), url("../../frontend/node_modules/@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 100 900;
+    src: local("Inter"), url("../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); }
+  /* Light diagram style: blue-grey page, white cards, navy text, blue accent, green for what exists today. */
+  :root {
+    --bg: #f3f4f9; --bg-glow: #e8eff7; --card: #ffffff; --border: #dfe5ee; --line: #cfd6e0;
+    --accent: #1d6fd1; --accent-soft: #f2f7fd; --text: #17293a; --muted: #66707e; --faint: #9aa3ae;
+    --success: #10966a; --success-soft: #e6f5ee;
+    --shadow: 0 1px 2px rgba(23, 41, 58, 0.05), 0 2px 8px rgba(23, 41, 58, 0.04);
+    --mono: "Fira Code", ui-monospace, "DejaVu Sans Mono", monospace; --sans: "Inter", system-ui, "DejaVu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .frame { width: 1400px; padding: 48px 56px 44px;
+    background: radial-gradient(ellipse 75% 65% at 0% 0%, var(--bg-glow), var(--bg)); }
+  h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.015em; }
+  h1 span { color: var(--accent); }
+  .lead { margin: 10px 0 0; color: var(--muted); font-size: 17px; line-height: 1.5; max-width: 1060px; }
+
+  .track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+  /* From the first to the last dot (a column is (100% - 3 gaps) / 4 wide, the dot centre 33px into it). */
+  .track::before { content: ""; position: absolute; left: 33px; right: calc((100% - 54px) / 4 - 33px); top: 16px; height: 2px;
+    background: linear-gradient(90deg, var(--success), var(--accent) 30%, var(--line) 85%); }
+  .stage { position: relative; padding-top: 46px; }
+  .dot { position: absolute; top: 2px; left: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--card);
+    border: 2px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-family: var(--mono);
+    font-size: 13px; font-weight: 700; }
+  .stage.done .dot { background: var(--success); border-color: var(--success); color: #ffffff; }
+  .stage.goal .dot { background: var(--accent); color: #ffffff; }
+  .box { height: 100%; padding: 18px 18px 16px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    box-shadow: var(--shadow); }
+  .stage.done .box { border-color: color-mix(in oklab, var(--success) 45%, var(--border)); }
+  .stage.goal .box { border-color: var(--accent); background: var(--accent-soft); }
+  .when { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase;
+    font-weight: 600; }
+  .stage.done .when { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--success-soft);
+    color: var(--success); }
+  .box h2 { margin: 6px 0 8px; font-size: 19px; font-weight: 650; color: var(--text); }
+  .box p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .box ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .box li + li { margin-top: 3px; }
+
+  .signals { margin-top: 30px; padding: 20px 22px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    box-shadow: var(--shadow); }
+  .signals h3 { margin: 0 0 14px; font-size: 16px; color: var(--accent); font-weight: 650; }
+  .row { display: grid; grid-template-columns: 170px 1fr; gap: 14px; align-items: center; }
+  .row + .row { margin-top: 10px; }
+  .row .k { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+    font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 5px 11px; border-radius: 6px; border: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  .chip.have { border-color: color-mix(in oklab, var(--success) 25%, var(--success-soft)); background: var(--success-soft);
+    color: var(--text); }
+  .chip.have::before { content: "✓ "; color: var(--success); font-weight: 700; }
+  .chip.next { border: 1px dashed var(--line); background: var(--card); color: var(--faint); }
+  .note { margin-top: 16px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <h1>Roadmap to a <span>health twin</span></h1>
+  <p class="lead">The goal: a personal health twin that covers fitness, nutrition, sleep, lab values and
+    complaints. Each step adds signals. All data is stored on the self-hosted server.</p>
+
+  <div class="track">
+    <div class="stage done">
+      <span class="dot">✓</span>
+      <div class="box">
+        <div class="when">Today · v0.1</div>
+        <h2>Track and coach</h2>
+        <ul>
+          <li>Training plans, workouts, progression, volume</li>
+          <li>Food diary, barcode, meal photos</li>
+          <li>Trend weight, body fat, progress photos</li>
+          <li>AI coach with tools and undo, weekly reviews</li>
+          <li>Withings scale sync</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stage">
+      <span class="dot">2</span>
+      <div class="box">
+        <div class="when">Next</div>
+        <h2>Wearables</h2>
+        <ul>
+          <li>Steps, heart rate, resting heart rate, HRV, sleep, blood oxygen</li>
+          <li>Other devices such as blood pressure monitors</li>
+          <li>Daily readiness from sleep, HRV and resting heart rate</li>
+          <li>Cardio activities: running, cycling, swimming</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stage">
+      <span class="dot">3</span>
+      <div class="box">
+        <div class="when">Then</div>
+        <h2>Medical records</h2>
+        <ul>
+          <li>Upload of own medical documents: PDFs, photos or health record exports (FHIR)</li>
+          <li>Lab results, medical reports and letters, diagnoses, medications, vaccinations</li>
+          <li>Symptom and wellbeing diary: complaints, pain, energy, mood, stress</li>
+          <li>One timeline with all records and tracked data</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stage goal">
+      <span class="dot">4</span>
+      <div class="box">
+        <div class="when">Goal</div>
+        <h2>Health twin</h2>
+        <ul>
+          <li>One record of the complete health history</li>
+          <li>Suggestions that take all data into account, with the reasons</li>
+          <li>Trends worth raising with a doctor</li>
+          <li>"What if" scenarios and a summary for the doctor's visit</li>
+          <li>Insights and suggestions, not diagnoses</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="signals">
+    <h3>Signals of the twin</h3>
+    <div class="row"><span class="k">body</span><div class="chips"><span class="chip have">weight and trend weight</span><span class="chip have">scale body fat</span><span class="chip have">progress photos</span><span class="chip next">waist and other measurements</span></div></div>
+    <div class="row"><span class="k">food</span><div class="chips"><span class="chip have">kcal and macros</span><span class="chip have">micronutrients</span><span class="chip have">meal photos</span><span class="chip next">water</span></div></div>
+    <div class="row"><span class="k">training</span><div class="chips"><span class="chip have">sets, reps, weight lifted</span><span class="chip have">volume per muscle</span><span class="chip next">cardio sessions</span><span class="chip next">training load (strain)</span></div></div>
+    <div class="row"><span class="k">wearables</span><div class="chips"><span class="chip next">steps</span><span class="chip next">heart rate</span><span class="chip next">resting heart rate</span><span class="chip next">HRV</span><span class="chip next">sleep</span><span class="chip next">blood oxygen</span><span class="chip next">blood pressure</span></div></div>
+    <div class="row"><span class="k">medical</span><div class="chips"><span class="chip next">lab values</span><span class="chip next">reports and letters</span><span class="chip next">diagnoses</span><span class="chip next">medications</span><span class="chip next">vaccinations</span></div></div>
+    <div class="row"><span class="k">wellbeing</span><div class="chips"><span class="chip next">symptoms</span><span class="chip next">pain</span><span class="chip next">energy</span><span class="chip next">mood</span><span class="chip next">stress</span></div></div>
+    <p class="note">✓ = available today · dashed = planned. No dates, the order may change.</p>
+  </div>
+</div>
+</body>
+</html>

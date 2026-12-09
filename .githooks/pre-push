@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Halewise pre-push hook: run the fast checks before anything leaves this machine.
+#
+# Activate once per clone/worktree:   git config core.hooksPath .githooks
+# Skip in an emergency: git push --no-verify
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+echo "pre-push: make check-fast" >&2
+if ! make check-fast; then
+  echo "pre-push: checks failed - push aborted (fix the findings above)" >&2
+  exit 1
+fi

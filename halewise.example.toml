@@ -1,0 +1,54 @@
+# Halewise – infrastructure settings. Copy to halewise.toml (or set HALEWISE_CONFIG).
+# Every key also works as an environment variable: HALEWISE_<KEY>, nested with "__"
+# (e.g. HALEWISE_MODULES__ENABLED='["body","training"]').
+# Settings made in the app (budgets, LLM endpoints, units) are NOT stored here but in the database.
+
+# demo: fakes only, no external services · dev: real adapters, fakes as fallback · prod: real adapters only
+profile = "dev"
+
+database_url = "postgresql+asyncpg://postgres@127.0.0.1:55433/halewise"
+timezone = "Europe/Berlin"
+
+# Required in prod: key for stored secrets (API keys). Generate with:
+#   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+# secret_key = "..."
+
+# Optional shared access token for the whole app:
+# access_token = "..."
+
+# Host names the app is reached under (add your own):
+allowed_hosts = ["localhost", "127.0.0.1"]
+
+[modules]
+# Default: all modules. Leave single ones out to disable them.
+# enabled = ["settings", "llm", "jobs", "exercises", "foods", "training", "nutrition", "body",
+#            "activities", "goals", "integrations", "coach", "insights"]
+
+[modules.foods]
+# Key for USDA FoodData Central (free: https://fdc.nal.usda.gov/api-key-signup). Without one: DEMO_KEY (heavily limited).
+# usda_api_key = ""
+
+[modules.integrations]
+# Withings scale (create an app on developer.withings.com, see docs/operations.md). Better via deploy/.env:
+# HALEWISE_MODULES__INTEGRATIONS__WITHINGS_CLIENT_ID etc.
+# withings_client_id = ""
+# withings_client_secret = ""
+# withings_redirect_uri = "https://halewise.example.org/api/integrations/withings/callback"
+# withings_sync_hours = 3
+
+[modules.llm]
+# Language model for the coach: an OpenAI-compatible server (Ollama, vLLM, LM Studio or a hosted provider with
+# an API key). Without an entry the coach reports "No language model configured".
+# openai_base_url = "http://127.0.0.1:11434/v1"
+# openai_model = "qwen3:14b"
+# openai_api_key = ""
+# openai_timeout_s = 180   # slow hardware: more time per request
+# openai_stream = true     # stream answers (false: plain requests, e.g. behind a buffering proxy)
+# test_timeout_s = 120     # longest wait of "Test connection" in the settings
+# Models, hardware, Ollama: docs/local-models.md. Endpoints and roles can also be set in the app (Settings).
+# Speech recognition for voice messages (Whisper, see docs/operations.md):
+# whisper_base_url = "http://127.0.0.1:8000/v1"
+
+[adapters]
+# Force an adapter per port, e.g. the fake chat without a real model:
+# "llm.ChatModel" = "fake"

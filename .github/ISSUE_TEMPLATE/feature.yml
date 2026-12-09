@@ -1,0 +1,45 @@
+name: Feature request
+description: A new feature or an improvement to an existing one.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the app? (If unsure, pick the closest one.)
+      options:
+        - Home / dashboard / statistics (insights)
+        - Training (training)
+        - Exercise library (exercises)
+        - Nutrition (nutrition)
+        - Food database / barcode (foods)
+        - Weight and body (body)
+        - AI coach (chat) (coach)
+        - LLM providers (llm)
+        - Goals (goals)
+        - Running / swimming / cycling (activities)
+        - Integrations, e.g. Withings (integrations)
+        - Settings (settings)
+        - Installation / Docker / docs
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What should be possible?
+      description: Describe the use case from the user's point of view.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: When is it done? A short list.
+      placeholder: |
+        - [ ] …
+        - [ ] …
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference / screenshots
+      description: E.g. "like in FitNotes"; drag images here.

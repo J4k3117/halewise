@@ -1,0 +1,561 @@
+[
+  {
+    "name": "nutrition_add_composite_entry",
+    "description": "Log a dish that is not in the food database as one diary entry, e.g. a meal estimated from a photo. Each ingredient is a stored food (food_id from foods_search, grams) or an estimate (name, grams, nutrients for those grams, at least kcal). Several ingredients need a dish name; the user can later split the entry. Estimates are marked as such. Meal and day default to now.",
+    "mutates": true,
+    "inputSchema": {
+      "$defs": {
+        "IngredientArgs": {
+          "description": "An ingredient for ``nutrition_add_composite_entry``.",
+          "properties": {
+            "food_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID from foods_search; without 'nutrients' its values come from the database.",
+              "title": "Food Id"
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Name in the user's language, e.g. 'Buttercream' (required without food_id).",
+              "title": "Name"
+            },
+            "amount_g": {
+              "description": "Grams (estimated if not known).",
+              "exclusiveMinimum": 0,
+              "maximum": 5000.0,
+              "title": "Amount G",
+              "type": "number"
+            },
+            "nutrients": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Estimated nutrients for amount_g (codes as in foods_search, at least kcal, e.g. {'kcal': 180, 'protein': 1, 'fat': 14, 'carbs': 12}); required without food_id.",
+              "title": "Nutrients"
+            },
+            "estimated": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Mark as estimate (default: true without food_id, false with one).",
+              "title": "Estimated"
+            }
+          },
+          "required": [
+            "amount_g"
+          ],
+          "title": "IngredientArgs",
+          "type": "object"
+        },
+        "Meal": {
+          "enum": [
+            "breakfast",
+            "lunch",
+            "dinner",
+            "snack"
+          ],
+          "type": "string"
+        }
+      },
+      "description": "Arguments of ``nutrition_add_composite_entry``.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the dish in the user's language, e.g. 'Slice of Black Forest gateau' (required for several ingredients).",
+          "title": "Name"
+        },
+        "ingredients": {
+          "description": "Parts of the dish.",
+          "items": {
+            "$ref": "#/$defs/IngredientArgs"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Ingredients",
+          "type": "array"
+        },
+        "meal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Meal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Meal (default: from the time of day)."
+        },
+        "day": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Diary day (default: today).",
+          "title": "Day"
+        }
+      },
+      "required": [
+        "ingredients"
+      ],
+      "title": "AddCompositeEntryArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "nutrition_add_entry",
+    "description": "Log food the user ate in the diary. Give food_id (from foods_search) or a food name (best match is used) and an amount in grams or servings; meal and day default to now.",
+    "mutates": true,
+    "inputSchema": {
+      "$defs": {
+        "Meal": {
+          "enum": [
+            "breakfast",
+            "lunch",
+            "dinner",
+            "snack"
+          ],
+          "type": "string"
+        }
+      },
+      "description": "Arguments of ``nutrition_add_entry``.",
+      "properties": {
+        "food_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID from foods_search; preferred over 'food'.",
+          "title": "Food Id"
+        },
+        "food": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What was eaten, e.g. 'Skyr'; the best search match is used.",
+          "title": "Food"
+        },
+        "amount_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 5000.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Amount in grams.",
+          "title": "Amount G"
+        },
+        "servings": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Number of servings instead of grams.",
+          "title": "Servings"
+        },
+        "serving": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Serving name as listed by foods_search, e.g. '1 pot' (default: the first).",
+          "title": "Serving"
+        },
+        "meal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Meal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Meal (default: from the time of day)."
+        },
+        "day": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Diary day (default: today).",
+          "title": "Day"
+        }
+      },
+      "title": "AddEntryArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "nutrition_create_meal",
+    "description": "Save a meal (recipe) from foods (IDs from foods_search) with grams for one portion.",
+    "mutates": true,
+    "inputSchema": {
+      "$defs": {
+        "MealItemArgs": {
+          "description": "An ingredient for ``nutrition_create_meal``.",
+          "properties": {
+            "food_id": {
+              "description": "ID from foods_search.",
+              "title": "Food Id",
+              "type": "string"
+            },
+            "amount_g": {
+              "description": "Grams in one portion (the whole recipe).",
+              "exclusiveMinimum": 0,
+              "maximum": 5000.0,
+              "title": "Amount G",
+              "type": "number"
+            }
+          },
+          "required": [
+            "food_id",
+            "amount_g"
+          ],
+          "title": "MealItemArgs",
+          "type": "object"
+        }
+      },
+      "description": "Arguments of ``nutrition_create_meal``.",
+      "properties": {
+        "name": {
+          "description": "Name of the meal, e.g. 'Night Oats'.",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "items": {
+          "description": "Ingredients with grams.",
+          "items": {
+            "$ref": "#/$defs/MealItemArgs"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "items"
+      ],
+      "title": "CreateMealArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "nutrition_delete_entry",
+    "description": "Delete a food diary entry by its ID.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``nutrition_delete_entry``.",
+      "properties": {
+        "entry_id": {
+          "description": "ID returned by nutrition_add_entry.",
+          "title": "Entry Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entry_id"
+      ],
+      "title": "DeleteEntryArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "nutrition_delete_meal",
+    "description": "Delete a saved meal by its ID (logged diary entries stay).",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``nutrition_delete_meal``.",
+      "properties": {
+        "meal_id": {
+          "description": "ID of the saved meal.",
+          "title": "Meal Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "meal_id"
+      ],
+      "title": "DeleteMealArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "nutrition_get_day",
+    "description": "Get the food diary of a day: entries per meal, kcal/macro/micronutrient totals and budget.",
+    "mutates": false,
+    "inputSchema": {
+      "description": "Arguments of ``nutrition_get_day``.",
+      "properties": {
+        "day": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Diary day (default: today).",
+          "title": "Day"
+        }
+      },
+      "title": "GetDayArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "nutrition_list_meals",
+    "description": "List the user's saved meals (e.g. 'Night Oats') with ingredients and kcal per portion.",
+    "mutates": false,
+    "inputSchema": {
+      "description": "Arguments of ``nutrition_list_meals`` (none).",
+      "properties": {},
+      "title": "ListMealsArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "nutrition_log_meal",
+    "description": "Log a saved meal in the diary as one entry: meal_id (from nutrition_list_meals) or its name, and portions (1 = the whole recipe); meal and day default to now.",
+    "mutates": true,
+    "inputSchema": {
+      "$defs": {
+        "Meal": {
+          "enum": [
+            "breakfast",
+            "lunch",
+            "dinner",
+            "snack"
+          ],
+          "type": "string"
+        }
+      },
+      "description": "Arguments of ``nutrition_log_meal``.",
+      "properties": {
+        "meal_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID from nutrition_list_meals; preferred over 'name'.",
+          "title": "Meal Id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the saved meal, e.g. 'Night Oats'.",
+          "title": "Name"
+        },
+        "portions": {
+          "default": 1.0,
+          "description": "Portions (1 = the whole recipe).",
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Portions",
+          "type": "number"
+        },
+        "meal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Meal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Meal slot (default: from the time of day)."
+        },
+        "day": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Diary day (default: today).",
+          "title": "Day"
+        }
+      },
+      "title": "LogMealArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "nutrition_set_budget",
+    "description": "Set the daily budget for kcal, protein, fat and carbs (omitted values stay).",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``nutrition_set_budget`` (omitted values stay).",
+      "properties": {
+        "kcal": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Daily energy budget in kcal.",
+          "title": "Kcal"
+        },
+        "protein": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Protein in g per day.",
+          "title": "Protein"
+        },
+        "fat": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fat in g per day.",
+          "title": "Fat"
+        },
+        "carbs": {
+          "anyOf": [
+            {
+              "maximum": 2000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Carbohydrates in g per day.",
+          "title": "Carbs"
+        }
+      },
+      "title": "SetBudgetArgs",
+      "type": "object"
+    }
+  }
+]

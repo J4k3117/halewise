@@ -1,0 +1,107 @@
+@import "@fontsource-variable/fira-code";
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+@import "./lib/theme/themes.css";
+
+/*
+ * Tailwind theme = design tokens only (the default palette is removed on purpose).
+ * Every colour points at a `--halewise-*` variable, so presets switch at runtime.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* Halewise tokens (use these in our components) */
+  --color-main: var(--halewise-bg);
+  --color-panel: var(--halewise-panel);
+  --color-surface: var(--halewise-surface);
+  --color-fg: var(--halewise-text);
+  --color-fg-muted: var(--halewise-text-muted);
+  --color-fg-subtle: var(--halewise-text-subtle);
+  --color-fg-faint: var(--halewise-text-faint);
+  --color-line: var(--halewise-border);
+  --color-accent: var(--halewise-accent);
+  --color-accent-hover: var(--halewise-accent-hover);
+  --color-accent-active: var(--halewise-accent-active);
+  --color-on-accent: var(--halewise-on-accent);
+  --color-success: var(--halewise-success);
+  --color-warning: var(--halewise-warning);
+  --color-danger: var(--halewise-danger);
+
+  /* data colours (macros in the diary, dashboard charts) */
+  --color-protein: var(--halewise-protein);
+  --color-carbs: var(--halewise-carbs);
+  --color-fat: var(--halewise-fat);
+
+  /* shadcn/ui-style aliases for third-party components */
+  --color-background: var(--halewise-bg);
+  --color-foreground: var(--halewise-text);
+  --color-card: var(--halewise-panel);
+  --color-card-foreground: var(--halewise-text);
+  --color-popover: var(--halewise-panel);
+  --color-popover-foreground: var(--halewise-text);
+  --color-muted: var(--halewise-surface);
+  --color-muted-foreground: var(--halewise-text-muted);
+  --color-border: var(--halewise-border);
+  --color-input: var(--halewise-border);
+  --color-ring: var(--halewise-accent);
+  --color-primary: var(--halewise-accent);
+  --color-primary-foreground: var(--halewise-on-accent);
+  --color-sidebar: var(--halewise-panel);
+  --color-destructive: var(--halewise-danger);
+
+  --font-ui: "Fira Code Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-dialog: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --default-font-family: var(--font-ui);
+  --default-mono-font-family: var(--font-mono);
+
+  --container-sidebar: 240px;
+  --container-content: 800px;
+  --radius-composer: 16px;
+
+  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--halewise-bg);
+    color: var(--halewise-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "calt" 1;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--halewise-accent) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--halewise-accent);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-color: var(--halewise-border) transparent;
+    scrollbar-width: thin;
+  }
+}

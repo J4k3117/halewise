@@ -1,0 +1,353 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – integrations",
+    "description": "``integrations``: data from outside – the Withings scale (OAuth2, weights into ``body``); later Health Connect.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/integrations/withings": {
+      "get": {
+        "tags": [
+          "integrations"
+        ],
+        "summary": "Withings Status",
+        "description": "State of the Withings connection.",
+        "operationId": "integrations_withings_status",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WithingsStatus"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "integrations"
+        ],
+        "summary": "Withings Disconnect",
+        "description": "Disconnect Withings (imported weights stay).",
+        "operationId": "integrations_withings_disconnect",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integrations/withings/connect": {
+      "post": {
+        "tags": [
+          "integrations"
+        ],
+        "summary": "Withings Connect",
+        "description": "Start the login: returns the Withings URL the browser opens.",
+        "operationId": "integrations_withings_connect",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WithingsConnect"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integrations/withings/sync": {
+      "post": {
+        "tags": [
+          "integrations"
+        ],
+        "summary": "Withings Sync",
+        "description": "Fetch new measurements now.",
+        "operationId": "integrations_withings_sync",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WithingsSync"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "URI identifying the problem type.",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Short, human-readable summary of the problem type."
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "description": "HTTP status code."
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "Explanation specific to this occurrence."
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance",
+            "description": "URI of the request that caused the problem."
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Stable machine-readable code, see :class:`ErrorCode`."
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProblemFieldError"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors",
+            "description": "Validation errors (status 422)."
+          },
+          "retryAfterS": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retryafters",
+            "description": "Seconds after which a retry may succeed (status 429/503)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "title": "Problem",
+        "description": "RFC 9457 problem details, extended by ``code`` (and ``errors``/``retryAfterS`` where they apply)."
+      },
+      "ProblemFieldError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc",
+            "description": "Path to the invalid value, e.g. ``[\"body\", \"title\"]``."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ProblemFieldError",
+        "description": "One input validation error."
+      },
+      "WithingsConnect": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "title": "WithingsConnect",
+        "description": "Where to send the browser to log in at Withings."
+      },
+      "WithingsStatus": {
+        "properties": {
+          "configured": {
+            "type": "boolean",
+            "title": "Configured",
+            "description": "Client ID, secret and redirect URL are set (``[modules.integrations]``)."
+          },
+          "connected": {
+            "type": "boolean",
+            "title": "Connected"
+          },
+          "lastSyncAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastsyncat"
+          },
+          "lastError": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lasterror"
+          },
+          "imported": {
+            "type": "integer",
+            "title": "Imported",
+            "description": "Measure groups imported so far.",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "configured",
+          "connected"
+        ],
+        "title": "WithingsStatus",
+        "description": "State of the Withings connection."
+      },
+      "WithingsSync": {
+        "properties": {
+          "imported": {
+            "type": "integer",
+            "title": "Imported",
+            "description": "New weights stored in ``body``."
+          },
+          "duplicates": {
+            "type": "integer",
+            "title": "Duplicates",
+            "description": "Weights ``body`` knew already (e.g. from a CSV import)."
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Why the fetch failed (then nothing was imported)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "imported",
+          "duplicates"
+        ],
+        "title": "WithingsSync",
+        "description": "Result of fetching the measurements."
+      }
+    }
+  }
+}

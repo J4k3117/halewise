@@ -1,0 +1,12 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – goals",
+    "description": "Goals: User goals (muscle gain, fat loss, marathon preparation) with targets and adaptive suggestions (e.g. calorie budget from trend weight and intake).",
+    "version": "0.1.0"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {}
+  }
+}

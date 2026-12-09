@@ -1,0 +1,2377 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – insights",
+    "description": "Dashboard and statistics: Read-only aggregation across modules for the dashboard, quick access and the coach context.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/insights/today": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Today",
+        "description": "Start page: day balance, next routine, open workout, trend weight.",
+        "operationId": "insights_today",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Today"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/dashboard": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Dashboard",
+        "description": "Dashboard: today plus volume per muscle group and nutrition of this week (Monday to today), weight trend.",
+        "operationId": "insights_dashboard",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/week": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Week",
+        "description": "One week, Monday to Sunday: training, nutrition and weight (``start``: any day of it, default this week).",
+        "operationId": "insights_week",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeekReview"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/stats/nutrition": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Nutrition Stats",
+        "description": "Statistics page, nutrition: kcal against budget per day and week, protein goal, macros, micros, top foods.",
+        "operationId": "insights_nutrition_stats",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "First day; omitted = everything.",
+              "title": "From"
+            },
+            "description": "First day; omitted = everything."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last day; default and at most today.",
+              "title": "To"
+            },
+            "description": "Last day; default and at most today."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NutritionStats"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/stats/body": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Body Stats",
+        "description": "Statistics page, body: scale and trend per day, weekly rates, body fat trend of the scale.",
+        "operationId": "insights_body_stats",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "First day; omitted = everything.",
+              "title": "From"
+            },
+            "description": "First day; omitted = everything."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last day; default and at most today.",
+              "title": "To"
+            },
+            "description": "Last day; default and at most today."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BodyStats"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/stats/relations": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Relation Stats",
+        "description": "Statistics page, relations: intake against trend weight and the actual maintenance per week.",
+        "operationId": "insights_relation_stats",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "First day; omitted = everything.",
+              "title": "From"
+            },
+            "description": "First day; omitted = everything."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last day; default and at most today.",
+              "title": "To"
+            },
+            "description": "Last day; default and at most today."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelationStats"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssessmentDirection": {
+        "type": "string",
+        "enum": [
+          "better",
+          "same",
+          "worse"
+        ]
+      },
+      "AssessmentRecommendation": {
+        "type": "string",
+        "enum": [
+          "continue_cut",
+          "maintain",
+          "bulk",
+          "recomp"
+        ]
+      },
+      "BodyFatTrend": {
+        "properties": {
+          "startPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startpct",
+            "description": "Body fat trend at the last day with a value before the week (else the first one in the week)."
+          },
+          "endPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endpct",
+            "description": "Body fat trend at the last day of the week with a value."
+          },
+          "changePct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changepct",
+            "description": "``end_pct - start_pct``; ``None`` if both are the same day."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "BodyFatTrend",
+        "description": "Body fat from the scale in the week (unreliable, only the direction counts)."
+      },
+      "BodyStats": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start",
+            "description": "First day of the range (without ``from``: the first measured day)."
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "measurements": {
+            "type": "integer",
+            "title": "Measurements",
+            "description": "Measured days in the range."
+          },
+          "startKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startkg",
+            "description": "Trend at the first measured day of the range."
+          },
+          "endKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endkg",
+            "description": "Trend at the last measured day of the range."
+          },
+          "changeKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changekg"
+          },
+          "rateKgWeek": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratekgweek",
+            "description": "Average change per week over the range."
+          },
+          "bodyFatStartPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfatstartpct",
+            "description": "Body fat trend at the first day of the range with a value (also ``end`` and ``change``)."
+          },
+          "bodyFatEndPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfatendpct"
+          },
+          "bodyFatChangePct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfatchangepct"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/StatsBodyDay"
+            },
+            "type": "array",
+            "title": "Days",
+            "description": "Measured days of the range, oldest first."
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/StatsBodyWeek"
+            },
+            "type": "array",
+            "title": "Weeks",
+            "description": "Every week touching the range, oldest first."
+          },
+          "photoDays": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "title": "Photodays",
+            "description": "Days with progress photos in the range, oldest first (e.g. markers on the chart)."
+          },
+          "photoAssessments": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PhotoAssessment"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photoassessments",
+            "description": "Photo assessments in the range (by photo day), oldest first; ``None`` when ``body`` is switched off."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "measurements",
+          "days",
+          "weeks",
+          "photoDays"
+        ],
+        "title": "BodyStats",
+        "description": "Weight statistics of a range (for the \"Body\" tab of the statistics page)."
+      },
+      "Dashboard": {
+        "properties": {
+          "today": {
+            "$ref": "#/components/schemas/Today"
+          },
+          "volume": {
+            "items": {
+              "$ref": "#/components/schemas/MuscleVolume"
+            },
+            "type": "array",
+            "title": "Volume",
+            "description": "All muscle groups in display order (also those with 0 sets)."
+          },
+          "workoutsWeek": {
+            "type": "integer",
+            "title": "Workoutsweek",
+            "description": "Finished workouts in the current week (Monday to today)."
+          },
+          "nutrition": {
+            "items": {
+              "$ref": "#/components/schemas/NutritionDay"
+            },
+            "type": "array",
+            "title": "Nutrition",
+            "description": "The current week, Monday to today, oldest first."
+          },
+          "kcalBudget": {
+            "type": "number",
+            "title": "Kcalbudget"
+          },
+          "weight": {
+            "items": {
+              "$ref": "#/components/schemas/WeightPoint"
+            },
+            "type": "array",
+            "title": "Weight",
+            "description": "The last 30 days with measurements."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "today",
+          "volume",
+          "workoutsWeek",
+          "nutrition",
+          "kcalBudget",
+          "weight"
+        ],
+        "title": "Dashboard",
+        "description": "Everything the dashboard shows."
+      },
+      "ExerciseProgress": {
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "title": "Exerciseid"
+          },
+          "exerciseName": {
+            "type": "string",
+            "title": "Exercisename"
+          },
+          "sessions": {
+            "type": "integer",
+            "title": "Sessions",
+            "description": "Sessions with counted sets in the week."
+          },
+          "trend": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExerciseTrend"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Best session of the week against the last session before it (estimated 1RM, then volume); ``None`` when\nthere is no earlier session."
+          },
+          "estimated1RmKg": {
+            "type": "number",
+            "title": "Estimated1Rmkg",
+            "description": "Best Epley estimate of the week."
+          },
+          "previous1RmKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous1Rmkg",
+            "description": "Epley estimate of the last session before the week."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exerciseId",
+          "exerciseName",
+          "sessions",
+          "estimated1RmKg"
+        ],
+        "title": "ExerciseProgress",
+        "description": "How an exercise trained in the week developed."
+      },
+      "ExerciseRecord": {
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "title": "Exerciseid"
+          },
+          "exerciseName": {
+            "type": "string",
+            "title": "Exercisename"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RecordKind"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "previous": {
+            "type": "number",
+            "title": "Previous",
+            "description": "Best value before the week."
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exerciseId",
+          "exerciseName",
+          "kind",
+          "value",
+          "previous",
+          "day"
+        ],
+        "title": "ExerciseRecord",
+        "description": "A personal record set in the week (beats every earlier session of the exercise)."
+      },
+      "ExerciseTrend": {
+        "type": "string",
+        "enum": [
+          "up",
+          "flat",
+          "down"
+        ]
+      },
+      "MacroBalance": {
+        "properties": {
+          "eaten": {
+            "type": "number",
+            "title": "Eaten"
+          },
+          "budget": {
+            "type": "number",
+            "title": "Budget"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "eaten",
+          "budget"
+        ],
+        "title": "MacroBalance",
+        "description": "Eaten amount against the budget for one value (kcal or grams)."
+      },
+      "MacroSplit": {
+        "properties": {
+          "proteinPct": {
+            "type": "number",
+            "title": "Proteinpct"
+          },
+          "carbsPct": {
+            "type": "number",
+            "title": "Carbspct"
+          },
+          "fatPct": {
+            "type": "number",
+            "title": "Fatpct"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "proteinPct",
+          "carbsPct",
+          "fatPct"
+        ],
+        "title": "MacroSplit",
+        "description": "Share of the kcal from protein, carbs and fat in percent (4/4/9 kcal per gram; sums to about 100)."
+      },
+      "MacroTargets": {
+        "properties": {
+          "kcal": {
+            "type": "number",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "carbs": {
+            "type": "number",
+            "title": "Carbs"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kcal",
+          "protein",
+          "carbs",
+          "fat"
+        ],
+        "title": "MacroTargets",
+        "description": "Daily budget: kcal and macros in grams."
+      },
+      "MicroAverage": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "group": {
+            "type": "string",
+            "title": "Group",
+            "description": "``macro`` (fiber, sugar, salt), ``vitamin`` or ``mineral``."
+          },
+          "reference": {
+            "type": "number",
+            "title": "Reference",
+            "description": "DGE reference value per day."
+          },
+          "upperLimit": {
+            "type": "boolean",
+            "title": "Upperlimit",
+            "description": "Whether the reference is a maximum (salt, sugar) – then less is better."
+          },
+          "avg": {
+            "type": "number",
+            "title": "Avg",
+            "description": "Average per logged day (days on which no food knew the nutrient count as 0)."
+          },
+          "pct": {
+            "type": "number",
+            "title": "Pct",
+            "description": "``avg`` in percent of the reference."
+          },
+          "daysKnown": {
+            "type": "integer",
+            "title": "Daysknown",
+            "description": "Logged days on which at least one food knew the nutrient (low = the average is uncertain)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "label",
+          "unit",
+          "group",
+          "reference",
+          "upperLimit",
+          "avg",
+          "pct",
+          "daysKnown"
+        ],
+        "title": "MicroAverage",
+        "description": "Average daily amount of a micronutrient against its DGE reference value."
+      },
+      "MuscleVolume": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "title": "Group"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "sets": {
+            "type": "number",
+            "title": "Sets"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "``low``, ``ok`` or ``high`` against the group's limits (mostly 10–20) – the traffic light."
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region",
+            "description": "Body region (``legs``, ...) for grouped displays."
+          },
+          "regionLabel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regionlabel"
+          },
+          "minSets": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minsets"
+          },
+          "maxSets": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxsets"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "group",
+          "label",
+          "sets",
+          "status"
+        ],
+        "title": "MuscleVolume",
+        "description": "Working sets of one muscle group in one week, Monday to Sunday (secondary groups count half)."
+      },
+      "NutritionDay": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "kcal": {
+            "type": "number",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "carbs": {
+            "type": "number",
+            "title": "Carbs"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "kcal",
+          "protein",
+          "carbs",
+          "fat"
+        ],
+        "title": "NutritionDay",
+        "description": "kcal and macros of one diary day."
+      },
+      "NutritionStats": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start",
+            "description": "First day of the range (without ``from``: the first logged day of the last two years)."
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End",
+            "description": "Last day of the range (at most today)."
+          },
+          "daysTotal": {
+            "type": "integer",
+            "title": "Daystotal"
+          },
+          "daysLogged": {
+            "type": "integer",
+            "title": "Dayslogged"
+          },
+          "proteinGoalDays": {
+            "type": "integer",
+            "title": "Proteingoaldays"
+          },
+          "proteinGoalRate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proteingoalrate",
+            "description": "Share of the logged days on which the protein budget was reached (0–1); ``None`` without logged days."
+          },
+          "avgKcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgkcal",
+            "description": "Average of the logged days (also protein, carbs and fat)."
+          },
+          "avgKcalBudget": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgkcalbudget",
+            "description": "Average budget of all days of the range."
+          },
+          "avgProtein": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgprotein"
+          },
+          "avgCarbs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgcarbs"
+          },
+          "avgFat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgfat"
+          },
+          "macroSplit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MacroSplit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Eaten macro shares over all logged days; ``None`` without kcal from macros."
+          },
+          "budgetSplit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MacroSplit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Macro shares of the current budget (for comparison)."
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/StatsNutritionDay"
+            },
+            "type": "array",
+            "title": "Days",
+            "description": "Every day of the range, oldest first."
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/StatsNutritionWeek"
+            },
+            "type": "array",
+            "title": "Weeks",
+            "description": "Every week touching the range, oldest first."
+          },
+          "micros": {
+            "items": {
+              "$ref": "#/components/schemas/MicroAverage"
+            },
+            "type": "array",
+            "title": "Micros",
+            "description": "Every nutrient with a DGE reference, in the display order of ``foods``."
+          },
+          "topFoods": {
+            "items": {
+              "$ref": "#/components/schemas/TopFood"
+            },
+            "type": "array",
+            "title": "Topfoods",
+            "description": "The most often logged foods (at most 10)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "daysTotal",
+          "daysLogged",
+          "proteinGoalDays",
+          "days",
+          "weeks",
+          "micros",
+          "topFoods"
+        ],
+        "title": "NutritionStats",
+        "description": "Food diary statistics of a range (for the \"Nutrition\" tab of the statistics page)."
+      },
+      "PhotoAssessment": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day",
+            "description": "Day of the assessed photos."
+          },
+          "referenceDay": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referenceday",
+            "description": "Day of the comparison photos; ``None`` without earlier photos."
+          },
+          "bodyFatFromPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfatfrompct",
+            "description": "Lower end of the rough body fat range in percent."
+          },
+          "bodyFatToPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfattopct",
+            "description": "Upper end of the rough body fat range in percent."
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssessmentDirection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recommendation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssessmentRecommendation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Short reason, in the language the user had chosen when the photos were assessed."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "title": "PhotoAssessment",
+        "description": "A rough AI assessment of the progress photos of one day (from ``body``)."
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "URI identifying the problem type.",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Short, human-readable summary of the problem type."
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "description": "HTTP status code."
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "Explanation specific to this occurrence."
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance",
+            "description": "URI of the request that caused the problem."
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Stable machine-readable code, see :class:`ErrorCode`."
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProblemFieldError"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors",
+            "description": "Validation errors (status 422)."
+          },
+          "retryAfterS": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retryafters",
+            "description": "Seconds after which a retry may succeed (status 429/503)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "title": "Problem",
+        "description": "RFC 9457 problem details, extended by ``code`` (and ``errors``/``retryAfterS`` where they apply)."
+      },
+      "ProblemFieldError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc",
+            "description": "Path to the invalid value, e.g. ``[\"body\", \"title\"]``."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ProblemFieldError",
+        "description": "One input validation error."
+      },
+      "RecordKind": {
+        "type": "string",
+        "enum": [
+          "estimated_1rm",
+          "volume",
+          "heaviest"
+        ]
+      },
+      "RelationStats": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "daysLogged": {
+            "type": "integer",
+            "title": "Dayslogged"
+          },
+          "maintenanceKcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maintenancekcal",
+            "description": "Actual maintenance over the whole range (steadier than single weeks; same formula and limits)."
+          },
+          "avgKcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgkcal",
+            "description": "Average intake of the logged days of the range."
+          },
+          "changeKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changekg",
+            "description": "Trend change from the last measured day before the range (else its first) to its last measured day."
+          },
+          "trendDays": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trenddays"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/StatsRelationDay"
+            },
+            "type": "array",
+            "title": "Days",
+            "description": "Every day of the range, oldest first."
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/StatsRelationWeek"
+            },
+            "type": "array",
+            "title": "Weeks",
+            "description": "Every week touching the range, oldest first."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "daysLogged",
+          "days",
+          "weeks"
+        ],
+        "title": "RelationStats",
+        "description": "Intake against weight change in a range (for the \"Relations\" tab of the statistics page)."
+      },
+      "RoutineRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "planName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planname"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "RoutineRef",
+        "description": "A routine to start."
+      },
+      "StatsBodyDay": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "scaleKg": {
+            "type": "number",
+            "title": "Scalekg"
+          },
+          "trendKg": {
+            "type": "number",
+            "title": "Trendkg"
+          },
+          "outlier": {
+            "type": "boolean",
+            "title": "Outlier",
+            "default": false
+          },
+          "bodyFatPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfatpct",
+            "description": "Scale's body fat estimate (jumps a lot, only the trend is meaningful)."
+          },
+          "bodyFatTrendPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfattrendpct"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "scaleKg",
+          "trendKg"
+        ],
+        "title": "StatsBodyDay",
+        "description": "Scale and trend of one measured day (one point of the daily series)."
+      },
+      "StatsBodyWeek": {
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "format": "date",
+            "title": "Weekstart"
+          },
+          "measurements": {
+            "type": "integer",
+            "title": "Measurements",
+            "description": "Measured days in the week."
+          },
+          "endKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endkg",
+            "description": "Trend at the last measured day of the week."
+          },
+          "changeKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changekg",
+            "description": "From the last measured day before Monday to the last one of the week; ``None`` with fewer than two points."
+          },
+          "rateKgWeek": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratekgweek",
+            "description": "``change_kg`` scaled to 7 days."
+          },
+          "bodyFatTrendPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfattrendpct",
+            "description": "Body fat trend at the last day of the week with a body fat value."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weekStart",
+          "measurements"
+        ],
+        "title": "StatsBodyWeek",
+        "description": "Trend weight of one week, Monday to Sunday (same rules as ``WeekWeight``)."
+      },
+      "StatsNutritionDay": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "logged": {
+            "type": "boolean",
+            "title": "Logged",
+            "description": "Whether anything was logged (on other days all values are 0)."
+          },
+          "kcal": {
+            "type": "number",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "carbs": {
+            "type": "number",
+            "title": "Carbs"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          },
+          "kcalBudget": {
+            "type": "number",
+            "title": "Kcalbudget"
+          },
+          "proteinBudget": {
+            "type": "number",
+            "title": "Proteinbudget"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "logged",
+          "kcal",
+          "protein",
+          "carbs",
+          "fat",
+          "kcalBudget",
+          "proteinBudget"
+        ],
+        "title": "StatsNutritionDay",
+        "description": "kcal and macros of one day against the budget valid that day (one point of the daily series)."
+      },
+      "StatsNutritionWeek": {
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "format": "date",
+            "title": "Weekstart",
+            "description": "Monday (may lie before the range: only days inside the range count)."
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days",
+            "description": "Days of the week inside the range (and up to today)."
+          },
+          "daysLogged": {
+            "type": "integer",
+            "title": "Dayslogged"
+          },
+          "proteinGoalDays": {
+            "type": "integer",
+            "title": "Proteingoaldays",
+            "description": "Logged days on which the protein budget was reached."
+          },
+          "avgKcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgkcal",
+            "description": "``None`` without a logged day (also the other averages)."
+          },
+          "avgKcalBudget": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgkcalbudget",
+            "description": "Average budget of the week's days inside the range (the budget can change within a week)."
+          },
+          "avgProtein": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgprotein"
+          },
+          "avgCarbs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgcarbs"
+          },
+          "avgFat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgfat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weekStart",
+          "days",
+          "daysLogged",
+          "proteinGoalDays"
+        ],
+        "title": "StatsNutritionWeek",
+        "description": "Averages of one week, Monday to Sunday, over its logged days inside the range."
+      },
+      "StatsRelationDay": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "kcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kcal",
+            "description": "``None`` when nothing was logged."
+          },
+          "kcalBudget": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kcalbudget"
+          },
+          "trendKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trendkg",
+            "description": "``None`` on days without a measurement."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "title": "StatsRelationDay",
+        "description": "Intake and trend weight of one day (for an overlay chart)."
+      },
+      "StatsRelationWeek": {
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "format": "date",
+            "title": "Weekstart"
+          },
+          "daysLogged": {
+            "type": "integer",
+            "title": "Dayslogged"
+          },
+          "avgKcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgkcal",
+            "description": "Average intake of the logged days."
+          },
+          "avgKcalBudget": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgkcalbudget",
+            "description": "Average budget of the week's days inside the range."
+          },
+          "changeKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changekg",
+            "description": "Trend change from the last measured day before the week's first day in the range to its last measured day."
+          },
+          "trendDays": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trenddays",
+            "description": "Days between these two trend points."
+          },
+          "maintenanceKcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maintenancekcal",
+            "description": "``avg_kcal - change_kg × 7700 / trend_days``; ``None`` with fewer than 4 logged days or trend points\nless than 5 days apart."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weekStart",
+          "daysLogged"
+        ],
+        "title": "StatsRelationWeek",
+        "description": "Actual maintenance of one week from intake and trend change."
+      },
+      "Today": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "kcal": {
+            "$ref": "#/components/schemas/MacroBalance"
+          },
+          "protein": {
+            "$ref": "#/components/schemas/MacroBalance"
+          },
+          "carbs": {
+            "$ref": "#/components/schemas/MacroBalance"
+          },
+          "fat": {
+            "$ref": "#/components/schemas/MacroBalance"
+          },
+          "nextRoutine": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RoutineRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What \"Training starten\" starts (the next routine of the active plan)."
+          },
+          "openWorkout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkoutRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A workout that was started and not finished (continue it instead)."
+          },
+          "lastWorkout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkoutRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trendKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trendkg",
+            "description": "Latest trend weight."
+          },
+          "trendChangeWeekKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trendchangeweekkg",
+            "description": "Change of the trend weight over the last 7 days (negative = down; a rolling value, not the calendar week)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "kcal",
+          "protein",
+          "carbs",
+          "fat"
+        ],
+        "title": "Today",
+        "description": "Everything the start page shows."
+      },
+      "TopFood": {
+        "properties": {
+          "foodId": {
+            "type": "string",
+            "title": "Foodid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count",
+            "description": "How often it was logged (from the start of the range to today)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "foodId",
+          "name",
+          "count"
+        ],
+        "title": "TopFood",
+        "description": "A food logged often."
+      },
+      "WeekNutrition": {
+        "properties": {
+          "daysLogged": {
+            "type": "integer",
+            "title": "Dayslogged",
+            "description": "Days with at least one entry."
+          },
+          "proteinGoalDays": {
+            "type": "integer",
+            "title": "Proteingoaldays",
+            "description": "Days on which the eaten protein reached the budget."
+          },
+          "avgKcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgkcal",
+            "description": "Average of the logged days (``None`` without any)."
+          },
+          "avgProtein": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgprotein"
+          },
+          "avgCarbs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgcarbs"
+          },
+          "avgFat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgfat"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/MacroTargets",
+            "description": "Daily budget (the current one)."
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/NutritionDay"
+            },
+            "type": "array",
+            "title": "Days",
+            "description": "Every day of the week up to today, oldest first."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "daysLogged",
+          "proteinGoalDays",
+          "budget",
+          "days"
+        ],
+        "title": "WeekNutrition",
+        "description": "Food diary of one week (only days up to today count)."
+      },
+      "WeekReview": {
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "format": "date",
+            "title": "Weekstart",
+            "description": "Monday."
+          },
+          "weekEnd": {
+            "type": "string",
+            "format": "date",
+            "title": "Weekend",
+            "description": "Sunday."
+          },
+          "isoWeek": {
+            "type": "integer",
+            "title": "Isoweek",
+            "description": "Calendar week (ISO 8601)."
+          },
+          "daysElapsed": {
+            "type": "integer",
+            "title": "Dayselapsed",
+            "description": "Days of the week up to today (7 for a past week, 0 for a future one)."
+          },
+          "training": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeekTraining"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nutrition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeekNutrition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeekWeight"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bodyFat": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BodyFatTrend"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Body fat trend of the scale in the week; ``None`` without body fat values in the week or without ``body``."
+          },
+          "photoAssessment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PhotoAssessment"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The newest photo assessment up to the end of the week; ``None`` without one or without ``body``."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weekStart",
+          "weekEnd",
+          "isoWeek",
+          "daysElapsed"
+        ],
+        "title": "WeekReview",
+        "description": "All important numbers of one week, Monday to Sunday (for the weekly review and the start page).\n\nA part is ``None`` when its module is switched off. In the current week only the days up to today count."
+      },
+      "WeekTraining": {
+        "properties": {
+          "workouts": {
+            "type": "integer",
+            "title": "Workouts",
+            "description": "Finished workouts."
+          },
+          "planned": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned",
+            "description": "Routines of the active plan (each once a week); ``None`` without an active plan."
+          },
+          "volume": {
+            "items": {
+              "$ref": "#/components/schemas/MuscleVolume"
+            },
+            "type": "array",
+            "title": "Volume",
+            "description": "Working sets per muscle group against its limits, all groups in display order (also those with 0 sets)."
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/ExerciseRecord"
+            },
+            "type": "array",
+            "title": "Records"
+          },
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/ExerciseProgress"
+            },
+            "type": "array",
+            "title": "Exercises",
+            "description": "Exercises trained in the week, by name."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "workouts",
+          "volume",
+          "records",
+          "exercises"
+        ],
+        "title": "WeekTraining",
+        "description": "Training of one week."
+      },
+      "WeekWeight": {
+        "properties": {
+          "measurements": {
+            "type": "integer",
+            "title": "Measurements",
+            "description": "Measured days in the week."
+          },
+          "startKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startkg",
+            "description": "Trend at the start: last measured day before Monday (else the first day of the week)."
+          },
+          "startDay": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startday"
+          },
+          "endKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endkg",
+            "description": "Trend at the last measured day of the week."
+          },
+          "endDay": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endday"
+          },
+          "changeKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changekg",
+            "description": "``end_kg - start_kg`` (negative = down); ``None`` with fewer than two points."
+          },
+          "rateKgWeek": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratekgweek",
+            "description": "Change scaled to 7 days (the two points can be further apart than a week)."
+          },
+          "previousChangeKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previouschangekg",
+            "description": "Change of the previous week, computed the same way."
+          },
+          "previousRateKgWeek": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previousratekgweek"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "measurements"
+        ],
+        "title": "WeekWeight",
+        "description": "Trend weight of one week: from the end of the previous week to the last measured day of this week."
+      },
+      "WeightPoint": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "scaleKg": {
+            "type": "number",
+            "title": "Scalekg"
+          },
+          "trendKg": {
+            "type": "number",
+            "title": "Trendkg"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "scaleKg",
+          "trendKg"
+        ],
+        "title": "WeightPoint",
+        "description": "Scale and trend weight of one day."
+      },
+      "WorkoutRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "day"
+        ],
+        "title": "WorkoutRef",
+        "description": "A workout (open or the last finished one)."
+      }
+    }
+  }
+}

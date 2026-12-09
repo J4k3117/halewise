@@ -1,0 +1,57 @@
+name: Bug report
+description: Something does not work as expected.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the app? (If unsure, pick the closest one.)
+      options:
+        - Home / dashboard / statistics (insights)
+        - Training (training)
+        - Exercise library (exercises)
+        - Nutrition (nutrition)
+        - Food database / barcode (foods)
+        - Weight and body (body)
+        - AI coach (chat) (coach)
+        - LLM providers (llm)
+        - Goals (goals)
+        - Running / swimming / cycling (activities)
+        - Integrations, e.g. Withings (integrations)
+        - Settings (settings)
+        - Installation / Docker / docs
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Page, clicks and entered text, so the problem can be reproduced.
+      placeholder: |
+        1. Start Training › Upper body A
+        2. Add set 3 to lat pulldown
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What was expected?
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Remove personal data first.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown at the bottom of the sidebar, e.g. "main · 5c6211d".

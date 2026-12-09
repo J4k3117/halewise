@@ -1,0 +1,138 @@
+{
+  "nav": {
+    "label": "Weight"
+  },
+  "title": "Weight",
+  "trend": "Trend weight",
+  "change": "{{change}} kg in {{days}} days",
+  "rate": "{{rate}} kg per week (trend, last {{days}} days)",
+  "empty": "No measurements in this range yet. Enter today's weight above.",
+  "form": {
+    "label": "Weight in kg",
+    "placeholder": "e.g. 82.4",
+    "submit": "Log"
+  },
+  "range": {
+    "label": "Range",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  },
+  "chart": {
+    "label": "Scale weight and trend",
+    "scale": "Scale",
+    "trend": "Trend"
+  },
+  "list": {
+    "title": "Measurements",
+    "delete": "Delete measurement of {{day}}",
+    "outlier": "Outlier",
+    "outlierHint": "This day is far from the trend and counts only a quarter in the trend (e.g. water, salt).",
+    "bodyFat": "{{value}} % fat"
+  },
+  "bodyFat": {
+    "title": "Body fat (scale)",
+    "trend": "Trend {{value}} %",
+    "change": "{{change}} % in {{days}} days",
+    "chart": "Body fat trend over time",
+    "hint": "Scale estimate, fluctuates a lot – only the trend counts"
+  },
+  "source": {
+    "manual": "manual",
+    "chat": "coach",
+    "health_connect": "Samsung Health",
+    "import": "import",
+    "withings": "Withings"
+  },
+  "import": {
+    "button": "Import CSV",
+    "file": "CSV file with weights",
+    "error": "The file could not be read – it needs columns for date and weight.",
+    "result": "{{format}}: {{imported}} imported, {{duplicates}} already there, {{invalid}} unreadable.",
+    "format": {
+      "samsung_health": "Samsung Health",
+      "openscale": "openScale",
+      "table": "Table"
+    }
+  },
+  "photos": {
+    "title": "Progress",
+    "private": "Your photos stay on your own server – they only go to the model for the AI assessment.",
+    "status": {
+      "none": "No photos yet – take the first ones today (front, side, back).",
+      "due_one": "New photos due – the last ones are {{count}} day old.",
+      "due_other": "New photos due – the last ones are {{count}} days old.",
+      "next_one": "Next photos in {{count}} day.",
+      "next_other": "Next photos in {{count}} days."
+    },
+    "pose": {
+      "front": "Front",
+      "side": "Side",
+      "back": "Back"
+    },
+    "capture": "Take {{pose}} photo",
+    "captureTitle": "Photo: {{pose}}",
+    "preview": "New photo",
+    "firstHint": "First photo of this pose. Stand in the middle with your whole body visible.",
+    "ghostHint": "The half-transparent picture is your last photo from {{day}}. Line yourself up with it.",
+    "ghostOpacity": "Guide image",
+    "liveCamera": "Start camera",
+    "choose": "Choose photo",
+    "file": "Take or choose a photo",
+    "retake": "Retake",
+    "shoot": "Shoot",
+    "timer": "{{seconds}} s",
+    "timerStop": "Stop",
+    "switchCamera": "Switch camera",
+    "save": "Save",
+    "cancel": "Cancel",
+    "cameraFailed": "The camera could not be opened. Take the photo with “Choose photo”.",
+    "readFailed": "The picture could not be read.",
+    "saveFailed": "The photo could not be saved.",
+    "tips": {
+      "title": "Tips for comparable photos",
+      "light": "Same light and place, ideally daylight from the front.",
+      "morning": "In the morning, before eating and after the toilet.",
+      "distance": "Same distance and camera height (self-timer, prop up the phone).",
+      "clothes": "Same clothes and a relaxed posture."
+    },
+    "timeline": "Timeline",
+    "week": "Week {{week}} · from {{day}}",
+    "alt": "{{pose}} on {{day}}",
+    "delete": "Delete",
+    "deleteLabel": "Delete {{pose}} photo from {{day}}",
+    "deleteQuestion": "Delete {{pose}} photo from {{day}}?",
+    "compare": {
+      "title": "Before – after",
+      "pose": "Pose",
+      "before": "Before",
+      "after": "After",
+      "beforeAlt": "Before ({{day}})",
+      "afterAlt": "After ({{day}})",
+      "slider": "Move comparison"
+    }
+  },
+  "assessment": {
+    "title": "AI assessment",
+    "rough": "rough estimate",
+    "none": "No assessment yet. The AI compares your newest photos with those from about four weeks ago.",
+    "bodyFat": "Body fat about {{from}}–{{to}} %",
+    "direction": {
+      "besser": "better than before",
+      "gleich": "about the same",
+      "schlechter": "worse than before"
+    },
+    "recommendation": {
+      "diaet_weiter": "Keep cutting",
+      "halten": "Maintain your weight",
+      "aufbau": "Switch to building",
+      "recomp": "Recomp: maintenance calories, lose fat and build muscle"
+    },
+    "first": "Photos from {{day}} · nothing to compare yet",
+    "compared": "Photos from {{day}} compared with {{reference}}",
+    "start": "Assess photos",
+    "again": "Assess again",
+    "running": "Assessing …",
+    "noModel": "No AI model reachable. Set one up in the settings.",
+    "privacy": "For the assessment, the photos are sent to the configured AI model (with a hosted provider, to its servers)."
+  }
+}

@@ -1,0 +1,2467 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – nutrition",
+    "description": "Food diary: Daily food diary with meals, budgets (kcal, macros) and the nutrient totals of a day.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/nutrition/days": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Get Range",
+        "description": "Totals and the then valid budget for every day from ``from`` to ``to`` (inclusive, at most two years).",
+        "operationId": "nutrition_get_range",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DayTotals"
+                  },
+                  "title": "Response Nutrition Get Range"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/days/{day}": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Get Day",
+        "description": "Entries per meal, totals, budget and remaining budget of a day.",
+        "operationId": "nutrition_get_day",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Day"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DaySummary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/days/copy": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Copy Day",
+        "description": "Copy the entries of one day to another (e.g. yesterday to today).",
+        "operationId": "nutrition_copy_day",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyDayIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DiaryEntry"
+                  },
+                  "type": "array",
+                  "title": "Response Nutrition Copy Day"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/entries": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Add Entry",
+        "description": "Log a food (amount in grams or servings).",
+        "operationId": "nutrition_add_entry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiaryEntry"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/entries/composite": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Add Composite Entry",
+        "description": "Log a dish of stored foods and/or estimated ingredients (e.g. from a photo) as one entry.",
+        "operationId": "nutrition_add_composite_entry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompositeEntryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiaryEntry"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/entries/{entry_id}": {
+      "patch": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Update Entry",
+        "description": "Change amount (or the grams of single ingredients), meal or day of an entry.",
+        "operationId": "nutrition_update_entry",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntryUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiaryEntry"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Delete Entry",
+        "description": "Delete an entry.",
+        "operationId": "nutrition_delete_entry",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/entries/{entry_id}/explode": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Explode Entry",
+        "description": "Replace a dish (logged meal or composite entry) by single entries of its ingredients.",
+        "operationId": "nutrition_explode_entry",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DiaryEntry"
+                  },
+                  "title": "Response Nutrition Explode Entry"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/meals": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "List Meals",
+        "description": "Saved meals, sorted by name.",
+        "operationId": "nutrition_list_meals",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SavedMeal"
+                  },
+                  "type": "array",
+                  "title": "Response Nutrition List Meals"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Create Meal",
+        "description": "Save a meal (ingredients with grams for one portion).",
+        "operationId": "nutrition_create_meal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavedMealIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedMeal"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/meals/from-day": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Meal From Day",
+        "description": "Save the entries of a day's meal as a saved meal.",
+        "operationId": "nutrition_meal_from_day",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MealFromDayIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedMeal"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/meals/{meal_id}": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Get Meal",
+        "description": "One saved meal.",
+        "operationId": "nutrition_get_meal",
+        "parameters": [
+          {
+            "name": "meal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Meal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedMeal"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Update Meal",
+        "description": "Replace name and ingredients of a saved meal.",
+        "operationId": "nutrition_update_meal",
+        "parameters": [
+          {
+            "name": "meal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Meal Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavedMealIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedMeal"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Delete Meal",
+        "description": "Delete a saved meal (logged entries stay).",
+        "operationId": "nutrition_delete_meal",
+        "parameters": [
+          {
+            "name": "meal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Meal Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/meals/{meal_id}/log": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Log Meal",
+        "description": "Log a saved meal as one entry (portions × the recipe).",
+        "operationId": "nutrition_log_meal",
+        "parameters": [
+          {
+            "name": "meal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Meal Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogMealIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiaryEntry"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/budget": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Get Budget",
+        "description": "The daily budget (kcal and macros).",
+        "operationId": "nutrition_get_budget",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Budget"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Set Budget",
+        "description": "Change the daily budget (omitted fields stay).",
+        "operationId": "nutrition_set_budget",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BudgetUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Budget"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/foods/recent": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Recent Foods",
+        "description": "Foods logged most recently.",
+        "operationId": "nutrition_recent_foods",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FoodUsage"
+                  },
+                  "title": "Response Nutrition Recent Foods"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/foods/frequent": {
+      "get": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Frequent Foods",
+        "description": "Foods logged most often in the last days.",
+        "operationId": "nutrition_frequent_foods",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 365,
+              "minimum": 1,
+              "default": 90,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FoodUsage"
+                  },
+                  "title": "Response Nutrition Frequent Foods"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/photo/estimate": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Estimate Photo",
+        "description": "Estimate a dish from a photo: name, components (grams, nutrients, confidence), totals. Nothing is stored.",
+        "operationId": "nutrition_estimate_photo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoEstimateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoEstimate"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/photo/refine": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Refine Photo",
+        "description": "Estimate again from the current components and a hint (the photo is optional). Nothing is stored.",
+        "operationId": "nutrition_refine_photo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoRefineIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoEstimate"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nutrition/photo/component": {
+      "post": {
+        "tags": [
+          "nutrition"
+        ],
+        "summary": "Estimate Component",
+        "description": "Estimate one ingredient from free text, e.g. \"1 tbsp olive oil\" (for \"+ Ingredient\"). Nothing is stored.",
+        "operationId": "nutrition_estimate_component",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComponentEstimateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoComponent"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Budget": {
+        "properties": {
+          "kcal": {
+            "type": "number",
+            "maximum": 20000.0,
+            "minimum": 0.0,
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Protein"
+          },
+          "fat": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Fat"
+          },
+          "carbs": {
+            "type": "number",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Carbs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kcal",
+          "protein",
+          "fat",
+          "carbs"
+        ],
+        "title": "Budget",
+        "description": "Daily budget: kcal and macros in grams."
+      },
+      "BudgetUpdate": {
+        "properties": {
+          "kcal": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 20000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kcal"
+          },
+          "protein": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein"
+          },
+          "fat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat"
+          },
+          "carbs": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 2000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "BudgetUpdate",
+        "description": "Changes of the budget (omitted fields stay)."
+      },
+      "ComponentEstimateIn": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "amountG": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 5000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amountg",
+            "description": "Grams, if known (otherwise the model estimates them from the text)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "ComponentEstimateIn",
+        "description": "Estimate one ingredient from free text, e.g. \"1 tbsp olive oil\" (for \"+ Ingredient\")."
+      },
+      "CompositeEntryIn": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Name of the dish, e.g. \"Piece of cake\" (required with several ingredients; default: the ingredient's)."
+          },
+          "ingredients": {
+            "items": {
+              "$ref": "#/components/schemas/IngredientIn"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Ingredients"
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day",
+            "description": "Diary day (default: today)."
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Meal"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Meal (default: from the time of day)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ingredients"
+        ],
+        "title": "CompositeEntryIn",
+        "description": "A new diary entry made of ingredients (e.g. a meal estimated from a photo).\n\nWith several ingredients it becomes one entry that lists them (it can be split with \"explode\"); with a single\ningredient it becomes a plain entry of that ingredient."
+      },
+      "Confidence": {
+        "type": "string",
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "CopyDayIn": {
+        "properties": {
+          "sourceDay": {
+            "type": "string",
+            "format": "date",
+            "title": "Sourceday"
+          },
+          "targetDay": {
+            "type": "string",
+            "format": "date",
+            "title": "Targetday"
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Meal"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Copy only this meal (default: all)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sourceDay",
+          "targetDay"
+        ],
+        "title": "CopyDayIn",
+        "description": "Copy the entries of one day to another (e.g. \"Gestern kopieren\")."
+      },
+      "DaySummary": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/MealSummary"
+            },
+            "type": "array",
+            "title": "Meals",
+            "description": "All four meals in :data:`MEALS` order (also empty ones)."
+          },
+          "totals": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Sum over all entries (a nutrient appears if any entry knows it)."
+          },
+          "budget": {
+            "$ref": "#/components/schemas/Budget",
+            "description": "Budget valid on that day (budget history)."
+          },
+          "remaining": {
+            "$ref": "#/components/schemas/Macros",
+            "description": "Budget minus totals (negative when over budget)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "meals",
+          "totals",
+          "budget",
+          "remaining"
+        ],
+        "title": "DaySummary",
+        "description": "Everything about one diary day."
+      },
+      "DayTotals": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "entryCount": {
+            "type": "integer",
+            "title": "Entrycount",
+            "description": "Number of entries (0 = nothing logged that day)."
+          },
+          "totals": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Sum over all entries (kcal, macros and micros; a nutrient appears if any entry knows it)."
+          },
+          "budget": {
+            "$ref": "#/components/schemas/Budget",
+            "description": "Budget valid on that day (budget history)."
+          },
+          "remaining": {
+            "$ref": "#/components/schemas/Macros",
+            "description": "Budget minus totals (negative when over budget)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "entryCount",
+          "totals",
+          "budget",
+          "remaining"
+        ],
+        "title": "DayTotals",
+        "description": "Totals of one diary day with the budget that was valid on that day (one item of a range)."
+      },
+      "DiaryEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "meal": {
+            "$ref": "#/components/schemas/Meal"
+          },
+          "foodId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foodid",
+            "description": "The logged food; ``None`` for a dish or an estimate that is not in the food database."
+          },
+          "foodName": {
+            "type": "string",
+            "title": "Foodname",
+            "description": "Name of the food (or the saved meal) when it was logged."
+          },
+          "foodBrand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foodbrand"
+          },
+          "amountG": {
+            "type": "number",
+            "title": "Amountg"
+          },
+          "servingLabel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Servinglabel",
+            "description": "Serving the user picked (display only; ``amount_g`` is authoritative)."
+          },
+          "servings": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Servings"
+          },
+          "nutrients": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Nutrients of this amount (snapshot)."
+          },
+          "savedMealId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Savedmealid",
+            "description": "The saved meal this entry was logged from."
+          },
+          "ingredients": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Ingredient"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredients",
+            "description": "Parts of a dish, scaled to this entry (\"explode\" turns them into single entries)."
+          },
+          "estimated": {
+            "type": "boolean",
+            "title": "Estimated",
+            "description": "Amount and nutrients are (at least partly) estimated, e.g. from a photo.",
+            "default": false
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "day",
+          "meal",
+          "foodName",
+          "amountG",
+          "nutrients",
+          "createdAt"
+        ],
+        "title": "DiaryEntry",
+        "description": "A stored diary entry: a food, an estimate, or a dish (``food_id`` is ``None``, ``ingredients`` lists its parts).\n\nA dish is a logged saved meal (``saved_meal_id`` is set) or a composite entry (e.g. a photo estimate)."
+      },
+      "EntryIn": {
+        "properties": {
+          "foodId": {
+            "type": "string",
+            "title": "Foodid"
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day",
+            "description": "Diary day (default: today)."
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Meal"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Meal (default: from the time of day)."
+          },
+          "amountG": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 5000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amountg",
+            "description": "Eaten amount in grams."
+          },
+          "servings": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Servings",
+            "description": "Number of servings (instead of grams)."
+          },
+          "servingLabel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Servinglabel",
+            "description": "Which serving of the food (default: its first one)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "foodId"
+        ],
+        "title": "EntryIn",
+        "description": "A new diary entry: a stored food and an amount in grams *or* in servings."
+      },
+      "EntryUpdate": {
+        "properties": {
+          "amountG": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 5000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amountg",
+            "description": "New amount; the nutrient snapshot (and every ingredient) is scaled with it."
+          },
+          "ingredientAmounts": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number",
+                  "maximum": 5000.0,
+                  "exclusiveMinimum": 0.0
+                },
+                "type": "array",
+                "maxItems": 50,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredientamounts",
+            "description": "New grams of each ingredient (same order as ``ingredients``); each one's nutrients are scaled and the\nentry's amount and nutrients become their sum. Not together with ``amount_g``."
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Meal"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "EntryUpdate",
+        "description": "Changes of an entry (omitted fields stay)."
+      },
+      "Food": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/FoodOrigin"
+          },
+          "sourceId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Sourceid",
+            "description": "ID in the source (EAN for Open Food Facts, FDC ID for USDA)."
+          },
+          "barcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barcode"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "nutrients": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Per 100 g."
+          },
+          "servings": {
+            "items": {
+              "$ref": "#/components/schemas/Serving"
+            },
+            "type": "array",
+            "title": "Servings"
+          },
+          "imageUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imageurl"
+          },
+          "sourceUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceurl",
+            "description": "Web page the values were taken from (custom foods looked up online)."
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "sourceId",
+          "name",
+          "id"
+        ],
+        "title": "Food",
+        "description": "A stored food (cached from a source or created by the user)."
+      },
+      "FoodOrigin": {
+        "type": "string",
+        "enum": [
+          "open_food_facts",
+          "usda",
+          "custom",
+          "fake"
+        ]
+      },
+      "FoodUsage": {
+        "properties": {
+          "food": {
+            "$ref": "#/components/schemas/Food"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count",
+            "description": "How often it was logged (in the window)."
+          },
+          "lastAmountG": {
+            "type": "number",
+            "title": "Lastamountg"
+          },
+          "lastServingLabel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastservinglabel"
+          },
+          "lastServings": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastservings"
+          },
+          "lastDay": {
+            "type": "string",
+            "format": "date",
+            "title": "Lastday"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "food",
+          "count",
+          "lastAmountG",
+          "lastDay"
+        ],
+        "title": "FoodUsage",
+        "description": "A food the user logged before (for \"Recent\" and \"Frequent\")."
+      },
+      "Ingredient": {
+        "properties": {
+          "foodId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foodid",
+            "description": "The stored food; ``None`` for an ingredient that is not in the food database."
+          },
+          "foodName": {
+            "type": "string",
+            "title": "Foodname"
+          },
+          "foodBrand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foodbrand"
+          },
+          "amountG": {
+            "type": "number",
+            "title": "Amountg"
+          },
+          "nutrients": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Nutrients of ``amount_g`` (snapshot)."
+          },
+          "estimated": {
+            "type": "boolean",
+            "title": "Estimated",
+            "description": "Grams and nutrients are an estimate (e.g. from a photo), not weighed or taken from the database.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "foodName",
+          "amountG",
+          "nutrients"
+        ],
+        "title": "Ingredient",
+        "description": "One ingredient of a saved meal or of a logged meal entry: the food, its grams and their nutrients.\n\nAn estimated ingredient (e.g. \"Buttercreme, ca. 40 g\") has no ``food_id``; name and nutrients are estimates."
+      },
+      "IngredientIn": {
+        "properties": {
+          "foodId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foodid"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Name of the ingredient (required without ``food_id``)."
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "amountG": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Amountg"
+          },
+          "nutrients": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NutrientValues"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nutrients of ``amount_g`` (required without ``food_id``; unknown codes are dropped)."
+          },
+          "estimated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated",
+            "description": "Mark as estimate (default: ``True`` without ``food_id``, ``False`` with one)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "amountG"
+        ],
+        "title": "IngredientIn",
+        "description": "One ingredient of a new composite entry: a stored food *or* an estimate with name and nutrients.\n\n* Stored food: give ``food_id`` (and the grams); name and nutrients come from the food database.\n* Estimate: give ``name`` and ``nutrients`` for ``amount_g`` (at least ``kcal``); ``food_id`` may still name\n  the food it resembles. Given nutrients are taken as they are (no database lookup)."
+      },
+      "LogMealIn": {
+        "properties": {
+          "portions": {
+            "type": "number",
+            "maximum": 20.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Portions",
+            "default": 1.0
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Meal"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "LogMealIn",
+        "description": "Log a saved meal: how many portions, which day and meal."
+      },
+      "Macros": {
+        "properties": {
+          "kcal": {
+            "type": "number",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          },
+          "carbs": {
+            "type": "number",
+            "title": "Carbs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kcal",
+          "protein",
+          "fat",
+          "carbs"
+        ],
+        "title": "Macros",
+        "description": "kcal and macros in grams (unconstrained, e.g. a remaining budget below zero)."
+      },
+      "Meal": {
+        "type": "string",
+        "enum": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack"
+        ]
+      },
+      "MealFromDayIn": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "meal": {
+            "$ref": "#/components/schemas/Meal"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "meal",
+          "name"
+        ],
+        "title": "MealFromDayIn",
+        "description": "Save the entries of one meal of a day (e.g. today's breakfast) as a saved meal."
+      },
+      "MealItemIn": {
+        "properties": {
+          "foodId": {
+            "type": "string",
+            "title": "Foodid"
+          },
+          "amountG": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Amountg"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "foodId",
+          "amountG"
+        ],
+        "title": "MealItemIn",
+        "description": "An ingredient of a saved meal: a stored food and its grams in one portion."
+      },
+      "MealSummary": {
+        "properties": {
+          "meal": {
+            "$ref": "#/components/schemas/Meal"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/DiaryEntry"
+            },
+            "type": "array",
+            "title": "Entries",
+            "description": "Oldest first."
+          },
+          "totals": {
+            "$ref": "#/components/schemas/NutrientValues"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "meal",
+          "entries",
+          "totals"
+        ],
+        "title": "MealSummary",
+        "description": "Entries and totals of one meal."
+      },
+      "NutrientValues": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "type": "object"
+      },
+      "PhotoComponent": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "amountG": {
+            "type": "number",
+            "title": "Amountg"
+          },
+          "nutrients": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Nutrients of ``amount_g`` (at least kcal and the macros)."
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/Confidence",
+            "default": "medium"
+          },
+          "foodId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foodid",
+            "description": "Matching stored food (from the food search), if one was found."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "amountG",
+          "nutrients"
+        ],
+        "title": "PhotoComponent",
+        "description": "One recognized part of a dish, e.g. \"Buttercreme, ca. 40 g\".\n\nWith ``food_id`` it is a stored food (name and nutrients from the food database, only the grams are\nestimated); without one, name and nutrients are the model's estimate."
+      },
+      "PhotoComponentIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "amountG": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Amountg"
+          },
+          "nutrients": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Nutrients of ``amount_g``."
+          },
+          "foodId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foodid",
+            "description": "Stored food; it keeps its database values as long as the model keeps the component."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "amountG"
+        ],
+        "title": "PhotoComponentIn",
+        "description": "A component as the user has it now (after changing grams, swapping or adding)."
+      },
+      "PhotoEstimate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Name of the dish, e.g. \"Piece of cake\"."
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/PhotoComponent"
+            },
+            "type": "array",
+            "title": "Components"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Sum over the components."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note",
+            "description": "Short remark of the model (German), e.g. what it was unsure about."
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Model that answered (``<kind>:<model>``)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "components",
+          "totals"
+        ],
+        "title": "PhotoEstimate",
+        "description": "What the model sees on a photo: the dish and its components (totals are their sum)."
+      },
+      "PhotoEstimateIn": {
+        "properties": {
+          "image": {
+            "type": "string",
+            "maxLength": 12000000,
+            "minLength": 1,
+            "title": "Image",
+            "description": "JPEG, PNG or WebP as data URL (``data:image/jpeg;base64,…``)."
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hint",
+            "description": "What the photo does not show, e.g. \"Die Creme ist Buttercreme\"."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "image"
+        ],
+        "title": "PhotoEstimateIn",
+        "description": "A photo of a meal (data URL from the camera, shrunk by the app) and an optional hint."
+      },
+      "PhotoRefineIn": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Current name of the dish."
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/PhotoComponentIn"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Components"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hint",
+            "description": "What to change, e.g. \"Die Creme ist Buttercreme\"."
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 12000000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image",
+            "description": "The photo again (optional; helps the model)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "components"
+        ],
+        "title": "PhotoRefineIn",
+        "description": "Estimate again: the current components plus a hint (the photo is optional)."
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "URI identifying the problem type.",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Short, human-readable summary of the problem type."
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "description": "HTTP status code."
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "Explanation specific to this occurrence."
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance",
+            "description": "URI of the request that caused the problem."
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Stable machine-readable code, see :class:`ErrorCode`."
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProblemFieldError"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors",
+            "description": "Validation errors (status 422)."
+          },
+          "retryAfterS": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retryafters",
+            "description": "Seconds after which a retry may succeed (status 429/503)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "title": "Problem",
+        "description": "RFC 9457 problem details, extended by ``code`` (and ``errors``/``retryAfterS`` where they apply)."
+      },
+      "ProblemFieldError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc",
+            "description": "Path to the invalid value, e.g. ``[\"body\", \"title\"]``."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ProblemFieldError",
+        "description": "One input validation error."
+      },
+      "SavedMeal": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Ingredient"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "totalG": {
+            "type": "number",
+            "title": "Totalg"
+          },
+          "nutrients": {
+            "$ref": "#/components/schemas/NutrientValues",
+            "description": "Nutrients of one portion."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "items",
+          "totalG",
+          "nutrients",
+          "createdAt"
+        ],
+        "title": "SavedMeal",
+        "description": "A saved meal with its ingredients (snapshot from saving) and the totals of one portion."
+      },
+      "SavedMealIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MealItemIn"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "items"
+        ],
+        "title": "SavedMealIn",
+        "description": "A new or changed saved meal; one portion is the whole recipe."
+      },
+      "Serving": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "grams": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Grams"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "grams"
+        ],
+        "title": "Serving",
+        "description": "A named portion of a food, e.g. ``1 Becher`` = 150 g."
+      }
+    }
+  }
+}

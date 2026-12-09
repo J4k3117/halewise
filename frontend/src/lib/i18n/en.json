@@ -1,0 +1,81 @@
+{
+  "appName": "Halewise",
+  "claim": "Training, nutrition, weight.",
+  "loading": "Loading …",
+  "close": "Close",
+  "back": "Back",
+  "dismiss": "Dismiss",
+  "retry": "Try again",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "add": "Add",
+  "today": "Today",
+  "kg": "kg",
+  "kcal": "kcal",
+  "placeholder": {
+    "comingSoon": "Coming soon · see issue {{issue}}"
+  },
+  "errors": {
+    "generic": "Something went wrong.",
+    "network": "The server is not reachable right now.",
+    "notFound": "Not found – maybe it was deleted.",
+    "unavailable": "A required service is not reachable right now. Try again in a moment.",
+    "rateLimited": "The model is busy right now. Try again in a moment.",
+    "unauthorized": "Access denied – open Halewise once with your access token."
+  },
+  "theme": {
+    "halewiseBronze": {
+      "label": "Halewise bronze",
+      "description": "Dark with a bronze accent – the default."
+    },
+    "nachtblau": {
+      "label": "Night blue",
+      "description": "Dark with a blue accent."
+    },
+    "hell": {
+      "label": "Light",
+      "description": "Light surfaces, dark text."
+    }
+  },
+  "confirm": {
+    "title": "Are you sure?",
+    "confirm": "Yes",
+    "cancel": "Cancel"
+  },
+  "ok": "OK",
+  "build": {
+    "version": "Version",
+    "local": "local",
+    "commit": "Commit {{commit}}",
+    "builtAt": "built {{date}}"
+  },
+  "volume": {
+    "sets_one": "{{sets}} set",
+    "sets_other": "{{sets}} sets",
+    "rating": {
+      "low": "too little",
+      "optimal": "optimal",
+      "high": "too much"
+    }
+  },
+  "charts": {
+    "empty": "No data yet.",
+    "noValue": "no data",
+    "target": "Target",
+    "legend": "Legend",
+    "status": {
+      "low": "too little",
+      "ok": "on target",
+      "high": "too much"
+    },
+    "range": {
+      "label": "Time range",
+      "4w": "4W",
+      "12w": "12W",
+      "6m": "6M",
+      "1y": "1Y",
+      "all": "All"
+    }
+  }
+}

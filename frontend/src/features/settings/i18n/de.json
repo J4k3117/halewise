@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "label": "Einstellungen"
+  },
+  "title": "Einstellungen",
+  "language": {
+    "legend": "Sprache",
+    "options": {
+      "en": "English",
+      "de": "Deutsch"
+    },
+    "hint": "Wird auf dem Server gespeichert und gilt auf all deinen Geräten. Standard: die Sprache deines Browsers.",
+    "error": "Die Sprache konnte nicht gespeichert werden. Vorerst gilt sie auf diesem Gerät."
+  },
+  "theme": {
+    "legend": "Farbschema"
+  },
+  "connections": "Verbindungen",
+  "withings": {
+    "title": "Withings-Waage",
+    "notConfigured": "Noch nicht eingerichtet: Für Withings braucht Halewise eine eigene App bei developer.withings.com (Client-ID, Secret, Callback-URL).",
+    "help": "Anleitung: docs/operations.md im Repository, Abschnitt „Withings scale“.",
+    "disconnected": "Verbinde dein Withings-Konto einmal – danach holt Halewise deine Gewichte alle paar Stunden selbst ab.",
+    "connect": "Mit Withings verbinden",
+    "connected_one": "Verbunden · zuletzt abgerufen: {{last}} · {{count}} Messung übernommen",
+    "connected_other": "Verbunden · zuletzt abgerufen: {{last}} · {{count}} Messungen übernommen",
+    "never": "noch nie",
+    "sync": "Jetzt abrufen",
+    "syncing": "Rufe ab …",
+    "synced_one": "{{count}} neues Gewicht übernommen.",
+    "synced_other": "{{count}} neue Gewichte übernommen.",
+    "disconnect": "Trennen",
+    "back": {
+      "ok": "Withings ist verbunden.",
+      "error": "Die Verbindung mit Withings hat nicht geklappt. Bitte noch einmal versuchen."
+    }
+  },
+  "aiModels": {
+    "title": "KI-Modelle",
+    "intro": "Halewise arbeitet mit jedem OpenAI-kompatiblen Server: einem lokalen Ollama, vLLM oder LM Studio oder einem gehosteten Dienst mit eigenem Schlüssel. Endpunkt anlegen, Verbindung testen, dann einer Rolle zuordnen.",
+    "help": "Anleitung: docs/local-models.md im Repository.",
+    "capabilities": {
+      "title": "Was die Funktionen brauchen",
+      "vision": "Essensfoto und Foto-Einschätzung: ein Modell mit Bildverständnis (Vision) in der Rolle „Trainer“.",
+      "speech": "Spracheingabe: ein Spracherkennungsmodell (Whisper) in der Rolle „Spracheingabe“.",
+      "tools": "Trainer-Chat: ein Modell mit zuverlässigen Tool Calls, damit es Gewicht, Essen und Training eintragen kann."
+    },
+    "roles": {
+      "title": "Rollen",
+      "default": "Standard (Server-Konfiguration)",
+      "defaultFast": "Wie der Trainer",
+      "coach": {
+        "label": "Trainer",
+        "hint": "Chat mit dem Trainer, Werkzeuge, Essensfoto und Foto-Einschätzung."
+      },
+      "fast": {
+        "label": "Schnelle Aufgaben",
+        "hint": "Kurze Hilfsaufrufe; ein kleines, schnelles Modell reicht."
+      },
+      "transcribe": {
+        "label": "Spracheingabe",
+        "hint": "Sprache zu Text für Sprachnachrichten (Whisper-Server)."
+      }
+    },
+    "status": {
+      "ready": "Bereit · {{model}}",
+      "unavailable": "Nicht verfügbar"
+    },
+    "kinds": {
+      "openai_compatible": "OpenAI-kompatibel (Ollama, vLLM, LM Studio …)",
+      "whisper": "Spracherkennung (Whisper)",
+      "fake": "Demo (Regeln, kein Modell)"
+    },
+    "endpoints": {
+      "title": "Endpunkte",
+      "empty": "Noch keine Endpunkte. Bis du einen anlegst, nutzen die Rollen die Server-Konfiguration (.env oder halewise.toml).",
+      "add": "Endpunkt anlegen"
+    },
+    "endpoint": {
+      "model": "Modell: {{model}}",
+      "keySet": "API-Schlüssel: gesetzt",
+      "keyNotSet": "API-Schlüssel: nicht gesetzt",
+      "test": "Verbindung testen",
+      "testing": "Teste …",
+      "edit": "Bearbeiten",
+      "confirmDelete": "Endpunkt „{{name}}“ löschen? Rollen, die ihn nutzen, fallen auf den Standard zurück."
+    },
+    "test": {
+      "ok": "Verbunden · Antwort nach {{seconds}} s",
+      "okReply": "Verbunden · Antwort nach {{seconds}} s: „{{reply}}“",
+      "failed": "Keine Verbindung: {{detail}}"
+    },
+    "form": {
+      "titleNew": "Neuer Endpunkt",
+      "titleEdit": "Endpunkt bearbeiten",
+      "kind": "Art",
+      "name": "Name",
+      "namePlaceholder": "z. B. Ollama zu Hause",
+      "baseUrl": "Basis-URL",
+      "baseUrlHint": "Mitgeliefertes Ollama: http://ollama:11434/v1 · auf einem anderen Rechner: http://<ip>:11434/v1",
+      "model": "Modell",
+      "modelOptional": "Modell (optional)",
+      "modelHint": "Muss auf dem Server vorhanden sein, z. B. nach „ollama pull qwen3:14b“.",
+      "apiKey": "API-Schlüssel (optional)",
+      "apiKeyHint": "Nur für Server, die einen brauchen. Wird verschlüsselt gespeichert und nie wieder angezeigt.",
+      "apiKeyKeep": "Gesetzt – leer lassen, um ihn zu behalten",
+      "removeKey": "Gespeicherten Schlüssel entfernen",
+      "fakeHint": "Die Demo antwortet nach festen Regeln – gut zum Ausprobieren ohne Modell.",
+      "secretKey": "Zum Speichern eines API-Schlüssels braucht der Server HALEWISE_SECRET_KEY (siehe docs/operations.md)."
+    }
+  }
+}

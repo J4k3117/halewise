@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "label": "Start"
+  },
+  "title": "Start",
+  "greeting": "Was steht an?",
+  "today": {
+    "title": "Heute dran",
+    "nextRoutine": "Nächstes Training",
+    "running": "Läuft gerade",
+    "start": "Starten",
+    "continue": "Fortsetzen",
+    "startFailed": "Training konnte nicht gestartet werden.",
+    "noPlan": "Kein Trainingsplan aktiv.",
+    "toTraining": "Zum Training",
+    "left": {
+      "kcal": "kcal übrig",
+      "protein": "Protein übrig"
+    },
+    "over": "{{value}} {{unit}} drüber",
+    "food": {
+      "label": "Schnell-Eintrag Essen",
+      "placeholder": "z. B. 200 g Skyr",
+      "send": "An den Trainer schicken",
+      "message": "Gegessen: {{food}}",
+      "scan": "Barcode scannen",
+      "diary": "Essen eintragen"
+    }
+  },
+  "weight": {
+    "title": "Gewichtstrend",
+    "more": "Zum Gewicht",
+    "empty": "Noch keine Messung.",
+    "perWeek": "{{value}} kg/Woche",
+    "direction": {
+      "up": "steigend",
+      "down": "fallend",
+      "stable": "stabil"
+    },
+    "sparkline": "Trendgewicht der letzten 30 Tage",
+    "notWeighedToday": "Heute noch nicht gewogen"
+  },
+  "week": {
+    "title": "Konstanz der Woche",
+    "ofTotal": "{{value}}/{{total}}",
+    "workouts": "Trainings",
+    "logged": "Essen erfasst",
+    "protein": "Protein-Ziel",
+    "low": "Unter dem Ziel",
+    "high": "Über dem Ziel",
+    "allOnTarget": "Alle Muskelgruppen im Ziel."
+  },
+  "coach": {
+    "title": "Trainer-Fazit",
+    "review": "Fazit KW {{week}}",
+    "new": "Neu",
+    "noReview": "Noch kein Wochenrückblick vom Trainer.",
+    "openReview": "Rückblick lesen",
+    "openCoach": "Mit dem Trainer besprechen",
+    "assessment": "Foto-Einschätzung vom {{day}}",
+    "bodyFat": "ca. {{from}}–{{to}} % Körperfett",
+    "direction": {
+      "better": "besser als vorher",
+      "same": "kaum verändert",
+      "worse": "schlechter als vorher"
+    },
+    "recommendation": {
+      "continue_cut": "Diät weiterführen",
+      "maintain": "Gewicht halten",
+      "bulk": "Auf Aufbau umschalten",
+      "recomp": "Recomp: Fett ab, Muskeln auf"
+    },
+    "photo": {
+      "first": "Mach dein erstes Fortschrittsfoto – später siehst du daran, was sich tut.",
+      "start": "Erstes Foto machen",
+      "due_one": "Fortschrittsfoto fällig – das letzte ist {{count}} Tag alt.",
+      "due_other": "Fortschrittsfoto fällig – das letzte ist {{count}} Tage alt.",
+      "take": "Foto aufnehmen",
+      "next_one": "Nächstes Fortschrittsfoto in {{count}} Tag.",
+      "next_other": "Nächstes Fortschrittsfoto in {{count}} Tagen."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – jobs",
+    "description": "Background jobs: Background work that must survive restarts (health sync, food database refresh), with rate-limit pauses.",
+    "version": "0.1.0"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {}
+  }
+}

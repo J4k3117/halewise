@@ -1,0 +1,1310 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – body",
+    "description": "Body weight: Body weight measurements (manual, chat, health sync) and the smoothed trend weight.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/body/weights": {
+      "get": {
+        "tags": [
+          "body"
+        ],
+        "summary": "List Weights",
+        "description": "List scale weights, oldest first.",
+        "operationId": "body_list_weights",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeightMeasurement"
+                  },
+                  "title": "Response Body List Weights"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Add Weight",
+        "description": "Record a scale weight.",
+        "operationId": "body_add_weight",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeightIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeightMeasurement"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/weights/{measurement_id}": {
+      "delete": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Delete Weight",
+        "description": "Delete a scale weight.",
+        "operationId": "body_delete_weight",
+        "parameters": [
+          {
+            "name": "measurement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Measurement Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/trend": {
+      "get": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Trend",
+        "description": "Trend weight per measured day.",
+        "operationId": "body_trend",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TrendPoint"
+                  },
+                  "title": "Response Body Trend"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/weights/import": {
+      "post": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Import Weights",
+        "description": "Import a CSV export (Samsung Health, openScale or date/weight table); duplicates are skipped.",
+        "operationId": "body_import_weights",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeightImportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeightImport"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/rate": {
+      "get": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Get Weekly Rate",
+        "description": "Change of the trend weight per week over the last ``days`` days.",
+        "operationId": "body_get_weekly_rate",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 90,
+              "minimum": 7,
+              "default": 14,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyRate"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/photos": {
+      "get": {
+        "tags": [
+          "body"
+        ],
+        "summary": "List Photos",
+        "description": "List progress photos, oldest day first (poses front, side, back).",
+        "operationId": "body_list_photos",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProgressPhoto"
+                  },
+                  "title": "Response Body List Photos"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Add Photo",
+        "description": "Store a progress photo (data URL); a photo of the same pose on the same day is replaced.",
+        "operationId": "body_add_photo",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressPhoto"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/photos/status": {
+      "get": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Get Photo Status",
+        "description": "Whether new progress photos are due (last photo at least 7 days old).",
+        "operationId": "body_get_photo_status",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoStatus"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/photos/assess": {
+      "post": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Assess Photos",
+        "description": "Let the configured model roughly assess the photos of a day (default: the newest) against earlier ones.\n\nThe photos are sent to the model of the role ``coach``. An earlier assessment of the same day is replaced.",
+        "operationId": "body_assess_photos",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AssessmentIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Data"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoAssessment"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/assessments": {
+      "get": {
+        "tags": [
+          "body"
+        ],
+        "summary": "List Assessments",
+        "description": "List the photo assessments, oldest first.",
+        "operationId": "body_list_assessments",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PhotoAssessment"
+                  },
+                  "title": "Response Body List Assessments"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/photos/{photo_id}/image": {
+      "get": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Get Photo Image",
+        "description": "The image of a progress photo (JPEG, PNG or WebP).",
+        "operationId": "body_get_photo_image",
+        "parameters": [
+          {
+            "name": "photo_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Photo Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "image/jpeg": {},
+              "image/png": {},
+              "image/webp": {}
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/body/photos/{photo_id}": {
+      "delete": {
+        "tags": [
+          "body"
+        ],
+        "summary": "Delete Photo",
+        "description": "Delete a progress photo and its image file.",
+        "operationId": "body_delete_photo",
+        "parameters": [
+          {
+            "name": "photo_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Photo Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssessmentDirection": {
+        "type": "string",
+        "enum": [
+          "besser",
+          "gleich",
+          "schlechter"
+        ]
+      },
+      "AssessmentIn": {
+        "properties": {
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day",
+            "description": "Day of the photos to assess (default: the newest photo day)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AssessmentIn",
+        "description": "Which photos to assess."
+      },
+      "AssessmentRecommendation": {
+        "type": "string",
+        "enum": [
+          "diaet_weiter",
+          "halten",
+          "aufbau",
+          "recomp"
+        ]
+      },
+      "PhotoAssessment": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day",
+            "description": "Day of the assessed photos."
+          },
+          "referenceDay": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referenceday",
+            "description": "Day of the comparison photos (the oldest if the poses differ); ``None`` without earlier photos."
+          },
+          "kfaVon": {
+            "type": "number",
+            "title": "Kfavon",
+            "description": "Lower end of the rough body fat range in percent."
+          },
+          "kfaBis": {
+            "type": "number",
+            "title": "Kfabis",
+            "description": "Upper end of the rough body fat range in percent."
+          },
+          "richtung": {
+            "$ref": "#/components/schemas/AssessmentDirection"
+          },
+          "empfehlung": {
+            "$ref": "#/components/schemas/AssessmentRecommendation"
+          },
+          "begruendung": {
+            "type": "string",
+            "title": "Begruendung"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "day",
+          "kfaVon",
+          "kfaBis",
+          "richtung",
+          "empfehlung",
+          "begruendung",
+          "createdAt"
+        ],
+        "title": "PhotoAssessment",
+        "description": "A stored rough AI assessment of the progress photos of one day."
+      },
+      "PhotoIn": {
+        "properties": {
+          "pose": {
+            "$ref": "#/components/schemas/PhotoPose"
+          },
+          "image": {
+            "type": "string",
+            "maxLength": 11184844,
+            "pattern": "^data:image/(jpeg|png|webp);base64,",
+            "title": "Image",
+            "description": "The photo as data URL (JPEG, PNG or WebP, at most 8 MB)."
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day",
+            "description": "Day of the photo (default: today); a photo of the same pose on that day is replaced."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pose",
+          "image"
+        ],
+        "title": "PhotoIn",
+        "description": "A new progress photo."
+      },
+      "PhotoPose": {
+        "type": "string",
+        "enum": [
+          "front",
+          "side",
+          "back"
+        ]
+      },
+      "PhotoStatus": {
+        "properties": {
+          "due": {
+            "type": "boolean",
+            "title": "Due",
+            "description": "``True`` if the last photo is at least ``interval_days`` days old, or if there is no photo yet."
+          },
+          "lastDay": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastday",
+            "description": "Day of the newest photo (any pose); ``None`` without photos."
+          },
+          "daysSince": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dayssince",
+            "description": "Days since ``last_day``; ``None`` without photos."
+          },
+          "intervalDays": {
+            "type": "integer",
+            "title": "Intervaldays",
+            "default": 7
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "due"
+        ],
+        "title": "PhotoStatus",
+        "description": "Whether a new round of progress photos is due."
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "URI identifying the problem type.",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Short, human-readable summary of the problem type."
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "description": "HTTP status code."
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "Explanation specific to this occurrence."
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance",
+            "description": "URI of the request that caused the problem."
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Stable machine-readable code, see :class:`ErrorCode`."
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProblemFieldError"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors",
+            "description": "Validation errors (status 422)."
+          },
+          "retryAfterS": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retryafters",
+            "description": "Seconds after which a retry may succeed (status 429/503)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "title": "Problem",
+        "description": "RFC 9457 problem details, extended by ``code`` (and ``errors``/``retryAfterS`` where they apply)."
+      },
+      "ProblemFieldError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc",
+            "description": "Path to the invalid value, e.g. ``[\"body\", \"title\"]``."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ProblemFieldError",
+        "description": "One input validation error."
+      },
+      "ProgressPhoto": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "pose": {
+            "$ref": "#/components/schemas/PhotoPose"
+          },
+          "mediaType": {
+            "type": "string",
+            "title": "Mediatype",
+            "description": "``image/jpeg``, ``image/png`` or ``image/webp``."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "day",
+          "pose",
+          "mediaType",
+          "createdAt"
+        ],
+        "title": "ProgressPhoto",
+        "description": "A stored progress photo (the image itself: ``GET /api/body/photos/{id}/image``)."
+      },
+      "TrendPoint": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "scaleKg": {
+            "type": "number",
+            "title": "Scalekg",
+            "description": "Mean of the scale weights of that day."
+          },
+          "trendKg": {
+            "type": "number",
+            "title": "Trendkg",
+            "description": "Smoothed trend weight (outliers damped)."
+          },
+          "outlier": {
+            "type": "boolean",
+            "title": "Outlier",
+            "description": "Whether the day's scale weight was damped as an outlier.",
+            "default": false
+          },
+          "bodyFatPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfatpct",
+            "description": "Mean of the scale's body fat estimates of that day (``None`` without one)."
+          },
+          "bodyFatTrendPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfattrendpct",
+            "description": "Smoothed body fat (same method as the weight); ``None`` on days without a body fat estimate.\n\nThe scale's single values jump by several percentage points, only this trend is meaningful."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "scaleKg",
+          "trendKg"
+        ],
+        "title": "TrendPoint",
+        "description": "Smoothed weight of one day (only days with at least one measurement)."
+      },
+      "WeeklyRate": {
+        "properties": {
+          "weeklyRateKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weeklyratekg",
+            "description": "kg per week over the last ``days`` days (negative = losing); ``None`` with too little data."
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "days"
+        ],
+        "title": "WeeklyRate",
+        "description": "Change of the trend weight per week."
+      },
+      "WeightImport": {
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "samsung_health",
+              "openscale",
+              "table"
+            ],
+            "title": "Format"
+          },
+          "imported": {
+            "type": "integer",
+            "title": "Imported"
+          },
+          "duplicates": {
+            "type": "integer",
+            "title": "Duplicates",
+            "description": "Rows skipped because the measurement exists already (same minute, or same day and weight)."
+          },
+          "invalid": {
+            "type": "integer",
+            "title": "Invalid",
+            "description": "Unreadable rows or weights outside 20–400 kg."
+          },
+          "firstDay": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Firstday"
+          },
+          "lastDay": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastday"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "format",
+          "imported",
+          "duplicates",
+          "invalid"
+        ],
+        "title": "WeightImport",
+        "description": "Result of a CSV import."
+      },
+      "WeightImportIn": {
+        "properties": {
+          "csv": {
+            "type": "string",
+            "maxLength": 5000000,
+            "minLength": 1,
+            "title": "Csv",
+            "description": "File content."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "csv"
+        ],
+        "title": "WeightImportIn",
+        "description": "A CSV export to import (Samsung Health, openScale or a simple date/weight table)."
+      },
+      "WeightIn": {
+        "properties": {
+          "weightKg": {
+            "type": "number",
+            "exclusiveMaximum": 400.0,
+            "exclusiveMinimum": 20.0,
+            "title": "Weightkg",
+            "description": "Scale weight in kilograms."
+          },
+          "measuredAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measuredat",
+            "description": "Time of the measurement (default: now)."
+          },
+          "source": {
+            "$ref": "#/components/schemas/WeightSource",
+            "default": "manual"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "bodyFatPct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMaximum": 75.0,
+                "exclusiveMinimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfatpct",
+            "description": "Body fat in percent as estimated by the scale (bioimpedance: unreliable, only the trend counts)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weightKg"
+        ],
+        "title": "WeightIn",
+        "description": "A new body weight measurement."
+      },
+      "WeightMeasurement": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "weightKg": {
+            "type": "number",
+            "title": "Weightkg"
+          },
+          "measuredAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Measuredat"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day",
+            "description": "Calendar day of the measurement in the user's time zone."
+          },
+          "source": {
+            "$ref": "#/components/schemas/WeightSource"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "bodyFatPct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bodyfatpct",
+            "description": "Body fat in percent as estimated by the scale, if it measured one."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "weightKg",
+          "measuredAt",
+          "day",
+          "source"
+        ],
+        "title": "WeightMeasurement",
+        "description": "A stored scale weight."
+      },
+      "WeightSource": {
+        "type": "string",
+        "enum": [
+          "manual",
+          "chat",
+          "health_connect",
+          "import",
+          "withings"
+        ]
+      }
+    }
+  }
+}

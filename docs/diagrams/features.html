@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halewise features</title>
+<style>
+  /* Fonts of the app when the frontend dependencies are installed; system fonts otherwise. */
+  @font-face { font-family: "Fira Code"; font-weight: 300 700;
+    src: local("Fira Code"), url("../../frontend/node_modules/@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 100 900;
+    src: local("Inter"), url("../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); }
+  /* Light diagram style: blue-grey page, white cards, navy text, blue accent, mono labels. */
+  :root {
+    --bg: #f3f4f9; --bg-glow: #e8eff7; --card: #ffffff; --border: #dfe5ee; --line: #cfd6e0;
+    --accent: #1d6fd1; --accent-soft: #f2f7fd; --text: #17293a; --muted: #66707e; --faint: #9aa3ae;
+    --shadow: 0 1px 2px rgba(23, 41, 58, 0.05), 0 2px 8px rgba(23, 41, 58, 0.04);
+    --mono: "Fira Code", ui-monospace, "DejaVu Sans Mono", monospace; --sans: "Inter", system-ui, "DejaVu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .frame { width: 1400px; padding: 48px 56px 44px;
+    background: radial-gradient(ellipse 75% 65% at 0% 0%, var(--bg-glow), var(--bg)); }
+  h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.015em; }
+  h1 span { color: var(--accent); }
+  .lead { margin: 10px 0 0; color: var(--muted); font-size: 17px; line-height: 1.5; max-width: 1040px; }
+
+  .layout { display: grid; grid-template-columns: 240px 1fr; gap: 28px; margin-top: 34px; }
+  .sidebar { padding: 16px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    box-shadow: var(--shadow); font-family: var(--mono); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .brand { color: var(--accent); font-weight: 600; padding: 4px 10px 14px; font-size: 16px; }
+  .nav { padding: 8px 10px; border-radius: 6px; color: var(--text); }
+  .nav.on { background: #e8f0fb; color: var(--accent); font-weight: 600; }
+  .group { padding: 14px 10px 4px; font-size: 11px; letter-spacing: 0.12em; color: var(--accent); }
+  .spacer { flex: 1; min-height: 40px; }
+  .fab { margin-left: auto; padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #ffffff;
+    font-family: var(--mono); font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgba(29, 111, 209, 0.28); }
+  .fab small { font-weight: 400; opacity: 0.85; margin-left: 6px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .f { padding: 16px 18px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    box-shadow: var(--shadow); }
+  .f.wide { grid-column: span 2; }
+  .f.hl { border-color: var(--accent); background: var(--accent-soft); }
+  .f h2 { margin: 0; font-size: 18px; font-weight: 650; color: var(--accent); display: flex; align-items: baseline; gap: 10px; }
+  .f h2 small { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 400; }
+  .f ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .f li + li { margin-top: 3px; }
+  .f li b { color: var(--text); }
+  .f.wide ul { columns: 2; column-gap: 32px; }
+  .f.wide li { break-inside: avoid; }
+  .foot { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); font-size: 13px; }
+  .pill b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <h1>Halewise <span>features</span></h1>
+  <p class="lead">Training, nutrition and body weight in one self-hosted app, with an AI coach that logs data, builds
+    plans and sets the budget through the chat. The sidebar is the map.</p>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="brand">Halewise</div>
+      <div class="nav on">Home</div>
+      <div class="nav">Statistics</div>
+      <div class="group">TRACKING</div>
+      <div class="nav">Training</div>
+      <div class="nav">Nutrition</div>
+      <div class="nav">Weight</div>
+      <div class="spacer"></div>
+      <div class="nav">Settings</div>
+    </div>
+
+    <div>
+      <div class="grid">
+        <div class="f">
+          <h2>Home <small>/</small></h2>
+          <ul>
+            <li>Today's routine with one-tap start</li>
+            <li>kcal and protein left, quick food entry, barcode</li>
+            <li>Weight trend at a glance</li>
+            <li>Consistency this week, muscle groups below or above target</li>
+            <li>The coach's weekly summary</li>
+          </ul>
+        </div>
+        <div class="f wide">
+          <h2>Statistics <small>/statistics</small></h2>
+          <ul>
+            <li><b>Training:</b> workouts per week, tonnage, plan adherence, sets per muscle group, records</li>
+            <li><b>Nutrition:</b> kcal vs. budget, weekly averages, protein rate, logged days</li>
+            <li><b>Body:</b> trend weight, scale body fat, body fat range from the photo assessments</li>
+            <li><b>Relations:</b> intake vs. maintenance: the real energy need from weight and intake</li>
+            <li>Ranges: 4 weeks, 12 weeks, 6 months, 1 year, all data</li>
+          </ul>
+        </div>
+        <div class="f">
+          <h2>Training <small>/training</small></h2>
+          <ul>
+            <li>Plans → routines → exercises with target sets and reps</li>
+            <li>Built-in exercise library plus custom exercises</li>
+            <li>Workout view for the gym: big buttons, warm-up sets, last time</li>
+            <li>Double progression, weekly volume per muscle</li>
+            <li>History of all workouts</li>
+          </ul>
+        </div>
+        <div class="f">
+          <h2>Nutrition <small>/nutrition</small></h2>
+          <ul>
+            <li>Food diary by meal, macros and micronutrients</li>
+            <li>Barcode scanner with Open Food Facts and USDA</li>
+            <li>Meal photo: the AI estimates the parts, the user checks them</li>
+            <li>Saved meals, copy yesterday, daily budget</li>
+          </ul>
+        </div>
+        <div class="f">
+          <h2>Weight <small>/weight</small></h2>
+          <ul>
+            <li>Smoothed trend weight instead of daily noise</li>
+            <li>Body fat from the scale, CSV import, Withings sync</li>
+            <li>Progress photos (front, side, back) with a before/after slider</li>
+            <li>AI assessment of the photos</li>
+          </ul>
+        </div>
+        <div class="f hl">
+          <h2>Coach <small>floating button, bottom right</small></h2>
+          <ul>
+            <li>Chat or talk: "84.2 kg", "ate 200 g skyr", "add face pulls to Upper B"</li>
+            <li>Logs data, builds plans and routines through tools; new and changed entries can be undone</li>
+            <li>Weekly review with three points for next week</li>
+          </ul>
+        </div>
+        <div class="f wide">
+          <h2>Settings <small>/settings</small></h2>
+          <ul>
+            <li>Language: English or German</li>
+            <li>Colour schemes: Halewise bronze, Night blue, Light</li>
+            <li>AI models: endpoints (Ollama, vLLM, LM Studio, hosted APIs, Whisper) and roles</li>
+            <li>Connections such as the Withings scale</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="pill"><b>Self-hosted:</b> Docker Compose on a home server</span>
+        <span class="pill"><b>Mobile first:</b> works as a web app on the phone</span>
+        <span class="pill"><b>Any model:</b> local (Ollama) or a hosted API</span>
+        <span class="fab">Coach<small>on every page</small></span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "skipToContent": "Skip to content",
+  "sidebar": {
+    "label": "Main navigation",
+    "open": "Open sidebar",
+    "close": "Close sidebar",
+    "home": "Halewise – home",
+    "dialog": "Sidebar"
+  },
+  "sections": {
+    "tracking": "Tracking"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This address does not exist in Halewise.",
+    "home": "Go to start page"
+  },
+  "routeError": {
+    "title": "This page could not be loaded",
+    "description": "Halewise may just have been updated. Reload the page.",
+    "reload": "Reload"
+  },
+  "boot": "Halewise is starting …",
+  "unavailable": {
+    "title": "Not available",
+    "description": "This function is switched off in this installation.",
+    "modules": "Open settings"
+  }
+}

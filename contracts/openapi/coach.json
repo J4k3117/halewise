@@ -1,0 +1,1666 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – coach",
+    "description": "AI personal trainer: Chat with the AI personal trainer; it can use the assistant tools of every module (log food, create routines, record weight).",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/coach/sessions": {
+      "post": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Create Session",
+        "description": "Start a new chat session.",
+        "operationId": "coach_create_session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CoachSessionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachSession"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "List Sessions",
+        "description": "List the chat sessions, most recently used first.",
+        "operationId": "coach_list_sessions",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CoachSession"
+                  },
+                  "title": "Response Coach List Sessions"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/sessions/today": {
+      "post": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Today Session",
+        "description": "Return today's chat session or start it (one conversation per day).",
+        "operationId": "coach_today_session",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachSession"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/sessions/{session_id}": {
+      "delete": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Delete Session",
+        "description": "Delete a chat session with its messages.",
+        "operationId": "coach_delete_session",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/sessions/{session_id}/messages": {
+      "get": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "List Messages",
+        "description": "The messages of a session (AI SDK ``UIMessage`` shape), oldest first.",
+        "operationId": "coach_list_messages",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UIMessage"
+                  },
+                  "title": "Response Coach List Messages"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/sessions/{session_id}/turns": {
+      "post": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Run Turn",
+        "description": "Send a message to the coach and stream the answer (text, action cards, notices).",
+        "operationId": "coach_run_turn",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The coach's answer as a UI message stream",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                },
+                "itemSchema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "string",
+                      "contentMediaType": "application/json",
+                      "contentSchema": {
+                        "$ref": "#/components/schemas/StreamPart"
+                      }
+                    },
+                    "event": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "retry": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/actions/undo": {
+      "post": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Undo Action",
+        "description": "Revert the change of an action card (runs its ``undo`` call and marks the card ``undone``).",
+        "operationId": "coach_undo_action",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UndoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/reviews/latest": {
+      "get": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Latest Review",
+        "description": "The newest weekly review: short conclusion (\"Fazit\") and its session (``null`` if there is none yet).",
+        "operationId": "coach_latest_review",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/CoachReview"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Coach Latest Review"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/reviews": {
+      "post": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Create Review",
+        "description": "Let the coach write the weekly review now (Friday to Sunday: this week, else the previous one).",
+        "operationId": "coach_create_review",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachReview"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/reviews/{review_id}/read": {
+      "post": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Mark Review Read",
+        "description": "Mark a weekly review as read (its session was opened; the dot at the coach button goes away).",
+        "operationId": "coach_mark_review_read",
+        "parameters": [
+          {
+            "name": "review_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Review Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachReview"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/review-settings": {
+      "get": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Review Settings",
+        "description": "When the coach writes the weekly review (default: Sunday 19:00 local time).",
+        "operationId": "coach_review_settings",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewSettings"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Update Review Settings",
+        "description": "Change when the coach writes the weekly review.",
+        "operationId": "coach_update_review_settings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewSettings"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/voice": {
+      "get": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Voice Status",
+        "description": "Whether voice messages work (speech recognition is set up); the microphone button shows only then.",
+        "operationId": "coach_voice_status",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceStatus"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/coach/transcribe": {
+      "post": {
+        "tags": [
+          "coach"
+        ],
+        "summary": "Transcribe",
+        "description": "Turn a voice message (audio data URL) into text; the text is not sent to the coach.",
+        "operationId": "coach_transcribe",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscribeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Transcription"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AbortPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "abort",
+            "title": "Type",
+            "default": "abort"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AbortPart",
+        "description": "The run was cancelled."
+      },
+      "ActionCard": {
+        "properties": {
+          "tool": {
+            "type": "string",
+            "title": "Tool",
+            "description": "Tool that made the change, e.g. ``nutrition_add_entry``."
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "Short German sentence, e.g. \"Eingetragen: 200 g Skyr – 130 kcal\"."
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link",
+            "description": "Frontend route that shows the affected item."
+          },
+          "undo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ToolCall"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Tool call that reverts the change (``None``: not revertible)."
+          },
+          "undone": {
+            "type": "boolean",
+            "title": "Undone",
+            "description": "Whether the user already reverted it (the same ``id`` is sent again with ``undone: true``).",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tool",
+          "summary"
+        ],
+        "title": "ActionCard",
+        "description": "A change the coach made through a tool, shown as a card with undo and a link."
+      },
+      "CoachReview": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "week": {
+            "type": "string",
+            "title": "Week",
+            "description": "ISO calendar week, e.g. ``2026-W46``."
+          },
+          "weekStart": {
+            "type": "string",
+            "format": "date",
+            "title": "Weekstart",
+            "description": "Monday of the reviewed week."
+          },
+          "sessionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sessionid",
+            "description": "Chat session with the full review (``None`` once the session was deleted)."
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "Short conclusion (\"Fazit\", 1-2 sentences)."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "readAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Readat",
+            "description": "When the session was opened (``None``: still unread)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "week",
+          "weekStart",
+          "summary",
+          "createdAt"
+        ],
+        "title": "CoachReview",
+        "description": "A weekly review the coach wrote into its own chat session."
+      },
+      "CoachSession": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "CoachSession",
+        "description": "A stored chat session."
+      },
+      "CoachSessionIn": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Title; default: the start of the first message."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CoachSessionIn",
+        "description": "A new chat session."
+      },
+      "DataActionMessagePart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "data-action",
+            "title": "Type",
+            "default": "data-action"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ActionCard"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "data"
+        ],
+        "title": "DataActionMessagePart",
+        "description": "Action card in its latest state."
+      },
+      "DataActionPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "data-action",
+            "title": "Type",
+            "default": "data-action"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ActionCard"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "data"
+        ],
+        "title": "DataActionPart",
+        "description": "Adds an action card; the same ``id`` again replaces (updates) it."
+      },
+      "DataNoticePart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "data-notice",
+            "title": "Type",
+            "default": "data-notice"
+          },
+          "transient": {
+            "type": "boolean",
+            "const": true,
+            "title": "Transient",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/NoticeData"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "DataNoticePart",
+        "description": "Transient notice such as \"Trainer pausiert bis 15:00\" (not stored in the message)."
+      },
+      "DataStatusPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "data-status",
+            "title": "Type",
+            "default": "data-status"
+          },
+          "transient": {
+            "type": "boolean",
+            "const": true,
+            "title": "Transient",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/StatusData"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "DataStatusPart",
+        "description": "Transient progress indicator (not stored in the message)."
+      },
+      "ErrorPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "error",
+            "title": "Type",
+            "default": "error"
+          },
+          "errorText": {
+            "type": "string",
+            "title": "Errortext"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "errorText"
+        ],
+        "title": "ErrorPart",
+        "description": "The run failed; the text is shown to the user."
+      },
+      "FinishPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "finish",
+            "title": "Type",
+            "default": "finish"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "FinishPart",
+        "description": "Ends the assistant message."
+      },
+      "FinishStepPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "finish-step",
+            "title": "Type",
+            "default": "finish-step"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "FinishStepPart",
+        "description": "Ends the current step."
+      },
+      "MessageMetadata": {
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Model that produced an assistant message (e.g. ``openai_compatible:qwen3:14b``)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "createdAt"
+        ],
+        "title": "MessageMetadata",
+        "description": "Server-side metadata of a message."
+      },
+      "MessagePart": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TextMessagePart"
+          },
+          {
+            "$ref": "#/components/schemas/StepStartMessagePart"
+          },
+          {
+            "$ref": "#/components/schemas/DataActionMessagePart"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "data-action": "#/components/schemas/DataActionMessagePart",
+            "step-start": "#/components/schemas/StepStartMessagePart",
+            "text": "#/components/schemas/TextMessagePart"
+          }
+        }
+      },
+      "NoticeData": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/NoticeKind"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Short German text."
+          },
+          "href": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Href",
+            "description": "Optional in-app link, e.g. ``/settings``."
+          },
+          "retryAfterS": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retryafters",
+            "description": "For rate limits: seconds until the coach is available again (\"Trainer pausiert bis 15:00\")."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "NoticeData",
+        "description": "Payload of ``data-notice``."
+      },
+      "NoticeKind": {
+        "type": "string",
+        "enum": [
+          "info",
+          "success",
+          "warning",
+          "error"
+        ],
+        "title": "NoticeKind",
+        "description": "Severity of a ``data-notice``."
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "URI identifying the problem type.",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Short, human-readable summary of the problem type."
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "description": "HTTP status code."
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "Explanation specific to this occurrence."
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance",
+            "description": "URI of the request that caused the problem."
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Stable machine-readable code, see :class:`ErrorCode`."
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProblemFieldError"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors",
+            "description": "Validation errors (status 422)."
+          },
+          "retryAfterS": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retryafters",
+            "description": "Seconds after which a retry may succeed (status 429/503)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "title": "Problem",
+        "description": "RFC 9457 problem details, extended by ``code`` (and ``errors``/``retryAfterS`` where they apply)."
+      },
+      "ProblemFieldError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc",
+            "description": "Path to the invalid value, e.g. ``[\"body\", \"title\"]``."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ProblemFieldError",
+        "description": "One input validation error."
+      },
+      "ReviewSettings": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": true
+          },
+          "weekday": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Weekday",
+            "description": "0 = Monday ... 6 = Sunday.",
+            "default": 6
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Time",
+            "description": "``HH:MM``.",
+            "default": "19:00"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReviewSettings",
+        "description": "When the coach writes the weekly review (local time of the user)."
+      },
+      "StartPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "start",
+            "title": "Type",
+            "default": "start"
+          },
+          "messageId": {
+            "type": "string",
+            "title": "Messageid",
+            "description": "ID of the assistant message being streamed."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "messageId"
+        ],
+        "title": "StartPart",
+        "description": "Begins an assistant message."
+      },
+      "StartStepPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "start-step",
+            "title": "Type",
+            "default": "start-step"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "StartStepPart",
+        "description": "Begins a step (one model call and the tools it called)."
+      },
+      "StatusData": {
+        "properties": {
+          "phase": {
+            "$ref": "#/components/schemas/StatusPhase"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Short German text, e.g. \"Suche Lebensmittel …\"."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "phase",
+          "label"
+        ],
+        "title": "StatusData",
+        "description": "Payload of ``data-status``."
+      },
+      "StatusPhase": {
+        "type": "string",
+        "enum": [
+          "thinking",
+          "tool"
+        ],
+        "title": "StatusPhase",
+        "description": "What the coach is doing right now (``data-status``); the frontend maps phases to i18n texts."
+      },
+      "StepStartMessagePart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "step-start",
+            "title": "Type",
+            "default": "step-start"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "StepStartMessagePart",
+        "description": "Boundary between steps."
+      },
+      "StreamPart": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/StartPart"
+          },
+          {
+            "$ref": "#/components/schemas/StartStepPart"
+          },
+          {
+            "$ref": "#/components/schemas/FinishStepPart"
+          },
+          {
+            "$ref": "#/components/schemas/TextStartPart"
+          },
+          {
+            "$ref": "#/components/schemas/TextDeltaPart"
+          },
+          {
+            "$ref": "#/components/schemas/TextEndPart"
+          },
+          {
+            "$ref": "#/components/schemas/DataActionPart"
+          },
+          {
+            "$ref": "#/components/schemas/DataStatusPart"
+          },
+          {
+            "$ref": "#/components/schemas/DataNoticePart"
+          },
+          {
+            "$ref": "#/components/schemas/ErrorPart"
+          },
+          {
+            "$ref": "#/components/schemas/AbortPart"
+          },
+          {
+            "$ref": "#/components/schemas/FinishPart"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "abort": "#/components/schemas/AbortPart",
+            "data-action": "#/components/schemas/DataActionPart",
+            "data-notice": "#/components/schemas/DataNoticePart",
+            "data-status": "#/components/schemas/DataStatusPart",
+            "error": "#/components/schemas/ErrorPart",
+            "finish": "#/components/schemas/FinishPart",
+            "finish-step": "#/components/schemas/FinishStepPart",
+            "start": "#/components/schemas/StartPart",
+            "start-step": "#/components/schemas/StartStepPart",
+            "text-delta": "#/components/schemas/TextDeltaPart",
+            "text-end": "#/components/schemas/TextEndPart",
+            "text-start": "#/components/schemas/TextStartPart"
+          }
+        }
+      },
+      "TextDeltaPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "text-delta",
+            "title": "Type",
+            "default": "text-delta"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "delta": {
+            "type": "string",
+            "title": "Delta"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "delta"
+        ],
+        "title": "TextDeltaPart",
+        "description": "Appends text (Markdown) to a text block."
+      },
+      "TextEndPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "text-end",
+            "title": "Type",
+            "default": "text-end"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "TextEndPart",
+        "description": "Ends a text block."
+      },
+      "TextMessagePart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "text",
+            "title": "Type",
+            "default": "text"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TextMessagePart",
+        "description": "Text of a message (deltas joined)."
+      },
+      "TextStartPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "text-start",
+            "title": "Type",
+            "default": "text-start"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "ID of the text block; deltas and end refer to it."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "TextStartPart",
+        "description": "Begins a text block."
+      },
+      "ToolCall": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Tool name, ``\"<module>_<verb>\"`` (e.g. ``\"body_add_weight\"``)."
+          },
+          "arguments": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Arguments",
+            "description": "Arguments matching the tool's input model."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ToolCall",
+        "description": "A call of an assistant tool."
+      },
+      "ToolResult": {
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "Short sentence for the card in the user's language, e.g. ``\"Weight 82.4 kg logged\"``."
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data",
+            "description": "Structured result the model can read (IDs, values)."
+          },
+          "undo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ToolCall"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Tool call that reverts this change (``None``: read-only or not revertible)."
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link",
+            "description": "Frontend route that shows the affected item (``\"/weight\"``)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "summary"
+        ],
+        "title": "ToolResult",
+        "description": "Outcome of a tool call, shown as an action card in the chat."
+      },
+      "TranscribeRequest": {
+        "properties": {
+          "audio": {
+            "type": "string",
+            "maxLength": 37748736,
+            "minLength": 1,
+            "title": "Audio",
+            "description": "The recording as a data URL, e.g. ``data:audio/webm;codecs=opus;base64,…`` (Chrome, Firefox) or\n``data:audio/mp4;base64,…`` (Safari); at most 25 MB of audio."
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$",
+            "title": "Language",
+            "description": "ISO 639-1 code of the spoken language.",
+            "default": "de"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "audio"
+        ],
+        "title": "TranscribeRequest",
+        "description": "A voice message to turn into text."
+      },
+      "Transcription": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Recognized text (empty if nothing was understood); the user edits it before sending."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "Transcription",
+        "description": "The recognized text of a voice message."
+      },
+      "TurnRequest": {
+        "properties": {
+          "clientMessageId": {
+            "type": "string",
+            "title": "Clientmessageid",
+            "description": "Client-generated ID of the user message (idempotency)."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 7000000,
+                "pattern": "^data:image/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image",
+            "description": "Optional photo as a data URL (e.g. of a product); it goes to the model with this turn only, the stored\nmessage just notes it."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientMessageId",
+          "text"
+        ],
+        "title": "TurnRequest",
+        "description": "Body of a new turn: only the user's new message, never the history (the server holds it)."
+      },
+      "UIMessage": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/MessagePart"
+            },
+            "type": "array",
+            "title": "Parts"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MessageMetadata"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "parts"
+        ],
+        "title": "UIMessage",
+        "description": "A chat message in AI SDK ``UIMessage`` shape (server holds the history)."
+      },
+      "UndoRequest": {
+        "properties": {
+          "call": {
+            "$ref": "#/components/schemas/ToolCall",
+            "description": "The card's ``undo`` call."
+          },
+          "messageId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Messageid",
+            "description": "Assistant message that holds the card (then the stored card is marked ``undone``)."
+          },
+          "actionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actionid",
+            "description": "ID of the ``data-action`` part (the card)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "call"
+        ],
+        "title": "UndoRequest",
+        "description": "Revert the change of an action card."
+      },
+      "VoiceStatus": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "German explanation when unavailable."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "available"
+        ],
+        "title": "VoiceStatus",
+        "description": "Whether voice messages work (speech recognition is set up)."
+      }
+    }
+  }
+}

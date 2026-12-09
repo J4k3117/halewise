@@ -1,0 +1,420 @@
+[
+  {
+    "name": "training_add_exercise",
+    "description": "Append an exercise (by name or ID) with sets and repetition range to a routine.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``training_add_exercise``.",
+      "properties": {
+        "target_sets": {
+          "default": 3,
+          "description": "Working sets per exercise.",
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Target Sets",
+          "type": "integer"
+        },
+        "rep_min": {
+          "default": 8,
+          "description": "Lower end of the repetition range.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Rep Min",
+          "type": "integer"
+        },
+        "rep_max": {
+          "default": 12,
+          "description": "Upper end of the repetition range.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Rep Max",
+          "type": "integer"
+        },
+        "routine_id": {
+          "description": "ID of the routine (see training_get_plan).",
+          "title": "Routine Id",
+          "type": "string"
+        },
+        "exercise": {
+          "description": "Exercise name (English or German) or exercise ID.",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Exercise",
+          "type": "string"
+        },
+        "rest_s": {
+          "anyOf": [
+            {
+              "maximum": 1800,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rest between sets in seconds.",
+          "title": "Rest S"
+        },
+        "rir": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Target repetitions in reserve.",
+          "title": "Rir"
+        }
+      },
+      "required": [
+        "routine_id",
+        "exercise"
+      ],
+      "title": "AddExerciseArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "training_create_plan",
+    "description": "Create a training plan (e.g. 'Upper/Lower'); by default it becomes the active plan.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``training_create_plan``.",
+      "properties": {
+        "name": {
+          "description": "Plan name in the user's language, e.g. 'Upper/Lower'.",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional note.",
+          "title": "Note"
+        },
+        "activate": {
+          "default": true,
+          "description": "Make it the active plan.",
+          "title": "Activate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "CreatePlanArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "training_create_routine",
+    "description": "Create a routine (e.g. 'Upper A') in the active plan from a list of exercise names; names are matched to the exercise library and unknown names are reported back.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``training_create_routine``.",
+      "properties": {
+        "target_sets": {
+          "default": 3,
+          "description": "Working sets per exercise.",
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Target Sets",
+          "type": "integer"
+        },
+        "rep_min": {
+          "default": 8,
+          "description": "Lower end of the repetition range.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Rep Min",
+          "type": "integer"
+        },
+        "rep_max": {
+          "default": 12,
+          "description": "Upper end of the repetition range.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Rep Max",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Routine name in the user's language, e.g. 'Upper A'.",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "exercises": {
+          "description": "Exercise names (English or German, as in the library) in training order; matched to the library.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Exercises",
+          "type": "array"
+        },
+        "plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Plan to add the routine to (default: the active plan; created if none exists).",
+          "title": "Plan Id"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "CreateRoutineArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "training_delete_plan",
+    "description": "Delete a training plan with its routines (logged workouts stay).",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``training_delete_plan``.",
+      "properties": {
+        "plan_id": {
+          "description": "ID of the plan to delete.",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "activate_plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Plan to make active again afterwards (used by undo).",
+          "title": "Activate Plan Id"
+        }
+      },
+      "required": [
+        "plan_id"
+      ],
+      "title": "DeletePlanArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "training_delete_routine",
+    "description": "Delete a routine by its ID (logged workouts stay).",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``training_delete_routine``.",
+      "properties": {
+        "routine_id": {
+          "description": "ID of the routine to delete.",
+          "title": "Routine Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "routine_id"
+      ],
+      "title": "DeleteRoutineArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "training_delete_sets",
+    "description": "Delete logged workout sets by their IDs.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``training_delete_sets``.",
+      "properties": {
+        "set_ids": {
+          "description": "IDs of the sets to delete.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Set Ids",
+          "type": "array"
+        },
+        "workout_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Also delete this workout if it has no sets left (used by undo).",
+          "title": "Workout Id"
+        }
+      },
+      "required": [
+        "set_ids"
+      ],
+      "title": "DeleteSetsArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "training_get_plan",
+    "description": "Get a training plan (default: the active one) with routines, exercises and the next routine.",
+    "mutates": false,
+    "inputSchema": {
+      "description": "Arguments of ``training_get_plan``.",
+      "properties": {
+        "plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Plan ID (default: the active plan).",
+          "title": "Plan Id"
+        }
+      },
+      "title": "GetPlanArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "training_get_volume",
+    "description": "Get the planned working sets and tonnage per muscle group with a traffic light: per week for a plan (default: the active plan; optimal 10-20 sets) or per session for a routine (more than 10 is too much). Use it to adjust sets in routines.",
+    "mutates": false,
+    "inputSchema": {
+      "description": "Arguments of ``training_get_volume``.",
+      "properties": {
+        "plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Plan ID (default: the active plan, per week).",
+          "title": "Plan Id"
+        },
+        "routine_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Routine ID: volume of one session instead.",
+          "title": "Routine Id"
+        }
+      },
+      "title": "GetVolumeArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "training_log_set",
+    "description": "Log completed sets of an exercise in today's workout (started if none is open), e.g. '3×10 lat pulldown at 55 kg' = exercise 'Lat Pulldown', sets 3, reps 10, weight_kg 55.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``training_log_set``.",
+      "properties": {
+        "exercise": {
+          "description": "Exercise name (English or German) or exercise ID.",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Exercise",
+          "type": "string"
+        },
+        "reps": {
+          "description": "Repetitions per set.",
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Reps",
+          "type": "integer"
+        },
+        "weight_kg": {
+          "default": 0.0,
+          "description": "Weight per set in kg (0 = bodyweight).",
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Weight Kg",
+          "type": "number"
+        },
+        "sets": {
+          "default": 1,
+          "description": "How many identical sets were done, e.g. 3 for '3×10'.",
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Sets",
+          "type": "integer"
+        },
+        "warmup": {
+          "default": false,
+          "description": "Warm-up sets.",
+          "title": "Warmup",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "exercise",
+        "reps"
+      ],
+      "title": "LogSetArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "training_remove_exercise",
+    "description": "Remove an exercise entry from a routine by its routine entry ID.",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``training_remove_exercise``.",
+      "properties": {
+        "routine_exercise_id": {
+          "description": "ID of the routine entry (not the exercise ID).",
+          "title": "Routine Exercise Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "routine_exercise_id"
+      ],
+      "title": "RemoveExerciseArgs",
+      "type": "object"
+    }
+  }
+]

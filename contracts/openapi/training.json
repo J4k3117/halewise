@@ -1,0 +1,3113 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – training",
+    "description": "Training plans and workouts: Training plans -> routines -> exercises with target sets/reps; workouts with logged sets; progression and volume analysis.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/training/plans": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "List Plans",
+        "description": "List all plans with their routines (the active plan first).",
+        "operationId": "training_list_plans",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Plan"
+                  },
+                  "type": "array",
+                  "title": "Response Training List Plans"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Create Plan",
+        "description": "Create a plan (the first plan becomes active).",
+        "operationId": "training_create_plan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/plans/active": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Get Active Plan",
+        "description": "The active plan with its routines and the routine to train next (``null`` without a plan).",
+        "operationId": "training_get_active_plan",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Plan"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Training Get Active Plan"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/plans/{plan_id}": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Get Plan",
+        "description": "Get one plan with its routines.",
+        "operationId": "training_get_plan",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Update Plan",
+        "description": "Rename a plan, change its note or make it the active plan.",
+        "operationId": "training_update_plan",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Delete Plan",
+        "description": "Delete a plan and its routines (logged workouts stay).",
+        "operationId": "training_delete_plan",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/plans/{plan_id}/volume": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Get Plan Volume",
+        "description": "Planned working sets and tonnage per muscle group and week, with traffic light (10–20 sets optimal).",
+        "operationId": "training_get_plan_volume",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/VolumeAnalysis"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Training Get Plan Volume"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/plans/{plan_id}/routine-order": {
+      "put": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Reorder Routines",
+        "description": "Put the routines of a plan in a new order.",
+        "operationId": "training_reorder_routines",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reorder"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/plans/{plan_id}/routines": {
+      "post": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Create Routine",
+        "description": "Append a routine to a plan.",
+        "operationId": "training_create_routine",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutineIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Routine"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/routines/{routine_id}": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Get Routine",
+        "description": "Get one routine with its exercises.",
+        "operationId": "training_get_routine",
+        "parameters": [
+          {
+            "name": "routine_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Routine Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Routine"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Update Routine",
+        "description": "Rename a routine.",
+        "operationId": "training_update_routine",
+        "parameters": [
+          {
+            "name": "routine_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Routine Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutineUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Routine"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Delete Routine",
+        "description": "Delete a routine (logged workouts stay).",
+        "operationId": "training_delete_routine",
+        "parameters": [
+          {
+            "name": "routine_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Routine Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/routines/{routine_id}/volume": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Get Routine Volume",
+        "description": "Planned working sets and tonnage per muscle group in one session (more than 10 sets is too much).",
+        "operationId": "training_get_routine_volume",
+        "parameters": [
+          {
+            "name": "routine_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Routine Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeAnalysis"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/routines/{routine_id}/exercise-order": {
+      "put": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Reorder Routine Exercises",
+        "description": "Put the exercises of a routine in a new order.",
+        "operationId": "training_reorder_routine_exercises",
+        "parameters": [
+          {
+            "name": "routine_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Routine Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reorder"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Routine"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/routines/{routine_id}/exercises": {
+      "post": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Add Routine Exercise",
+        "description": "Append an exercise to a routine.",
+        "operationId": "training_add_routine_exercise",
+        "parameters": [
+          {
+            "name": "routine_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Routine Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutineExerciseIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoutineExercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/routine-exercises/{routine_exercise_id}": {
+      "patch": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Update Routine Exercise",
+        "description": "Change sets, repetition range, RIR, rest or superset of a routine exercise.",
+        "operationId": "training_update_routine_exercise",
+        "parameters": [
+          {
+            "name": "routine_exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Routine Exercise Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutineExerciseUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoutineExercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Remove Routine Exercise",
+        "description": "Remove an exercise from its routine.",
+        "operationId": "training_remove_routine_exercise",
+        "parameters": [
+          {
+            "name": "routine_exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Routine Exercise Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/recent-exercises": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Recent Exercises",
+        "description": "IDs of the exercises used most recently, newest first (for \"zuletzt benutzt\" in the picker).",
+        "operationId": "training_recent_exercises",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response Training Recent Exercises"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/stats/exercises": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "List Trained Exercises",
+        "description": "Exercises with counted sets, most recently trained first.",
+        "operationId": "training_list_trained_exercises",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrainedExercise"
+                  },
+                  "type": "array",
+                  "title": "Response Training List Trained Exercises"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/stats/exercises/{exercise_id}": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Get Exercise Stats",
+        "description": "History (best set, estimated 1RM, volume per workout) and personal records of an exercise.",
+        "operationId": "training_get_exercise_stats",
+        "parameters": [
+          {
+            "name": "exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Exercise Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseStats"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/stats/weekly": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Get Weekly Stats",
+        "description": "Moved load, workouts and sets per muscle group per week (Monday to Sunday), oldest first.",
+        "operationId": "training_get_weekly_stats",
+        "parameters": [
+          {
+            "name": "weeks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 104,
+              "minimum": 1,
+              "default": 12,
+              "title": "Weeks"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeekStats"
+                  },
+                  "title": "Response Training Get Weekly Stats"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/workouts": {
+      "post": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Start Workout",
+        "description": "Start a workout (default: the next routine of the active plan), prefilled from the last time.",
+        "operationId": "training_start_workout",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutStart"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "List Workouts",
+        "description": "List workouts, newest first.",
+        "operationId": "training_list_workouts",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WorkoutSummary"
+                  },
+                  "title": "Response Training List Workouts"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/workouts/open": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Get Open Workout",
+        "description": "The workout in progress (``null`` if none).",
+        "operationId": "training_get_open_workout",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Workout"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Training Get Open Workout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/workouts/{workout_id}": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Get Workout",
+        "description": "Get one workout with its sets and the last performance per exercise.",
+        "operationId": "training_get_workout",
+        "parameters": [
+          {
+            "name": "workout_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workout Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Update Workout",
+        "description": "Rename a workout, change its note or its day (also after finishing it).",
+        "operationId": "training_update_workout",
+        "parameters": [
+          {
+            "name": "workout_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workout Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Delete Workout",
+        "description": "Delete a workout with its sets.",
+        "operationId": "training_delete_workout",
+        "parameters": [
+          {
+            "name": "workout_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workout Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/workouts/{workout_id}/finish": {
+      "post": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Finish Workout",
+        "description": "Finish a workout (publishes ``training.workout_finished``).",
+        "operationId": "training_finish_workout",
+        "parameters": [
+          {
+            "name": "workout_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workout Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/workouts/{workout_id}/sets": {
+      "post": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Add Set",
+        "description": "Add a set to an exercise of the workout (or add the exercise).",
+        "operationId": "training_add_set",
+        "parameters": [
+          {
+            "name": "workout_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workout Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutSet"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/sets/{set_id}": {
+      "patch": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Update Set",
+        "description": "Change weight, repetitions, done or warm-up of a set.",
+        "operationId": "training_update_set",
+        "parameters": [
+          {
+            "name": "set_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Set Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutSet"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Delete Set",
+        "description": "Delete a set.",
+        "operationId": "training_delete_set",
+        "parameters": [
+          {
+            "name": "set_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Set Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error as RFC 9457 problem details",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BodyRegion": {
+        "type": "string",
+        "enum": [
+          "chest",
+          "back",
+          "shoulders",
+          "arms",
+          "legs",
+          "core"
+        ]
+      },
+      "ExerciseKind": {
+        "type": "string",
+        "enum": [
+          "weight_reps",
+          "reps",
+          "time",
+          "distance"
+        ]
+      },
+      "ExercisePoint": {
+        "properties": {
+          "workoutId": {
+            "type": "string",
+            "title": "Workoutid"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "bestWeightKg": {
+            "type": "number",
+            "title": "Bestweightkg",
+            "description": "Heaviest working set (more repetitions win a tie)."
+          },
+          "bestReps": {
+            "type": "integer",
+            "title": "Bestreps"
+          },
+          "estimated1RmKg": {
+            "type": "number",
+            "title": "Estimated1Rmkg",
+            "description": "Best Epley estimate of the working sets."
+          },
+          "volumeKg": {
+            "type": "number",
+            "title": "Volumekg",
+            "description": "Weight × reps of the working sets (repetitions when no weight is used)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "workoutId",
+          "day",
+          "bestWeightKg",
+          "bestReps",
+          "estimated1RmKg",
+          "volumeKg"
+        ],
+        "title": "ExercisePoint",
+        "description": "One workout of an exercise in its history."
+      },
+      "ExerciseStats": {
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "title": "Exerciseid"
+          },
+          "exerciseName": {
+            "type": "string",
+            "title": "Exercisename"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/ExercisePoint"
+            },
+            "type": "array",
+            "title": "Points",
+            "description": "Oldest first."
+          },
+          "best1Rm": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonalRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bestVolume": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonalRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "heaviest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonalRecord"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Heaviest working weight."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exerciseId",
+          "exerciseName",
+          "points"
+        ],
+        "title": "ExerciseStats",
+        "description": "History and personal records of one exercise (finished, counted sets only)."
+      },
+      "GroupSets": {
+        "properties": {
+          "group": {
+            "$ref": "#/components/schemas/MuscleGroup"
+          },
+          "sets": {
+            "type": "number",
+            "title": "Sets"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "group",
+          "sets"
+        ],
+        "title": "GroupSets",
+        "description": "Working sets of a muscle group (secondary groups count half)."
+      },
+      "LastPerformance": {
+        "properties": {
+          "workoutId": {
+            "type": "string",
+            "title": "Workoutid"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "sets": {
+            "items": {
+              "$ref": "#/components/schemas/SetValues"
+            },
+            "type": "array",
+            "title": "Sets"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "Summary in the user's number format, e.g. ``\"3×8 @ 62.5 kg\"`` (warm-up sets left out)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "workoutId",
+          "day",
+          "sets",
+          "summary"
+        ],
+        "title": "LastPerformance",
+        "description": "The completed sets of an exercise in the most recent earlier workout."
+      },
+      "MuscleGroup": {
+        "type": "string",
+        "enum": [
+          "chest",
+          "back",
+          "upper_back",
+          "lower_back",
+          "shoulders",
+          "side_delts",
+          "rear_delts",
+          "biceps",
+          "triceps",
+          "forearms",
+          "quads",
+          "hamstrings",
+          "glutes",
+          "adductors",
+          "calves",
+          "abs"
+        ]
+      },
+      "MuscleVolume": {
+        "properties": {
+          "group": {
+            "$ref": "#/components/schemas/MuscleGroup"
+          },
+          "sets": {
+            "type": "number",
+            "title": "Sets"
+          },
+          "tonnageKg": {
+            "type": "number",
+            "title": "Tonnagekg",
+            "description": "Planned weight × reps (from the last time each exercise was done; 0 for new exercises)."
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "low",
+              "optimal",
+              "high"
+            ],
+            "title": "Rating",
+            "description": "Traffic light: too little (yellow), optimal (green), too much (red)."
+          },
+          "region": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BodyRegion"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Body region the group belongs to (for grouped displays)."
+          },
+          "doneSets": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Donesets",
+            "description": "Working sets actually done in the current week, Monday to today (weekly plan volume only)."
+          },
+          "doneRating": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "optimal",
+                  "high"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Donerating",
+            "description": "Traffic light of the done sets against the same limits (weekly plan volume only): green as soon as the\nlower limit is reached, even if the plan asks for more."
+          },
+          "minSets": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minsets",
+            "description": "Fewest optimal sets of this group (per week; ``None`` per session)."
+          },
+          "maxSets": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxsets",
+            "description": "Most optimal sets of this group."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "group",
+          "sets",
+          "tonnageKg",
+          "rating"
+        ],
+        "title": "MuscleVolume",
+        "description": "Working sets and tonnage of one muscle group (secondary groups count half) with its rating."
+      },
+      "PersonalRecord": {
+        "properties": {
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "workoutId": {
+            "type": "string",
+            "title": "Workoutid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "value",
+          "day",
+          "workoutId"
+        ],
+        "title": "PersonalRecord",
+        "description": "A personal record of an exercise."
+      },
+      "Plan": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active",
+            "description": "Exactly one plan is active (the one the workout start suggests routines from)."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "routines": {
+            "items": {
+              "$ref": "#/components/schemas/Routine"
+            },
+            "type": "array",
+            "title": "Routines"
+          },
+          "nextRoutineId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextroutineid",
+            "description": "Routine to train next: the one after the most recently finished one (rotation by position)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "active",
+          "routines"
+        ],
+        "title": "Plan",
+        "description": "A training plan with its routines in order."
+      },
+      "PlanIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active",
+            "description": "Make it the active plan (default: only if there is no active plan yet)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "PlanIn",
+        "description": "A new training plan (e.g. \"4er-Split\")."
+      },
+      "PlanUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PlanUpdate",
+        "description": "Changes to a plan; ``active: true`` makes it the (only) active plan."
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "URI identifying the problem type.",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Short, human-readable summary of the problem type."
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "description": "HTTP status code."
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "Explanation specific to this occurrence."
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance",
+            "description": "URI of the request that caused the problem."
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Stable machine-readable code, see :class:`ErrorCode`."
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProblemFieldError"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors",
+            "description": "Validation errors (status 422)."
+          },
+          "retryAfterS": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retryafters",
+            "description": "Seconds after which a retry may succeed (status 429/503)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "title": "Problem",
+        "description": "RFC 9457 problem details, extended by ``code`` (and ``errors``/``retryAfterS`` where they apply)."
+      },
+      "ProblemFieldError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc",
+            "description": "Path to the invalid value, e.g. ``[\"body\", \"title\"]``."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ProblemFieldError",
+        "description": "One input validation error."
+      },
+      "Progression": {
+        "properties": {
+          "trend": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "up",
+                  "flat",
+                  "down"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trend",
+            "description": "Latest performance vs. the one before (estimated 1RM by Epley, then volume); ``None`` before two."
+          },
+          "estimated1RmKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated1Rmkg",
+            "description": "Best Epley estimate of the latest performance."
+          },
+          "suggestedWeightKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestedweightkg",
+            "description": "Next weight once every working set reached ``rep_max`` (heaviest weight + step), else ``None``."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Progression",
+        "description": "How an exercise developed: trend of the latest performance and the double-progression suggestion."
+      },
+      "Reorder": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "title": "Reorder",
+        "description": "New order of items (all IDs of the container, in the wanted order)."
+      },
+      "Routine": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "planId": {
+            "type": "string",
+            "title": "Planid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/RoutineExercise"
+            },
+            "type": "array",
+            "title": "Exercises"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "planId",
+          "name",
+          "position",
+          "exercises"
+        ],
+        "title": "Routine",
+        "description": "A routine of a plan with its exercises in order."
+      },
+      "RoutineExercise": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "routineId": {
+            "type": "string",
+            "title": "Routineid"
+          },
+          "exerciseId": {
+            "type": "string",
+            "title": "Exerciseid"
+          },
+          "exerciseName": {
+            "type": "string",
+            "title": "Exercisename",
+            "description": "Library name in the user's language (:data:`DELETED_EXERCISE_TEXT` if the exercise no longer exists)."
+          },
+          "primaryGroup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MuscleGroup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "targetSets": {
+            "type": "integer",
+            "title": "Targetsets"
+          },
+          "repMin": {
+            "type": "integer",
+            "title": "Repmin"
+          },
+          "repMax": {
+            "type": "integer",
+            "title": "Repmax"
+          },
+          "rir": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rir"
+          },
+          "restS": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rests"
+          },
+          "superset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superset"
+          },
+          "weightStepKg": {
+            "type": "number",
+            "title": "Weightstepkg",
+            "default": 2.5
+          },
+          "progression": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Progression"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Progression from the finished workouts with this exercise."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "routineId",
+          "exerciseId",
+          "exerciseName",
+          "position",
+          "targetSets",
+          "repMin",
+          "repMax"
+        ],
+        "title": "RoutineExercise",
+        "description": "An exercise of a routine with its targets."
+      },
+      "RoutineExerciseIn": {
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "title": "Exerciseid",
+            "description": "ID of the exercise (``exercises`` module)."
+          },
+          "targetSets": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Targetsets",
+            "default": 3
+          },
+          "repMin": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Repmin",
+            "description": "Lower end of the repetition range.",
+            "default": 8
+          },
+          "repMax": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Repmax",
+            "description": "Upper end of the repetition range.",
+            "default": 12
+          },
+          "rir": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rir",
+            "description": "Target repetitions in reserve (optional)."
+          },
+          "restS": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1800.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rests",
+            "description": "Rest after each set in seconds (optional; the workout view defaults to 90 s)."
+          },
+          "superset": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superset",
+            "description": "Superset group: consecutive exercises with the same number are done back to back."
+          },
+          "weightStepKg": {
+            "type": "number",
+            "maximum": 50.0,
+            "minimum": 0.25,
+            "title": "Weightstepkg",
+            "description": "Weight added when every working set reaches ``rep_max`` (double progression).",
+            "default": 2.5
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exerciseId"
+        ],
+        "title": "RoutineExerciseIn",
+        "description": "An exercise to add to a routine."
+      },
+      "RoutineExerciseUpdate": {
+        "properties": {
+          "targetSets": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetsets"
+          },
+          "repMin": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repmin"
+          },
+          "repMax": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repmax"
+          },
+          "rir": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rir"
+          },
+          "restS": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1800.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rests"
+          },
+          "superset": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superset"
+          },
+          "weightStepKg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50.0,
+                "minimum": 0.25
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weightstepkg"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RoutineExerciseUpdate",
+        "description": "Changes to a routine exercise; omitted fields stay, ``null`` clears the optional ones."
+      },
+      "RoutineIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/RoutineExerciseIn"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Exercises"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "RoutineIn",
+        "description": "A new routine (e.g. \"Upper body A\")."
+      },
+      "RoutineUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RoutineUpdate",
+        "description": "Changes to a routine."
+      },
+      "SetIn": {
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "title": "Exerciseid"
+          },
+          "weightKg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weightkg"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "done": {
+            "type": "boolean",
+            "title": "Done",
+            "default": false
+          },
+          "warmup": {
+            "type": "boolean",
+            "title": "Warmup",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exerciseId"
+        ],
+        "title": "SetIn",
+        "description": "A new set; omitted values are taken from the previous set of the exercise."
+      },
+      "SetUpdate": {
+        "properties": {
+          "weightKg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weightkg"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "done": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Done"
+          },
+          "warmup": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warmup"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SetUpdate",
+        "description": "Changes to a set."
+      },
+      "SetValues": {
+        "properties": {
+          "weightKg": {
+            "type": "number",
+            "title": "Weightkg"
+          },
+          "reps": {
+            "type": "integer",
+            "title": "Reps"
+          },
+          "warmup": {
+            "type": "boolean",
+            "title": "Warmup",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weightKg",
+          "reps"
+        ],
+        "title": "SetValues",
+        "description": "Weight and repetitions of a completed set."
+      },
+      "TrainedExercise": {
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "title": "Exerciseid"
+          },
+          "exerciseName": {
+            "type": "string",
+            "title": "Exercisename"
+          },
+          "sessions": {
+            "type": "integer",
+            "title": "Sessions"
+          },
+          "lastDay": {
+            "type": "string",
+            "format": "date",
+            "title": "Lastday"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exerciseId",
+          "exerciseName",
+          "sessions",
+          "lastDay"
+        ],
+        "title": "TrainedExercise",
+        "description": "An exercise with logged sets (for the statistics picker)."
+      },
+      "VolumeAnalysis": {
+        "properties": {
+          "per": {
+            "type": "string",
+            "enum": [
+              "week",
+              "session"
+            ],
+            "title": "Per"
+          },
+          "minSets": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minsets",
+            "description": "Fewest optimal sets (``None`` per session: only too much is flagged)."
+          },
+          "maxSets": {
+            "type": "integer",
+            "title": "Maxsets",
+            "description": "Most optimal sets."
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/MuscleVolume"
+            },
+            "type": "array",
+            "title": "Groups",
+            "description": "Muscle groups with planned sets, in display order."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "per",
+          "maxSets",
+          "groups"
+        ],
+        "title": "VolumeAnalysis",
+        "description": "Planned volume per muscle group: per week for a plan, per session for a routine."
+      },
+      "WeekStats": {
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "format": "date",
+            "title": "Weekstart"
+          },
+          "workouts": {
+            "type": "integer",
+            "title": "Workouts"
+          },
+          "tonnageKg": {
+            "type": "number",
+            "title": "Tonnagekg",
+            "description": "Moved load: weight × reps of all working sets."
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/GroupSets"
+            },
+            "type": "array",
+            "title": "Groups"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weekStart",
+          "workouts",
+          "tonnageKg",
+          "groups"
+        ],
+        "title": "WeekStats",
+        "description": "What was actually trained in one week (Monday to Sunday)."
+      },
+      "Workout": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "routineId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Routineid"
+          },
+          "planId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Startedat"
+          },
+          "finishedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finishedat"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/WorkoutExercise"
+            },
+            "type": "array",
+            "title": "Exercises"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "day",
+          "startedAt",
+          "exercises"
+        ],
+        "title": "Workout",
+        "description": "A training session with its exercises in order."
+      },
+      "WorkoutExercise": {
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "title": "Exerciseid"
+          },
+          "exerciseName": {
+            "type": "string",
+            "title": "Exercisename"
+          },
+          "primaryGroup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MuscleGroup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExerciseKind"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "targetSets": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetsets"
+          },
+          "repMin": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repmin"
+          },
+          "repMax": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repmax"
+          },
+          "rir": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rir"
+          },
+          "restS": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rests",
+            "description": "Rest after each set from the routine (the UI defaults to 90 s)."
+          },
+          "sets": {
+            "items": {
+              "$ref": "#/components/schemas/WorkoutSet"
+            },
+            "type": "array",
+            "title": "Sets"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LastPerformance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "progression": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Progression"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Progression up to this workout (``last`` vs. the time before; suggestion needs a routine target)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exerciseId",
+          "exerciseName",
+          "position",
+          "sets"
+        ],
+        "title": "WorkoutExercise",
+        "description": "An exercise of a workout with its sets, the routine's targets and the last performance."
+      },
+      "WorkoutSet": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "workoutId": {
+            "type": "string",
+            "title": "Workoutid"
+          },
+          "exerciseId": {
+            "type": "string",
+            "title": "Exerciseid"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position",
+            "description": "Position of the exercise in the workout."
+          },
+          "setIndex": {
+            "type": "integer",
+            "title": "Setindex",
+            "description": "Order of the set within the exercise."
+          },
+          "weightKg": {
+            "type": "number",
+            "title": "Weightkg"
+          },
+          "reps": {
+            "type": "integer",
+            "title": "Reps"
+          },
+          "done": {
+            "type": "boolean",
+            "title": "Done",
+            "description": "Counts as performed; finishing the workout sets it for every set with repetitions."
+          },
+          "warmup": {
+            "type": "boolean",
+            "title": "Warmup"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "workoutId",
+          "exerciseId",
+          "position",
+          "setIndex",
+          "weightKg",
+          "reps",
+          "done",
+          "warmup"
+        ],
+        "title": "WorkoutSet",
+        "description": "One set of a workout."
+      },
+      "WorkoutStart": {
+        "properties": {
+          "routineId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Routineid"
+          },
+          "free": {
+            "type": "boolean",
+            "title": "Free",
+            "description": "Start without routine, even if the active plan has one.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "WorkoutStart",
+        "description": "Start a workout: from a routine (default: the next routine of the active plan) or empty."
+      },
+      "WorkoutSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Startedat"
+          },
+          "finishedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finishedat"
+          },
+          "exerciseCount": {
+            "type": "integer",
+            "title": "Exercisecount"
+          },
+          "doneSets": {
+            "type": "integer",
+            "title": "Donesets",
+            "description": "Completed working sets (no warm-ups)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "day",
+          "startedAt",
+          "exerciseCount",
+          "doneSets"
+        ],
+        "title": "WorkoutSummary",
+        "description": "A workout in a list (history)."
+      },
+      "WorkoutUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "WorkoutUpdate",
+        "description": "Changes to a workout (also after it was finished)."
+      }
+    }
+  }
+}

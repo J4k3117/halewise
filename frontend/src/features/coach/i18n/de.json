@@ -1,0 +1,78 @@
+{
+  "title": "Trainer",
+  "empty": {
+    "title": "Dein KI-Trainer",
+    "description": "Schreib einfach, was du gegessen, trainiert oder gewogen hast – der Trainer trägt es ein. Zum Beispiel:",
+    "examples": {
+      "weight": "82,4 kg",
+      "food": "200 g Skyr gegessen",
+      "trend": "Wie entwickelt sich mein Gewicht?"
+    }
+  },
+  "composer": {
+    "label": "Nachricht an deinen Trainer",
+    "placeholder": "Schreib deinem Trainer …",
+    "send": "Senden"
+  },
+  "status": {
+    "thinking": "Denke nach …"
+  },
+  "notice": {
+    "paused": "Der Trainer pausiert bis {{time}} Uhr – das Nutzungslimit ist erreicht."
+  },
+  "action": {
+    "undo": "Rückgängig",
+    "undone": "Rückgängig gemacht",
+    "open": "Öffnen"
+  },
+  "sessions": {
+    "toggle": "Verlauf",
+    "title": "Frühere Chats",
+    "empty": "Noch keine Chats.",
+    "untitled": "Ohne Titel",
+    "today": "Heute",
+    "delete": "Chat vom {{date}} löschen",
+    "deleteConfirm": "Chat vom {{date}} mit allen Nachrichten löschen?"
+  },
+  "overlay": {
+    "open": "Trainer öffnen",
+    "title": "Trainer",
+    "from": "Trainer · {{date}}",
+    "openReview": "Trainer öffnen – neuer Wochenrückblick"
+  },
+  "photo": "Foto",
+  "review": {
+    "title": "Wochenrückblick",
+    "sessionTitle": "Wochenrückblick KW {{week}}",
+    "enabled": "Automatisch",
+    "weekday": "Wochentag",
+    "time": "Uhrzeit",
+    "weekdays": {
+      "0": "Montag",
+      "1": "Dienstag",
+      "2": "Mittwoch",
+      "3": "Donnerstag",
+      "4": "Freitag",
+      "5": "Samstag",
+      "6": "Sonntag"
+    },
+    "hint": "Der Trainer schreibt dir dann einen Rückblick auf Training, Ernährung und Gewicht – mit 3 Punkten für nächste Woche.",
+    "create": "Rückblick jetzt erstellen",
+    "creating": "Trainer schreibt …",
+    "unread": "Ungelesen"
+  },
+  "voice": {
+    "start": "Sprachnachricht aufnehmen",
+    "stop": "Aufnahme beenden",
+    "recording": "Aufnahme läuft: {{time}} von {{max}}",
+    "transcribing": "Sprache wird in Text umgewandelt …",
+    "errors": {
+      "denied": "Kein Zugriff aufs Mikrofon. Erlaube es in den Browser-Einstellungen und versuch es noch einmal.",
+      "unsupported": "Dein Browser kann hier nicht aufnehmen. Aufnahmen gehen nur über HTTPS (oder localhost).",
+      "noMicrophone": "Kein Mikrofon gefunden.",
+      "empty": "Nichts verstanden – versuch es noch einmal.",
+      "failed": "Die Aufnahme hat nicht geklappt.",
+      "unavailable": "Die Spracherkennung ist gerade nicht erreichbar. Versuch es später noch einmal oder tippe."
+    }
+  }
+}

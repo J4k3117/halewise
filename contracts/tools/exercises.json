@@ -1,0 +1,297 @@
+[
+  {
+    "name": "exercises_create",
+    "description": "Create a custom exercise with a name in the user's language, primary and secondary muscle groups.",
+    "mutates": true,
+    "inputSchema": {
+      "$defs": {
+        "Equipment": {
+          "enum": [
+            "barbell",
+            "dumbbell",
+            "ez_bar",
+            "machine",
+            "smith_machine",
+            "cable",
+            "bodyweight",
+            "kettlebell",
+            "band",
+            "other"
+          ],
+          "type": "string"
+        },
+        "ExerciseKind": {
+          "enum": [
+            "weight_reps",
+            "reps",
+            "time",
+            "distance"
+          ],
+          "type": "string"
+        },
+        "MuscleGroup": {
+          "enum": [
+            "chest",
+            "back",
+            "upper_back",
+            "lower_back",
+            "shoulders",
+            "side_delts",
+            "rear_delts",
+            "biceps",
+            "triceps",
+            "forearms",
+            "quads",
+            "hamstrings",
+            "glutes",
+            "adductors",
+            "calves",
+            "abs"
+          ],
+          "type": "string"
+        }
+      },
+      "description": "Arguments of ``exercises_create``.",
+      "properties": {
+        "name": {
+          "description": "Name of the new exercise in the user's language.",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "primary_group": {
+          "$ref": "#/$defs/MuscleGroup",
+          "description": "Main muscle group trained."
+        },
+        "secondary_groups": {
+          "description": "Muscle groups that also work.",
+          "items": {
+            "$ref": "#/$defs/MuscleGroup"
+          },
+          "title": "Secondary Groups",
+          "type": "array"
+        },
+        "equipment": {
+          "$ref": "#/$defs/Equipment",
+          "default": "other",
+          "description": "What the exercise is done with."
+        },
+        "kind": {
+          "$ref": "#/$defs/ExerciseKind",
+          "default": "weight_reps",
+          "description": "How sets are measured: weight_reps, reps, time or distance."
+        }
+      },
+      "required": [
+        "name",
+        "primary_group"
+      ],
+      "title": "CreateArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "exercises_delete",
+    "description": "Delete a custom exercise by its ID (also removes it from routines; workout history stays).",
+    "mutates": true,
+    "inputSchema": {
+      "description": "Arguments of ``exercises_delete``.",
+      "properties": {
+        "exercise_id": {
+          "description": "ID of a custom exercise (built-in exercises cannot be deleted).",
+          "title": "Exercise Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exercise_id"
+      ],
+      "title": "DeleteArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "exercises_search",
+    "description": "Search the exercise library (English and German names; results use the user's language) by words and/or primary muscle group; returns IDs, muscle groups and equipment. Tolerates typos and umlaut spellings (ae/ä).",
+    "mutates": false,
+    "inputSchema": {
+      "$defs": {
+        "MuscleGroup": {
+          "enum": [
+            "chest",
+            "back",
+            "upper_back",
+            "lower_back",
+            "shoulders",
+            "side_delts",
+            "rear_delts",
+            "biceps",
+            "triceps",
+            "forearms",
+            "quads",
+            "hamstrings",
+            "glutes",
+            "adductors",
+            "calves",
+            "abs"
+          ],
+          "type": "string"
+        }
+      },
+      "description": "Arguments of ``exercises_search``.",
+      "properties": {
+        "query": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Words of the exercise name (English or German), e.g. 'Lat Pulldown'.",
+          "title": "Query"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MuscleGroup"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only exercises of this primary muscle group."
+        },
+        "limit": {
+          "default": 10,
+          "description": "Maximum number of results.",
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "SearchArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "exercises_update",
+    "description": "Change the name, primary/secondary muscle groups or equipment of a custom exercise (built-in exercises cannot be changed), e.g. to move a row to 'upper_back'.",
+    "mutates": true,
+    "inputSchema": {
+      "$defs": {
+        "Equipment": {
+          "enum": [
+            "barbell",
+            "dumbbell",
+            "ez_bar",
+            "machine",
+            "smith_machine",
+            "cable",
+            "bodyweight",
+            "kettlebell",
+            "band",
+            "other"
+          ],
+          "type": "string"
+        },
+        "MuscleGroup": {
+          "enum": [
+            "chest",
+            "back",
+            "upper_back",
+            "lower_back",
+            "shoulders",
+            "side_delts",
+            "rear_delts",
+            "biceps",
+            "triceps",
+            "forearms",
+            "quads",
+            "hamstrings",
+            "glutes",
+            "adductors",
+            "calves",
+            "abs"
+          ],
+          "type": "string"
+        }
+      },
+      "description": "Arguments of ``exercises_update`` (omitted fields stay as they are).",
+      "properties": {
+        "exercise_id": {
+          "description": "ID of a custom exercise (built-in exercises cannot be changed).",
+          "title": "Exercise Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "New name in the user's language.",
+          "title": "Name"
+        },
+        "primary_group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MuscleGroup"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "New main muscle group."
+        },
+        "secondary_groups": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MuscleGroup"
+              },
+              "maxItems": 10,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "New secondary muscle groups (replaces the old list).",
+          "title": "Secondary Groups"
+        },
+        "equipment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Equipment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "New equipment."
+        }
+      },
+      "required": [
+        "exercise_id"
+      ],
+      "title": "UpdateArgs",
+      "type": "object"
+    }
+  }
+]

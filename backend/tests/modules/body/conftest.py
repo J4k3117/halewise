@@ -1,0 +1,41 @@
+"""Fixtures of the body tests: a runtime frozen on a random day, so photo days of different tests do not overlap."""
+
+import random
+from collections.abc import AsyncIterator, Callable
+from datetime import UTC, date, datetime, timedelta
+
+import pytest
+
+from halewise.core.clock import FrozenClock
+from halewise.core.config import ALL_MODULES, Settings
+from halewise.core.registry import import_adapter_modules, load_modules
+from halewise.core.runtime import Runtime, Scope, build_runtime
+
+
+@pytest.fixture
+def today() -> date:
+    """A random day in 2050-2059, so photo days of different tests do not overlap."""
+    return date(2050, 1, 1) + timedelta(days=random.randrange(3650))
+
+
+@pytest.fixture
+async def frozen_runtime(
+    make_settings: Callable[..., Settings], database_url: str, today: date
+) -> AsyncIterator[Runtime]:
+    """Runtime (all modules) frozen at 08:30 local time of :func:`today`."""
+    specs = load_modules(ALL_MODULES)
+    import_adapter_modules(specs)
+    clock = FrozenClock(datetime(today.year, today.month, today.day, 6, 30, tzinfo=UTC))
+    runtime = build_runtime(make_settings(database_url=database_url), specs, clock=clock)
+    try:
+        yield runtime
+    finally:
+        await runtime.aclose()
+
+
+@pytest.fixture
+async def scope(frozen_runtime: Runtime) -> AsyncIterator[Scope]:
+    """A unit of work on :func:`frozen_runtime` that is rolled back at the end."""
+    async with frozen_runtime.sessions() as session:
+        yield Scope(runtime=frozen_runtime, session=session)
+        await session.rollback()

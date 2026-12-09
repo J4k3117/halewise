@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "label": "Settings"
+  },
+  "title": "Settings",
+  "language": {
+    "legend": "Language",
+    "options": {
+      "en": "English",
+      "de": "Deutsch"
+    },
+    "hint": "Saved on the server, so it applies on all your devices. Default: your browser language.",
+    "error": "The language could not be saved. It applies on this device for now."
+  },
+  "theme": {
+    "legend": "Colour scheme"
+  },
+  "connections": "Connections",
+  "withings": {
+    "title": "Withings scale",
+    "notConfigured": "Not set up yet: Withings needs an app of your own at developer.withings.com (client ID, secret, callback URL).",
+    "help": "Guide: docs/operations.md in the repository, section “Withings scale”.",
+    "disconnected": "Connect your Withings account once – then Halewise fetches your weights every few hours.",
+    "connect": "Connect Withings",
+    "connected_one": "Connected · last fetched: {{last}} · {{count}} measurement imported",
+    "connected_other": "Connected · last fetched: {{last}} · {{count}} measurements imported",
+    "never": "never",
+    "sync": "Fetch now",
+    "syncing": "Fetching …",
+    "synced_one": "{{count}} new weight imported.",
+    "synced_other": "{{count}} new weights imported.",
+    "disconnect": "Disconnect",
+    "back": {
+      "ok": "Withings is connected.",
+      "error": "Connecting Withings failed. Please try again."
+    }
+  },
+  "aiModels": {
+    "title": "AI models",
+    "intro": "Halewise works with any OpenAI-compatible server: a local Ollama, vLLM or LM Studio, or a hosted API with your own key. Add an endpoint, test the connection, then assign it to a role.",
+    "help": "Guide: docs/local-models.md in the repository.",
+    "capabilities": {
+      "title": "What the features need",
+      "vision": "Meal photo and progress-photo assessment: a model with image understanding (vision) on the role “Coach”.",
+      "speech": "Voice input: a speech recognition model (Whisper) on the role “Voice input”.",
+      "tools": "Coach chat: a model with reliable tool calling, so it can log weights, meals and workouts."
+    },
+    "roles": {
+      "title": "Roles",
+      "default": "Default (server configuration)",
+      "defaultFast": "Same as the coach",
+      "coach": {
+        "label": "Coach",
+        "hint": "Chat with the trainer, tools, meal photo and photo assessment."
+      },
+      "fast": {
+        "label": "Quick tasks",
+        "hint": "Short helper calls; a small, fast model is enough."
+      },
+      "transcribe": {
+        "label": "Voice input",
+        "hint": "Speech to text for voice messages (Whisper server)."
+      }
+    },
+    "status": {
+      "ready": "Ready · {{model}}",
+      "unavailable": "Not available"
+    },
+    "kinds": {
+      "openai_compatible": "OpenAI-compatible (Ollama, vLLM, LM Studio …)",
+      "whisper": "Speech recognition (Whisper)",
+      "fake": "Demo (rules, no model)"
+    },
+    "endpoints": {
+      "title": "Endpoints",
+      "empty": "No endpoints yet. Until you add one, the roles use the server configuration (.env or halewise.toml).",
+      "add": "Add endpoint"
+    },
+    "endpoint": {
+      "model": "Model: {{model}}",
+      "keySet": "API key: set",
+      "keyNotSet": "API key: not set",
+      "test": "Test connection",
+      "testing": "Testing …",
+      "edit": "Edit",
+      "confirmDelete": "Delete the endpoint “{{name}}”? Roles using it go back to the default."
+    },
+    "test": {
+      "ok": "Connected · answered after {{seconds}} s",
+      "okReply": "Connected · answered after {{seconds}} s: “{{reply}}”",
+      "failed": "No connection: {{detail}}"
+    },
+    "form": {
+      "titleNew": "New endpoint",
+      "titleEdit": "Edit endpoint",
+      "kind": "Kind",
+      "name": "Name",
+      "namePlaceholder": "e.g. Ollama at home",
+      "baseUrl": "Base URL",
+      "baseUrlHint": "Bundled Ollama: http://ollama:11434/v1 · on another machine: http://<ip>:11434/v1",
+      "model": "Model",
+      "modelOptional": "Model (optional)",
+      "modelHint": "Must be available on the server, e.g. after “ollama pull qwen3:14b”.",
+      "apiKey": "API key (optional)",
+      "apiKeyHint": "Only for servers that need one. Stored encrypted, never shown again.",
+      "apiKeyKeep": "Set – leave empty to keep it",
+      "removeKey": "Remove the stored key",
+      "fakeHint": "The demo answers with fixed rules – good for trying out Halewise without a model.",
+      "secretKey": "To store an API key the server needs HALEWISE_SECRET_KEY (see docs/operations.md)."
+    }
+  }
+}

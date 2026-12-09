@@ -1,0 +1,12 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Halewise API – activities",
+    "description": "Cardio activities: Running, swimming and cycling as separate activity categories (distance, duration, pace, heart rate).",
+    "version": "0.1.0"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {}
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24">
+  <!-- Source of the app icons (dumbbell from src/lib/ui/Logo.tsx). Regenerate in frontend/public/icons:
+       convert -background none -density 1536 icon.svg -resize 512x512 icon-512.png  (also 192, and 180 for apple-touch-icon.png);
+       icon-maskable-512.png: same with the dumbbell scaled to 0.5 (safe zone). -->
+  <rect width="24" height="24" fill="#26282d"/>
+  <g transform="translate(3.3599999999999994 3.3599999999999994) scale(0.72)" fill="none" stroke="#e5974c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
+  </g>
+</svg>
